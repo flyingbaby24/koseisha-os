@@ -125,6 +125,7 @@ const tr = {
   "Rights &amp; social infrastructure":"権利・社会基盤",
   "A copyright and licensing infrastructure designed to facilitate direct licensing between rights holders and prospective users, covering licensing terms, applications, approvals, final confirmation, and agreement record verification.":"著作権者と利用希望者が直接利用許諾を行うための基盤。利用条件の提示、申請、承認、最終確認、契約記録の照合までを一貫して扱う仕組みを研究・開発しています。",
   "The project also promotes copyright and licensing literacy.":"著作権および利用許諾に関する啓発活動にも取り組んでいます。",
+  "Visit the Jinn Rights project site":"Jinn Rightsの事業紹介サイトへ",
   "A network tactics game where works become units and fight for a 50-node board.":"作品がユニットになり、50ノードの盤面を奪い合うネットワーク戦術ゲーム。",
   "See the work in progress":"開発中の作品を見る",
   "Research / Public Data Visualization":"研究 / 公開データの可視化",
@@ -248,6 +249,7 @@ const tr = {
 
 // Local routes that have a Japanese counterpart.
 const routes = [
+  ['href="https://rights.jinn-project.com/en/"', 'href="https://rights.jinn-project.com/"'],
   ['href="research/source-of-thought/"', 'href="research/source-of-thought/index-ja.html"'],
   ['href="research/source-of-thought/gallery.html"', 'href="research/source-of-thought/gallery-ja.html"'],
   ['href="research/source-of-thought/roadmap.html"', 'href="research/source-of-thought/roadmap-ja.html"'],
