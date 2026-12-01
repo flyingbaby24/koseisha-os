@@ -253,6 +253,13 @@ a.project-card:hover .card-cta>span[aria-hidden]{transform:translateX(4px)}
 .project-sole .card-media{grid-row:1/-1;margin:0;height:100%;aspect-ratio:auto;min-height:180px}
 .project-sole .card-meta{justify-content:flex-start;padding-top:14px}
 .project-sole .card-text{max-width:52ch}
+.work-item:has(.project-rights){grid-column:1/-1}
+.project-rights{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.project-rights .card-media{display:grid;place-items:center;aspect-ratio:auto;margin:0;min-height:180px;background:#081c22}
+.project-rights .card-media img{width:96px;height:96px}
+.rights-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:14px}
+.rights-copy .card-meta{flex-wrap:wrap;justify-content:flex-start}
+.rights-copy .card-text{max-width:70ch}
 /* Illustrations for projects without captures — decorative, drawn in CSS */
 .art-map{background:radial-gradient(circle at 30% 40%,rgba(95,220,242,.16),transparent 35%),var(--ink-2)}
 .art-map i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 14px rgba(95,220,242,.6)}
@@ -447,6 +454,9 @@ a.project-card:hover .card-cta>span[aria-hidden]{transform:translateX(4px)}
   .project-sole{display:flex}
   .project-sole .card-media{aspect-ratio:16/9;min-height:0;margin-bottom:8px}
   .project-sole .card-meta{justify-content:space-between;padding-top:0}
+  .project-rights{display:flex;gap:12px}
+  .project-rights .card-media{aspect-ratio:16/9;min-height:0}
+  .rights-copy{padding-top:0}
   .domains{grid-template-columns:1fr}
   .principles dl{grid-template-columns:1fr}
   .figures{grid-template-columns:1fr 1fr}

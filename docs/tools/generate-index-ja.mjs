@@ -120,7 +120,11 @@ const tr = {
 
   // Work
   "<span class=\"index\">03</span>Work":"<span class=\"index\">03</span>作品",
-  "Ten entry points.":"10の入口。",
+  "Eleven entry points.":"11の入口。",
+  "R&amp;D and pilot testing":"研究開発・実証段階",
+  "Rights &amp; social infrastructure":"権利・社会基盤",
+  "A copyright and licensing infrastructure designed to facilitate direct licensing between rights holders and prospective users, covering licensing terms, applications, approvals, final confirmation, and agreement record verification.":"著作権者と利用希望者が直接利用許諾を行うための基盤。利用条件の提示、申請、承認、最終確認、契約記録の照合までを一貫して扱う仕組みを研究・開発しています。",
+  "The project also promotes copyright and licensing literacy.":"著作権および利用許諾に関する啓発活動にも取り組んでいます。",
   "A network tactics game where works become units and fight for a 50-node board.":"作品がユニットになり、50ノードの盤面を奪い合うネットワーク戦術ゲーム。",
   "See the work in progress":"開発中の作品を見る",
   "Research / Public Data Visualization":"研究 / 公開データの可視化",

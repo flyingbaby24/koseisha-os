@@ -124,6 +124,25 @@ test('the top pages show the current ThoughtMap corpus figure in every place', (
   }
 });
 
+test('Jinn Rights appears in the research filter with its localized stage and is counted in the project total', () => {
+  for (const [file, stage, category] of [
+    ['index.html', 'R&amp;D and pilot testing', 'Rights &amp; social infrastructure'],
+    ['index-ja.html', '研究開発・実証段階', '権利・社会基盤'],
+  ]) {
+    const html = read(file);
+    const cards = [...html.matchAll(/<li class="work-item" data-kind="([^"]+)">([\s\S]*?)<\/li>/g)];
+    const rights = cards.filter(([, , body]) => body.includes('id="p-rights"'));
+    assert.equal(rights.length, 1, file);
+    const [, kind, body] = rights[0];
+    assert.equal(kind, 'research', file);
+    assert.ok(body.includes(`class="status status-dev">${stage}</span>`), file);
+    assert.ok(body.includes(category), file);
+    assert.ok(body.includes('Copyright &amp; Licensing Infrastructure'), file);
+    const figure = html.match(/<strong>(\d+)<\/strong><span>(?:projects across four domains|4つの領域にまたがるプロジェクト)<\/span>/);
+    assert.equal(Number(figure?.[1]), cards.length, file);
+  }
+});
+
 test('the Zero Flat Insole is the store product and stays apart from products in development', () => {
   for (const [file, lang] of [['index.html', 'en'], ['index-ja.html', 'ja']]) {
     const html = read(file);
