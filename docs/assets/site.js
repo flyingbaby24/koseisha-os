@@ -31,7 +31,7 @@
     header.addEventListener('focusout', (event) => {
       if (nav.classList.contains('is-open') && !header.contains(event.relatedTarget) && event.relatedTarget) setOpen(false);
     });
-    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    matchMedia('(min-width: 1151px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
   // Current section in the main navigation.

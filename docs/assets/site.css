@@ -403,7 +403,7 @@ a.project-card:hover .card-cta>span[aria-hidden]{transform:translateX(4px)}
   .figures li:nth-child(n+3){padding-top:24px;margin-top:24px;border-top:1px solid var(--rule)}
   .footer-inner{grid-template-columns:1fr}
 }
-@media (max-width:899px){
+@media (max-width:1150px){
   :root{--header:64px}
   .js .nav-toggle{display:grid}
   .js .site-nav{position:fixed;inset:var(--header) 0 auto;height:calc(100dvh - var(--header));z-index:49;padding:24px var(--gutter) 40px;background:var(--ink-0);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s var(--ease),visibility 0s .25s}
@@ -419,6 +419,8 @@ a.project-card:hover .card-cta>span[aria-hidden]{transform:translateX(4px)}
   html:not(.js) .site-nav{order:3;width:100%}
   html:not(.js) .site-nav ul{flex-wrap:wrap}
   html:not(.js) .hero{padding-top:32px}
+}
+@media (max-width:899px){
   .now{flex-direction:column}
   .now-label{padding:16px 0 4px}
   .now ul{flex-direction:column}
@@ -472,6 +474,11 @@ a.project-card:hover .card-cta>span[aria-hidden]{transform:translateX(4px)}
 @media (max-width:380px){
   .lang-switch a{padding:6px 8px}
   .brand-name{display:none}
+}
+
+@media (max-width:359px){
+  .field-nodes [data-node="sot"] a{gap:4px;padding-right:0}
+  .field-nodes [data-node="sot"] b{max-width:5em}
 }
 
 /* Japanese: Mincho-led display sizes need a little less scale than Latin serif */

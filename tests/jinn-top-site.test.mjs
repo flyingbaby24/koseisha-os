@@ -144,6 +144,15 @@ test('Jinn Rights appears in the research filter with its localized stage and is
   }
 });
 
+test('official navigation and the music gallery card open the matching language', () => {
+  for (const [file, lang] of [['index.html', 'en'], ['index-ja.html', 'ja']]) {
+    const html = read(file);
+    const href = `href="https://portfolio.jinn-project.com/music/?lang=${lang}"`;
+    assert.ok(html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0].includes(href));
+    assert.ok(html.includes(`id="p-music-archive" ${href}`));
+  }
+});
+
 test('the Zero Flat Insole is the store product and stays apart from products in development', () => {
   for (const [file, lang] of [['index.html', 'en'], ['index-ja.html', 'ja']]) {
     const html = read(file);

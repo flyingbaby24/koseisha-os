@@ -120,7 +120,10 @@ const tr = {
 
   // Work
   "<span class=\"index\">03</span>Work":"<span class=\"index\">03</span>作品",
-  "Eleven entry points.":"11の入口。",
+  "Twelve entry points.":"12の入口。",
+  "Music collection":"楽曲展示",
+  "Listen to original Jinn Project recordings. Choose a jacket, or follow a genre, instrument or cultural tradition to discover another work.":"Jinn Projectの楽曲をジャケットから選んで聴ける音楽図書館。ジャンル、文化、楽器を手がかりに、次の一曲を探せます。",
+  "Listen to the archive <span":"聴きに行く <span",
   "R&amp;D and pilot testing":"研究開発・実証段階",
   "Rights &amp; social infrastructure":"権利・社会基盤",
   "A copyright and licensing infrastructure designed to facilitate direct licensing between rights holders and prospective users, covering licensing terms, applications, approvals, final confirmation, and agreement record verification.":"著作権者と利用希望者が直接利用許諾を行うための基盤。利用条件の提示、申請、承認、最終確認、契約記録の照合までを一貫して扱う仕組みを研究・開発しています。",
@@ -266,7 +269,10 @@ const routes = [
   ['href="jinnsp/"', 'href="jinnsp/index-ja.html"'],
   ['href="https://store.jinn-project.com/?lang=en&amp;', 'href="https://store.jinn-project.com/?lang=ja&amp;'],
   ['href="https://store.jinn-project.com/products/insole?lang=en&amp;', 'href="https://store.jinn-project.com/products/insole?lang=ja&amp;'],
-  ['href="https://portfolio.jinn-project.com/', 'href="https://portfolio.jinn-project.com/ja/'],
+  ['href="https://portfolio.jinn-project.com/"', 'href="https://portfolio.jinn-project.com/ja/"'],
+  ['href="https://portfolio.jinn-project.com/#', 'href="https://portfolio.jinn-project.com/ja/#'],
+  ['href="https://portfolio.jinn-project.com/library/"', 'href="https://portfolio.jinn-project.com/ja/library/"'],
+  ['href="https://portfolio.jinn-project.com/music/?lang=en"', 'href="https://portfolio.jinn-project.com/music/?lang=ja"'],
 ];
 
 // The portfolio (Infinite Archive) is a separate site of the same organisation.
