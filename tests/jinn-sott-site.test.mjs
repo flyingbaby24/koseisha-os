@@ -19,6 +19,7 @@ test('the generator is in sync with the committed Source of Thought Tactics page
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jinn-sott-'));
   fs.mkdirSync(path.join(tmp, 'docs/tools'), { recursive: true });
   fs.mkdirSync(path.join(tmp, 'docs/sott'), { recursive: true });
+  fs.copyFileSync(path.join(docs, 'tools/page-shell.mjs'), path.join(tmp, 'docs/tools/page-shell.mjs'));
   fs.copyFileSync(path.join(docs, 'tools/build-sott.mjs'), path.join(tmp, 'docs/tools/build-sott.mjs'));
   execFileSync(process.execPath, [path.join(tmp, 'docs/tools/build-sott.mjs')]);
   for (const p of pages) assert.equal(fs.readFileSync(path.join(tmp, 'docs', p), 'utf8'), read(p).replace(/\r\n/g, '\n'), p + ' differs from generator output; run node docs/tools/build-sott.mjs');
@@ -67,7 +68,7 @@ test('images are labelled and sized, external links are safe, fonts are self-hos
     }
     for (const [a] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(a, /rel="noopener noreferrer"/, p + ': ' + a);
     assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/, p);
-    assert.equal([...html.matchAll(/rel="stylesheet"/g)].length, 1, p);
+    assert.deepEqual([...html.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['sott.css','../assets/company-links.css'], p);
   }
   const css = fs.readFileSync(path.join(site, 'sott.css'), 'utf8');
   assert.doesNotMatch(css, /@import/);
@@ -144,11 +145,10 @@ test('the board data is the 50-node / 78-link graph with five starting nodes per
 test('Jinn Project and Source of Thought link to the work in the reader language, and it links back', () => {
   for (const [p, href] of [['index.html', 'href="sott/"'], ['index-ja.html', 'href="sott/index-ja.html"']]) {
     const html = read(p);
-    assert.ok(html.split(href).length - 1 >= 3, p + ': card, research loop and footer link');
-    assert.match(html, /<li class="work-item" data-kind="game">\s*<a class="project-card project-sott" id="p-sott"/, p + ': listed under Games');
+    assert.ok(html.split(href).length - 1 >= 2, p + ': card and selected-node detail');
+    assert.match(html, /<li class="work-item" data-kind="game">\s*<a class="project-card project-sott"[^>]* id="p-sott"/, p + ': listed under Games');
     assert.ok(html.includes('data-node="sott"') && html.includes('data-pair="sot sott"'), p + ': project field');
   }
-  assert.ok(read('assets/site.css').includes('[data-node="sott"]'));
   assert.ok(read('research/source-of-thought/index.html').includes('href="../../sott/"'));
   assert.ok(read('research/source-of-thought/index-ja.html').includes('href="../../sott/index-ja.html"'));
   const back = [

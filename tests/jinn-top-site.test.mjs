@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
+import { render } from '../site-redesign/activity/render.mjs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,14 +17,11 @@ const visibleText = html => html
   .replace(/<head>[\s\S]*?<\/head>/, ' ')
   .split(/<[^>]+>/).map(s => s.trim()).filter(Boolean);
 
-test('the generator is in sync with the committed top pages', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jinn-top-'));
-  fs.mkdirSync(path.join(tmp, 'docs/tools'), { recursive: true });
-  fs.copyFileSync(path.join(docs, 'tools/generate-index-ja.mjs'), path.join(tmp, 'docs/tools/generate-index-ja.mjs'));
-  fs.copyFileSync(path.join(docs, 'index.html'), path.join(tmp, 'docs/index.html'));
-  execFileSync(process.execPath, [path.join(tmp, 'docs/tools/generate-index-ja.mjs')]);
-  for (const p of tops) assert.equal(fs.readFileSync(path.join(tmp, 'docs', p), 'utf8'), read(p), p + ' differs from generator output; run node docs/tools/generate-index-ja.mjs');
-  fs.rmSync(tmp, { recursive: true, force: true });
+const catalog = JSON.parse(fs.readFileSync(path.join(root,'site-redesign/activity/catalog.json'),'utf8'));
+
+test('the bilingual landing pages match their generated output', () => {
+  assert.equal(render(catalog,'ja'),read('index-ja.html'));
+  assert.equal(render(catalog,'en'),read('index.html'));
 });
 
 test('every local link, asset and fragment on the top pages resolves', () => {
@@ -116,66 +112,64 @@ test('the top page loads only self-hosted fonts and a single stylesheet', () => 
   for (const [, font] of css.matchAll(/url\((fonts\/[^)]+)\)/g)) assert.ok(fs.existsSync(path.join(docs, 'assets', font)), font);
 });
 
-test('the top pages show the current ThoughtMap corpus figure in every place', () => {
-  for (const p of tops) {
-    const html = read(p);
-    assert.doesNotMatch(html, /32,695/, p);
-    assert.equal(html.split('64,000').length - 1, 4, p);
-  }
-});
-
-test('Jinn Rights appears in the research filter with its localized stage and is counted in the project total', () => {
-  for (const [file, stage, category, projectURL] of [
-    ['index.html', 'R&amp;D and pilot testing', 'Rights &amp; social infrastructure', 'https://rights.jinn-project.com/en/'],
-    ['index-ja.html', '研究開発・実証段階', '権利・社会基盤', 'https://rights.jinn-project.com/'],
-  ]) {
+test('directory, connections, filters and structured data match the public register in both languages', () => {
+  const projects = catalog.projects.filter(p => p.listed);
+  for (const [file,lang] of [['index.html','en'],['index-ja.html','ja']]) {
     const html = read(file);
-    const cards = [...html.matchAll(/<li class="work-item" data-kind="([^"]+)">([\s\S]*?)<\/li>/g)];
-    const rights = cards.filter(([, , body]) => body.includes('id="p-rights"'));
-    assert.equal(rights.length, 1, file);
-    const [, kind, body] = rights[0];
-    assert.equal(kind, 'research', file);
-    assert.ok(body.includes(`class="status status-dev">${stage}</span>`), file);
-    assert.ok(body.includes(category), file);
-    assert.ok(body.includes('Copyright &amp; Licensing Infrastructure'), file);
-    assert.deepEqual([...body.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [projectURL], file);
-    const figure = html.match(/<strong>(\d+)<\/strong><span>(?:projects across four domains|4つの領域にまたがるプロジェクト)<\/span>/);
-    assert.equal(Number(figure?.[1]), cards.length, file);
-  }
-});
-
-test('official navigation and the music gallery card open the matching language', () => {
-  for (const [file, lang] of [['index.html', 'en'], ['index-ja.html', 'ja']]) {
-    const html = read(file);
-    const href = `href="https://portfolio.jinn-project.com/music/?lang=${lang}"`;
-    assert.ok(html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0].includes(href));
-    assert.ok(html.includes(`id="p-music-archive" ${href}`));
-  }
-});
-
-test('the Zero Flat Insole is the store product and stays apart from products in development', () => {
-  for (const [file, lang] of [['index.html', 'en'], ['index-ja.html', 'ja']]) {
-    const html = read(file);
-    const block = html.match(/<article class="store-product" id="zero-flat"[\s\S]*?<\/article>/)?.[0];
-    assert.ok(block, `${file}: store product block`);
-    assert.match(block, /data-store-product="https:\/\/store\.jinn-project\.com\/api\/products\/insole"/, `${file}: live price source`);
-    // Every store link names its language and carries the website UTM tags.
-    const links = [...html.matchAll(/href="(https:\/\/store\.jinn-project\.com[^"]*)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
-    assert.ok(links.length >= 5, `${file}: store links`);
-    for (const link of links) {
-      const url = new URL(link);
-      assert.equal(url.searchParams.get('lang'), lang, `${file}: ${link}`);
-      assert.equal(url.searchParams.get('utm_source'), 'jinn-project', `${file}: ${link}`);
-      assert.equal(url.searchParams.get('utm_medium'), 'website', `${file}: ${link}`);
-      assert.ok(url.searchParams.get('utm_content'), `${file}: ${link}`);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const index = ld['@graph'].find(o => o['@type'] === 'CollectionPage').mainEntity;
+    assert.equal(index.numberOfItems,projects.length);
+    assert.deepEqual(index.itemListElement.map(x => x.item.name),projects.map(p => p.name[lang]));
+    assert.deepEqual([...html.matchAll(/data-node="([^"]+)"/g)].map(m=>m[1]).sort(),projects.map(p=>p.id).sort());
+    for (const p of projects) {
+      assert.equal([...html.matchAll(new RegExp(`id="p-${p.id}"`,'g'))].length,1);
+      assert.ok(html.includes(`data-filter="${p.area}"`));
+      assert.ok(html.includes(`data-panel="${p.id}"`));
+      for (const edge of p.related) assert.ok(html.includes(`data-pair="${p.id} ${edge.id}"`));
     }
-    assert.ok(links.some(l => l.includes('/products/insole?') && l.endsWith('#research')), `${file}: research link`);
-    // No price is written into the page; it comes from the store or is left to the store.
-    assert.doesNotMatch(block, /[¥￥]\s?\d/, `${file}: no hard-coded price`);
-    // Grounding Sole remains an in-development card with no store link.
-    const sole = html.match(/<article class="project-card project-sole" id="p-sole">[\s\S]*?<\/article>/)?.[0];
-    assert.ok(sole, `${file}: Grounding Sole card`);
-    assert.match(sole, /status-dev/, `${file}: Grounding Sole in development`);
-    assert.doesNotMatch(sole, /store\.jinn-project\.com/, `${file}: Grounding Sole is not sold`);
+    assert.ok(html.includes(`data-template="${lang==='en'?'Showing {n} of {total} projects':'{total}件中{n}件を表示'}"`));
+    assert.doesNotMatch(html,/32,695|64,000/);
+  }
+});
+
+test('new public records propagate without markup edits and withheld records stay out of the website', () => {
+  const testData = structuredClone(catalog);
+  const sample = {...testData.projects[0],id:'new-work',name:{en:'New work',ja:'新しい作品'},related:[]};
+  testData.projects.push(sample);
+  for (const lang of ['en','ja']) {
+    sample.listed = true;
+    assert.ok(render(testData,lang).includes('data-node="new-work"'));
+    sample.listed = false;
+    assert.equal(render(testData,lang),render(catalog,lang));
+  }
+});
+
+test('business, music and product entries preserve their release stage and localized destinations', () => {
+  for (const [file,lang] of [['index.html','en'],['index-ja.html','ja']]) {
+    const html = read(file);
+    const right = html.match(/<li class="work-item" data-kind="rights">([\s\S]*?)<\/li>/)?.[1];
+    assert.ok(right?.includes('id="p-rights"'));
+    assert.ok(right.includes(lang==='ja'?'研究開発・実証段階':'R&amp;D and pilot testing'));
+    assert.ok(right.includes(lang==='ja'?'href="https://rights.jinn-project.com/"':'href="https://rights.jinn-project.com/en/"'));
+    const doors = html.match(/<nav class="doors wrap"[\s\S]*?<\/nav>/)[0];
+    assert.equal([...doors.matchAll(/<li>/g)].length,7);
+    const music = `href="https://portfolio.jinn-project.com/music/?lang=${lang}"`;
+    assert.ok(doors.includes(music));
+    assert.ok(html.includes(`${music} id="p-music-archive"`));
+    assert.match(html, /data-catalog="https:\/\/portfolio\.jinn-project\.com\/music\/catalog\.json"/);
+    assert.doesNotMatch(html, /data-metric="(?:tracks|lyrics|genres|subgenres)">\d/);
+    const product = html.match(/id="zero-flat" data-store-product="https:\/\/store\.jinn-project\.com\/api\/products\/insole"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(product?.includes('data-store-price') && product.includes('data-store-buy'));
+    assert.doesNotMatch(product, /[¥￥]\s?\d/);
+    const storeLinks = [...html.matchAll(/href="(https:\/\/store\.jinn-project\.com[^"]*)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
+    assert.ok(storeLinks.some(u=>u.hash==='#research'));
+    for (const u of storeLinks) {
+      assert.equal(u.searchParams.get('lang'),lang);
+      assert.equal(u.searchParams.get('utm_source'),'jinn-project');
+      assert.ok(u.searchParams.get('utm_content'));
+    }
+    const prototype = html.match(/<article class="project-card project-sole"[\s\S]*?<\/article>/)[0];
+    assert.match(prototype,/state-development/);
+    assert.doesNotMatch(prototype,/<a\b/);
   }
 });

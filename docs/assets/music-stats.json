@@ -1,0 +1,11 @@
+{
+  "tracks": 1432,
+  "lyrics": 1008,
+  "genres": 28,
+  "subgenres": 69,
+  "checked": "2026-12-03T03:55:21.834Z",
+  "sources": {
+    "catalog": "https://portfolio.jinn-project.com/music/catalog.json",
+    "lyrics": "https://portfolio.jinn-project.com/music/lyrics/manifest.json"
+  }
+}

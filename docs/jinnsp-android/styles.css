@@ -317,9 +317,9 @@ audio { width: 100%; filter: drop-shadow(0 0 10px rgba(34,243,255,0.16)); }
 .mascot::before { content: "Jinn"; position: absolute; inset: auto 10px 12px; color: var(--cyan); font-weight: 900; text-shadow: var(--glow-cyan); }
 .mascot::after { content: "◡"; position: absolute; inset: 34% 0 auto; color: var(--cyan); font-size: 44px; font-weight: 900; text-shadow: var(--glow-cyan); }
 .mascot-idle { border-radius: 28px; }
-.mascot-playing { --mascot-image: url("./assets/mascot/playing.png"); }
-.mascot-searching { --mascot-image: url("./assets/mascot/searching.png"); }
-.mascot-success { --mascot-image: url("./assets/mascot/success.png"); }
+.mascot-playing { --mascot-image: url("./assets/mascot/playing.svg"); }
+.mascot-searching { --mascot-image: url("./assets/mascot/searching.svg"); }
+.mascot-success { --mascot-image: url("./assets/mascot/success.svg"); }
 .tiny-mascot { width: 58px; height: 58px; border-radius: 16px; }
 .tiny-mascot::after { font-size: 24px; }
 .tiny-mascot::before { display: none; }

@@ -6,11 +6,13 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "site-redesign/activity/**"
       - "tests/**"
       - ".github/workflows/site-ci.yml"
   pull_request:
     paths:
       - "docs/**"
+      - "site-redesign/activity/**"
       - "tests/**"
       - ".github/workflows/site-ci.yml"
   workflow_dispatch:
@@ -34,10 +36,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Top pages are generated from docs/index.html
+      - name: Corporate pages, shared navigation and sitemap are in sync
         run: |
           node docs/tools/generate-index-ja.mjs
-          git diff --exit-code -- docs/index.html docs/index-ja.html
+          git diff --exit-code -- docs
 
       - name: Source of Thought Tactics pages are generated from their template
         run: |

@@ -10,6 +10,7 @@
 // compact version of all 36 entries are therefore readable without
 // JavaScript; atlas.js then replaces the compact entries with the full reader.
 // The output is deterministic, so CI can check it is committed in sync.
+import { sitePage } from './page-shell.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -100,7 +101,7 @@ export function buildPage(data) {
   // uses in that language and width (avoids a font swap shifting the page).
   const headScript = "(function(d){var l='ja';try{var p=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('stratagems-language')}catch(e){}var n=String(navigator.language||'').toLowerCase();l=p==='ja'||p==='en'?p:s==='ja'||s==='en'?s:n?(n.indexOf('ja')===0?'ja':'en'):'ja'}catch(e){}d.lang=l;d.className='js';var w=matchMedia('(min-width: 700px)').matches,f=l==='ja'?['fonts/atlas-han-600.woff2']:['../../assets/fonts/instrument-serif-latin.woff2'].concat(w?['fonts/atlas-han-600.woff2']:[]);f.forEach(function(h){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href=h;document.head.appendChild(k)})})(document.documentElement)";
 
-  return `<!doctype html>
+  return sitePage('research/stratagems/index.html', `<!doctype html>
 <html lang="ja" class="no-js">
 <head>
   <meta charset="utf-8">
@@ -234,7 +235,7 @@ data-cf-beacon='{"token":"7da53f8ef3544cf0967279ebd140ff89"}'>
 <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-`;
+`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

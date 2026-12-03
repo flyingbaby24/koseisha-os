@@ -1,0 +1,38 @@
+page,lang,title,production_http,canonical,alternate_languages,description,og,jsonld_blocks,in_sitemap
+/index-ja.html,ja,Jinn Project — 研究・OSS・ゲーム開発,200,https://www.jinn-project.com/index-ja.html,en ja x-default,True,True,1,True
+/,en,"Jinn Project — Research, OSS & Game Development",200,https://www.jinn-project.com/,en ja x-default,True,True,1,True
+/jinnsp/index-ja.html,ja,JinnSP — 音楽ライブラリPWA | Jinn Project,200,https://www.jinn-project.com/jinnsp/index-ja.html,en ja x-default,True,True,1,True
+/jinnsp/,en,JinnSP — Music Library PWA | Jinn Project,200,https://www.jinn-project.com/jinnsp/,en ja x-default,True,True,1,True
+/jinnsp-android/,ja,JinnSP,200,,,False,False,0,True
+/kodomo-atlas/,ja,こどもアトラス — 日本の未来を、地図から。,200,,,True,False,0,False
+/kunizukuri/index-en.html,en,Kunizukuri — Daidarabotchi | Jinn Project,200,https://www.jinn-project.com/kunizukuri/index-en.html,ja en x-default,True,True,0,True
+/kunizukuri/,ja,国創 — Daidarabotchi | Jinn Project,200,https://www.jinn-project.com/kunizukuri/,ja en x-default,True,True,0,True
+/legal/,ja,特定商取引法に基づく表記 | Jinn Project,200,https://www.jinn-project.com/legal/,,True,True,0,False
+/mandalizm/,en,Mandalizm | Jinn Project,200,,,True,False,0,False
+/research/source-of-thought/changelog-ja.html,ja,変更履歴 — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/changelog-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/changelog.html,en,Changelog — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/changelog.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/hate-targeting-system-ja.html,ja,Hate System：配置をターゲット優先度へ変える | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/hate-targeting-system-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/hate-targeting-system.html,en,Hate System: Turning Formation into Target Priority | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/hate-targeting-system.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/resonance-system-ja.html,ja,Resonance：隣接する思想に意味を持たせる | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/resonance-system-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/resonance-system.html,en,Resonance: Making Adjacent Ideas Matter | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/resonance-system.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/skill-generation-pipeline-ja.html,ja,作品の意味を失わないSkill Generation | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/skill-generation-pipeline-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/skill-generation-pipeline.html,en,Skill Generation Without Losing the Source Work | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/skill-generation-pipeline.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/why-build-a-game-from-thought-ja.html,ja,なぜ思想からゲームを作るのか | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/why-build-a-game-from-thought-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/articles/why-build-a-game-from-thought.html,en,Why Build a Game from Thought? | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/articles/why-build-a-game-from-thought.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/index-ja.html,ja,開発履歴 — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/index-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/,en,Development History — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/index.html,en ja x-default,True,True,0,True
+/research/source-of-thought/devblog/post-template-ja.html,ja,開発記事テンプレート | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/post-template-ja.html,en ja x-default,True,True,0,False
+/research/source-of-thought/devblog/post-template.html,en,Development article template | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/devblog/post-template.html,en ja x-default,True,True,0,False
+/research/source-of-thought/gallery-ja.html,ja,実画面 — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/gallery-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/gallery.html,en,Screenshots — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/gallery.html,en ja x-default,True,True,0,True
+/research/source-of-thought/index-ja.html,ja,Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/index-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/,en,Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/,en ja x-default,True,True,0,True
+/research/source-of-thought/roadmap-ja.html,ja,開発状況 — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/roadmap-ja.html,en ja x-default,True,True,0,True
+/research/source-of-thought/roadmap.html,en,Roadmap — Source of Thought | Jinn Project,200,https://www.jinn-project.com/research/source-of-thought/roadmap.html,en ja x-default,True,True,0,True
+/research/stratagems/,ja,36 Stratagems Cognitive Bias Atlas | Jinn Project,200,,,True,True,0,False
+/research/thoughtmap/index-ja.html,ja,ThoughtMap（思考地図） | Jinn Project,200,https://www.jinn-project.com/research/thoughtmap/index-ja.html,en ja x-default,True,True,0,True
+/research/thoughtmap/,en,ThoughtMap | Jinn Project,200,https://www.jinn-project.com/research/thoughtmap/,en ja x-default,True,True,0,True
+/sott/index-ja.html,ja,Source of Thought Tactics — 思想は、領土になる。 | Jinn Project,200,https://www.jinn-project.com/sott/index-ja.html,en ja x-default,True,True,1,True
+/sott/,en,Source of Thought Tactics — Thought becomes territory | Jinn Project,200,https://www.jinn-project.com/sott/,en ja x-default,True,True,1,True
+/support/index-ja.html,ja,任意のチップ | Jinn Project,200,https://www.jinn-project.com/support/index-ja.html,en ja x-default,True,True,0,False
+/support/,en,Leave a Tip | Jinn Project,200,https://www.jinn-project.com/support/,en ja x-default,True,True,0,False

@@ -6,6 +6,7 @@
 // structure in page() and the two string tables below, so the languages cannot drift apart and a
 // regeneration never drops a section. CI runs this script and fails if the committed pages differ.
 // Japanese is written for the page, not translated line by line.
+import { sitePage } from './page-shell.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -278,7 +279,7 @@ function page(s) {
   ] };
   const playLink = `<a class="btn btn-gold btn-play" href="${PLAY_URL}" target="_blank" rel="noopener noreferrer" data-play>${esc(s.play)} <span aria-hidden="true">↗</span><span class="sr-only">${s.ext}</span></a>`;
   const extLink = (href, label, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${href}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span><span class="sr-only">${s.ext}</span></a>`;
-  return `<!doctype html>
+  return sitePage('sott/'+s.file, `<!doctype html>
 <html lang="${s.lang}" class="no-js">
 <head>
   <meta charset="utf-8">
@@ -462,7 +463,7 @@ function page(s) {
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7da53f8ef3544cf0967279ebd140ff89"}'></script>
 </body>
 </html>
-`;
+`);
 }
 
 for (const s of Object.values(L)) fs.writeFileSync(path.join(docs, "sott", s.file), page(s));

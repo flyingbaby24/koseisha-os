@@ -22,6 +22,10 @@
   <link rel="stylesheet" href="../../../../style.css">
   <link rel="stylesheet" href="../../../../i18n/language-switch.css">
   <link rel="stylesheet" href="../../style.css">
+<!-- company:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.jinn-project.com/research/source-of-thought/devblog/articles/resonance-system-ja.html","name":"Resonance：隣接する思想に意味を持たせる | Jinn Project","description":"初期開発の履歴記事。現行Web版の仕様とは区別してください。","inLanguage":"ja","isPartOf":{"@id":"https://www.jinn-project.com/#website"}}</script>
+<link rel="stylesheet" href="../../../../assets/company-links.css">
+<!-- company:end -->
 </head>
 <body class="sot-site lang-ja sot-history">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -38,6 +42,9 @@
 <article class="article"><aside class="sot-archive-note"><strong>ARCHIVE / DEVELOPMENT HISTORY</strong><p>この記事は2026年7月の初期開発記録です。実装方法・係数・状態・計画は当時のもので、現在の公開Web版の仕様を示しません。</p><a class="text-link" href="../../index-ja.html">現行Web版を見る →</a></aside><header class="article-header"><p class="eyebrow">RESONANCE · バトルシステム</p><h1>Resonance：隣接する思想に意味を持たせる</h1><p class="article-meta"><time datetime="2026-07-12">2026年7月12日</time> · 読了7分 · 実装済み</p></header><div class="article-body"><p>Source of ThoughtのCardは独立したユニットではありません。隣接する作品が最終的な戦闘能力を変化させます。Resonanceは、フォーメーションを思想の構成へ変えるシステムです。</p><h2>直接隣接するCardだけがResonanceする</h2><p>現在のルールでは、上・下・左・右の隣接だけを評価します。斜めのCardは影響しません。5×5盤面で関係を読み取りやすくし、局所的な集団が不透明なネットワークになることを防ぎます。</p><p>隣接する各ペアのパラメータプロファイルを比較し、差の絶対値から支援か摩擦かを決定します。複数の隣接効果は合算したうえで上下限をクランプし、極端な組み合わせが戦闘を壊さないよう制御します。</p><h2>戦闘前に確認する</h2><p>Resonanceは当初シミュレーター内にしかありませんでした。現在はBattle Prepで<code>+15%</code>や<code>-10%</code>の補正・最終値として表示され、Cardを移動した結果を即座に確認できます。</p><blockquote>類似度はCardを飾る情報ではありません。どこに配置するかによって、Cardができることを変えます。</blockquote><h2>配置補正とResonanceを分離する</h2><p>グリッド補正は露出と役割を表します。前方は攻撃とHate、後方は防御とHate低下、横位置は追加の変化を与えます。一方、Resonanceは作品間の関係です。計算を分離することで、調整と説明が可能になります。</p><h2>暫定類似度と将来のEmbedding連携</h2><p>Unity単体のMVPでは、<code>cards.csv</code>の10次元パラメータから隣接関係を推定できます。計算をsimilarity providerの背後に置き、将来保存済みEmbeddingを利用するときも戦闘ロジックを書き換えずに済む設計です。</p></div><nav class="article-nav"><a href="why-build-a-game-from-thought-ja.html">← 前の記事：ゲームを作る理由</a><a href="hate-targeting-system-ja.html">次の記事：Hate System →</a></nav></article>
   </main>
   <footer id="contact"><div class="footer-brand"><a class="logo" href="../../../../index-ja.html#top"><img src="../../../../images/logo.png" alt=""><span>JINN PROJECT</span></a><p>見えない構造を可視化するための独立研究、オープンシステム、ゲーム開発。</p></div><div class="footer-links"><div><strong>プロジェクト</strong><a href="../../../../kunizukuri/">国創 — Daidarabotchi</a><a href="../../../../mandalizm/">Mandalizm</a><a href="../../../../jinnsp-android/">JinnSP</a><a href="../../index-ja.html">Source of Thought</a><a href="../../devblog/index-ja.html">開発履歴</a><a href="../../../../research/thoughtmap/index-ja.html">ThoughtMap</a></div><div><strong>研究</strong><a href="../../../../index-ja.html#publications">研究成果</a><a href="../../../../research/stratagems/">Stratagems Atlas</a><a href="https://github.com/flyingbaby24/koseisha-os" target="_blank" rel="noopener noreferrer">Jinn Project GitHub ↗</a></div><div><strong>お問い合わせ</strong><a href="https://linktr.ee/Jinn_project" target="_blank" rel="noopener noreferrer">すべてのリンク ↗</a><a href="https://www.patreon.com/cw/JinnProject" target="_blank" rel="noopener noreferrer">Patreon ↗</a></div></div><div class="footer-bottom"><span>© 2026 Jinn Project</span><span>思想 / 身体 / 素材 / システム</span></div></footer>
+<!-- company:start -->
+<nav class="company-links" aria-label="Jinn Project 活動案内"><a href="../../../../index-ja.html">Jinn Project LLC</a><a href="../../../../index-ja.html#projects">活動一覧</a><a href="../../../../index-ja.html#research">研究・論文</a><a href="../../../../index-ja.html#about">法人概要</a><a href="../../../../index-ja.html#contact">お問い合わせ</a></nav>
+<!-- company:end -->
   <script src="../../../../i18n/language-switch.js"></script>
   <script src="../../../../kunizukuri/shell.js"></script>
   <script src="../../script.js"></script>

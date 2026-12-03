@@ -9,6 +9,17 @@
       content="日本全国の市区町村を、出生率・子ども人口・世帯構造（単独世帯・未婚・高齢者のみの世帯など）から探索する。公的統計に基づくインタラクティブな人口地図。"
     />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <style>
+      @media (max-width: 410px) {
+        .topbar .main-nav button { padding-inline: 5px; }
+        .topbar .topbar-inner { gap: 4px; }
+      }
+      @media (max-width: 360px) {
+        .topbar .brand-name { font-size: 14px; }
+        .topbar .topbar-inner { padding-inline: 6px; }
+        .topbar .main-nav button { gap: 2px; }
+      }
+    </style>
     <title>こどもアトラス — 日本の未来を、地図から。</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

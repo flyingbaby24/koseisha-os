@@ -7,6 +7,9 @@ import { chromium } from "playwright";
 
 const production = process.argv.includes("--production");
 const origin = production ? "https://www.jinn-project.com" : "http://127.0.0.1:4173";
+const registry = JSON.parse(await readFile(new URL("../../../site-redesign/activity/catalog.json", import.meta.url), "utf8"));
+const listed = registry.projects.filter(project => project.listed);
+const atlas = listed.find(project => project.id === "kodomo-atlas");
 const appUrl = `${origin}/kodomo-atlas/`;
 const prefix = production ? "production" : "static-preview";
 const out = new URL("../qa/", import.meta.url);
@@ -66,10 +69,11 @@ try {
     await page.goto(`${origin}${language}`, { waitUntil: "networkidle" });
     const card = page.locator("#p-kodomo-atlas");
     assert.equal(await card.getAttribute("href"), "/kodomo-atlas/");
-    assert((await card.textContent()).includes("Kodomo Atlas"));
-    assert.equal(await page.locator(".work-item").count(), 8);
+    const locale = language.includes("ja") ? "ja" : "en";
+    assert((await card.textContent()).includes(atlas.name[locale]));
+    assert.equal(await page.locator(".work-item").count(), listed.length);
     if (language.includes("ja")) {
-      assert((await card.textContent()).includes("全国の出生率と子どもの人口分布"));
+      assert((await card.textContent()).includes(atlas.description.ja));
       await shot(page, "home", card);
     }
   }
@@ -78,7 +82,7 @@ try {
   assert.equal(await page.locator(".map-canvas svg path.leaflet-interactive").count(), 1902);
   assert.equal(await page.locator(".detail-big-number").textContent(), "1.33");
   assert.equal(await page.locator(".map-key .ramp-national").textContent(), "全国 1.33");
-  pass("English/Japanese project cards, eight existing/new entries, top-to-app navigation and nationwide map");
+  pass("English/Japanese project cards, public directory entries, top-to-app navigation and nationwide map");
   await shot(page, "atlas");
   await page.getByRole("button", { name: "2つの指標を比較", exact: true }).click();
   await page.getByRole("combobox", { name: "比較する2つ目の指標" }).selectOption("childShare");

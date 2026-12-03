@@ -1,5 +1,7 @@
 # Jinn Project site redesign (2026-10)
 
+This document records the October design and its original verification. The December corporate directory, current editing instructions and release checks are in [the activity register](activity/README.md).
+
 Audit findings: [AUDIT.md](AUDIT.md). This file covers the information
 architecture, the design system, how to build, and verification results.
 
@@ -71,15 +73,14 @@ disables all of it.
 ## Building
 
 ```sh
-# 1. Edit docs/index.html (English source of truth)
-# 2. Regenerate both pages (SEO head + Japanese page)
+# 1. Edit site-redesign/activity/catalog.json for project updates.
+# 2. Regenerate the bilingual corporate pages and sitemap.
 node docs/tools/generate-index-ja.mjs
 # 3. Test
 node --test tests/*.mjs
 ```
 
-The generator fails if any English string it translates no longer exists, so
-the Japanese page cannot silently drift. CI (`.github/workflows/site-ci.yml`)
+The current generator reads bilingual records from the activity register. CI (`.github/workflows/site-ci.yml`)
 checks the committed pages equal the generator output and runs the tests.
 
 Derived images: `python3 site-redesign/tools/build_assets.py` (Pillow) writes
