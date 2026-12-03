@@ -65,10 +65,10 @@ test('the sitemap includes both introduction routes and has no duplicate URL ent
   assert.ok(urls.includes('https://www.jinn-project.com/research/thoughtmap/index-ja.html'));
 });
 
-test('the top-page localization source preserves the new link and translations', () => {
-  const source = read('tools/generate-index-ja.mjs');
-  assert.ok(source.includes('"About ThoughtMap":"ThoughtMapについて"'));
-  assert.ok(source.includes('"Explore ThoughtMap →":"ThoughtMapについて →"'));
-  assert.ok(source.includes('href="research/thoughtmap/index-ja.html"'));
+test('the project registry preserves the localized ThoughtMap introduction', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(root,'site-redesign/activity/catalog.json')));
+  const map = registry.projects.find(p => p.id === 'map');
+  assert.equal(map.url.en,authority);
+  assert.deepEqual(map.links[0].label,{ en:'About ThoughtMap',ja:'ThoughtMapについて' });
+  assert.equal(map.links[0].url.ja,'research/thoughtmap/index-ja.html');
 });
-

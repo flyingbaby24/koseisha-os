@@ -1,4 +1,4 @@
-const CACHE_NAME = "jinnsp-android-pwa-v3-icons";
+const CACHE_NAME = "jinnsp-android-pwa-v4-mascots";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,10 @@ const ASSETS = [
   "./icons/icon-jinnsp-v3-192.png",
   "./icons/icon-jinnsp-v3-512.png",
   "./icons/apple-touch-icon-v3.png",
-  "./assets/mascot/idle.svg"
+  "./assets/mascot/idle.svg",
+  "./assets/mascot/playing.svg",
+  "./assets/mascot/searching.svg",
+  "./assets/mascot/success.svg"
 ];
 
 self.addEventListener("install", (event) => {

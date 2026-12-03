@@ -6,8 +6,29 @@
   <meta name="description" content="Mandalizm is a browser-based rhythm game and real-time generative art system. Play a song and the performance paints itself.">
   <meta name="theme-color" content="#070b10">
   <title>Mandalizm | Jinn Project</title>
+  <link rel="canonical" href="https://www.jinn-project.com/mandalizm/">
+  <link rel="alternate" hreflang="en" href="https://www.jinn-project.com/mandalizm/">
+  <link rel="alternate" hreflang="ja" href="https://www.jinn-project.com/mandalizm/index-ja.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.jinn-project.com/mandalizm/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinn Project">
+  <meta property="og:url" content="https://www.jinn-project.com/mandalizm/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:title" content="Mandalizm | Jinn Project">
+  <meta property="og:description" content="Mandalizm is a browser-based rhythm game and real-time generative art system. Play a song and the performance paints itself.">
+  <meta property="og:image" content="https://www.jinn-project.com/images/mandalizm-hero.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Mandalizm gameplay with waves converging on a mandala">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mandalizm | Jinn Project">
+  <meta name="twitter:description" content="Mandalizm is a browser-based rhythm game and real-time generative art system. Play a song and the performance paints itself.">
+  <meta name="twitter:image" content="https://www.jinn-project.com/images/mandalizm-hero.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.jinn-project.com/mandalizm/","name":"Mandalizm | Jinn Project","description":"Mandalizm is a browser-based rhythm game and real-time generative art system. Play a song and the performance paints itself.","inLanguage":"en","about":{"@type":"VideoGame","name":"Mandalizm","url":"https://mandalizm.pages.dev/","gamePlatform":"Web browser","image":"https://www.jinn-project.com/images/mandalizm-hero.webp","publisher":{"@type":"Organization","name":"Jinn Project","url":"https://www.jinn-project.com/"}}}</script>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="mandalizm.css">
+  <link rel="stylesheet" href="../i18n/language-switch.css">
 
   <style>
     .mz-pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
@@ -18,6 +39,9 @@
     .mz-pack-tag{font-size:.72rem;letter-spacing:.12em;opacity:.72}
     .mz-inline-link{color:inherit;text-decoration:underline;text-underline-offset:4px}
   </style>
+<!-- company:start -->
+<link rel="stylesheet" href="../assets/company-links.css">
+<!-- company:end -->
 </head>
 <body class="mandalizm-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,13 +50,19 @@
       <img src="../images/logo.png" alt="">
       <span>JINN PROJECT<small>RESEARCH &amp; DEVELOPMENT</small></span>
     </a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="site-nav" aria-label="Mandalizm navigation">
-      <a href="#about">About</a><a href="#play">How to Play</a><a href="#visuals">Visual Art</a><a href="#palette">Palette</a><a href="#capture">Keep a Run</a><a href="#songpacks">SongPacks</a><a href="#technical">Technical</a><a href="https://mandalizm.pages.dev/" target="_blank" rel="noopener">Play ↗</a>
+    <button class="nav-toggle" type="button" aria-label="Navigation menu" aria-controls="mandalizm-nav" aria-expanded="false"><span></span><span></span></button>
+    <nav class="site-nav" id="mandalizm-nav" aria-label="Mandalizm navigation">
+      <a href="#about">About</a><a href="#play">How to Play</a><a href="#visuals">Visual Art</a><a href="#palette">Palette</a><a href="#capture">Keep a Run</a><a href="#songpacks">SongPacks</a><a href="#technical">Technical</a><a href="https://mandalizm.pages.dev/" target="_blank" rel="noopener noreferrer">Play ↗</a>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="./" lang="en" hreflang="en" aria-current="true">English</a>
+      <span aria-hidden="true">/</span>
+      <a href="index-ja.html" lang="ja" hreflang="ja">日本語</a>
     </nav>
   </header>
 
-  <main id="main">
+  <noscript><style>.mandalizm-page .reveal{opacity:1;transform:none}</style></noscript>
+  <main id="main" tabindex="-1">
     <section class="mandalizm-hero">
       <div class="mandala-stage" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
       <div class="mandalizm-hero-copy">
@@ -41,8 +71,8 @@
         <p class="hero-subtitle">Rhythm Game × Real-time Generative Art</p>
         <p class="mz-hero-line">Play a song, and the way you play it paints the picture.</p>
         <div class="mz-cta-row">
-          <a class="mz-cta mz-cta--primary" href="https://mandalizm.pages.dev/" target="_blank" rel="noopener">Play Mandalizm ↗</a>
-          <a class="mz-cta mz-cta--ghost" href="https://github.com/flyingbaby24/Mandalizm" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="mz-cta mz-cta--primary" href="https://mandalizm.pages.dev/" target="_blank" rel="noopener noreferrer">Play Mandalizm ↗</a>
+          <a class="mz-cta mz-cta--ghost" href="https://github.com/flyingbaby24/koseisha-os/tree/main/11_Mandalizm" target="_blank" rel="noopener noreferrer">Project notes on GitHub</a>
         </div>
         <p class="mz-hero-note">Runs in a modern desktop browser. No install. <strong>Songs are not bundled</strong> — bring your own SongPack.</p>
       </div>
@@ -91,13 +121,13 @@
 
       <div class="mz-shot-grid">
         <figure class="mz-shot">
-          <a href="../images/mandalizm-ink-paint.webp" target="_blank" rel="noopener">
+          <a href="../images/mandalizm-ink-paint.webp" target="_blank" rel="noopener noreferrer">
             <img src="../images/mandalizm-ink-paint.webp" width="1200" height="675" loading="lazy" alt="INK_PAINT: opaque magenta, green and yellow pigment covering most of the field, with the mandala showing through in the middle.">
           </a>
           <figcaption><strong>INK_PAINT</strong><span>Opaque pigment. A hit throws a controlled splat, a miss bursts across the field, and the ink stays where it landed.</span></figcaption>
         </figure>
         <figure class="mz-shot">
-          <a href="../images/mandalizm-watercolor.webp" target="_blank" rel="noopener">
+          <a href="../images/mandalizm-watercolor.webp" target="_blank" rel="noopener noreferrer">
             <img src="../images/mandalizm-watercolor.webp" width="1200" height="675" loading="lazy" alt="WATERCOLOR: translucent violet and teal washes layered over the mandala, which stays visible through the paint.">
           </a>
           <figcaption><strong>WATERCOLOR</strong><span>The same events as translucent wash. Layers stack instead of covering, and the mandala keeps showing through.</span></figcaption>
@@ -106,7 +136,7 @@
 
       <div class="mz-split">
         <figure class="mz-shot">
-          <a href="../images/mandalizm-visual-controls.webp" target="_blank" rel="noopener">
+          <a href="../images/mandalizm-visual-controls.webp" target="_blank" rel="noopener noreferrer">
             <img src="../images/mandalizm-visual-controls.webp" width="1200" height="675" loading="lazy" alt="The in-game VISUAL panel showing the gameplay wave materials, selection mode, palette and recording controls, with the run continuing beside it.">
           </a>
           <figcaption><strong>Change it while you play</strong><span>The VISUAL panel picks the material, how it is chosen, and the palette.</span></figcaption>
@@ -126,13 +156,13 @@
       </div>
       <div class="mz-shot-grid">
         <figure class="mz-shot">
-          <a href="../images/mandalizm-ink-paint.webp" target="_blank" rel="noopener">
+          <a href="../images/mandalizm-ink-paint.webp" target="_blank" rel="noopener noreferrer">
             <img src="../images/mandalizm-ink-paint.webp" width="1200" height="675" loading="lazy" alt="INK_PAINT with the PRIMARY palette: magenta, green and yellow pigment.">
           </a>
           <figcaption><strong>INK_PAINT · PRIMARY</strong><span>Magenta, green and yellow, meeting at hard edges.</span></figcaption>
         </figure>
         <figure class="mz-shot">
-          <a href="../images/mandalizm-ink-paint-cool.webp" target="_blank" rel="noopener">
+          <a href="../images/mandalizm-ink-paint-cool.webp" target="_blank" rel="noopener noreferrer">
             <img src="../images/mandalizm-ink-paint-cool.webp" width="1200" height="675" loading="lazy" alt="INK_PAINT with the COOL palette: the same material in the same run, rendered in green, blue and violet.">
           </a>
           <figcaption><strong>INK_PAINT · COOL</strong><span>The same material in the same run, one minute apart — only the palette changed.</span></figcaption>
@@ -152,7 +182,7 @@
         <article><span>OFFLINE</span><h3>Video Export</h3><p>A re-render: the replay drawn again frame by frame, away from real time, up to 4K with the audio muxed in.</p><b>EXPORT VIDEO</b></article>
       </div>
       <figure class="mz-shot mz-shot--wide">
-        <a href="../images/mandalizm-replay-recording.webp" target="_blank" rel="noopener">
+        <a href="../images/mandalizm-replay-recording.webp" target="_blank" rel="noopener noreferrer">
           <img src="../images/mandalizm-replay-recording.webp" width="1200" height="675" loading="lazy" alt="The result screen with the replay controls, the recording controls and the export panel shown as three separate groups.">
         </a>
         <figcaption><strong>All three, on the result screen</strong><span>Replay, recording and export sit in separate groups so a saved performance is never mistaken for a saved video.</span></figcaption>
@@ -170,49 +200,49 @@
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>ORIBE-KUSOGE.exe</h3>
           <p>Generated SongPack · 44.64 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/ORIBE-KUSOGE.exe.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/ORIBE-KUSOGE.exe.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>OS mismatch syndrome (1)</h3>
           <p>Generated SongPack · 19.32 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/OS%20mismatch%20syndrome%20%281%29.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/OS%20mismatch%20syndrome%20%281%29.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>名言っぽくしただけですが何か？</h3>
           <p>Generated SongPack · 41.16 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E5%90%8D%E8%A8%80%E3%81%A3%E3%81%BD%E3%81%8F%E3%81%97%E3%81%9F%E3%81%A0%E3%81%91%E3%81%A7%E3%81%99%E3%81%8C%E4%BD%95%E3%81%8B%EF%BC%9F.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E5%90%8D%E8%A8%80%E3%81%A3%E3%81%BD%E3%81%8F%E3%81%97%E3%81%9F%E3%81%A0%E3%81%91%E3%81%A7%E3%81%99%E3%81%8C%E4%BD%95%E3%81%8B%EF%BC%9F.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>未完こそ、かわいい。</h3>
           <p>Generated SongPack · 56.13 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E6%9C%AA%E5%AE%8C%E3%81%93%E3%81%9D%E3%80%81%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84%E3%80%82.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E6%9C%AA%E5%AE%8C%E3%81%93%E3%81%9D%E3%80%81%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84%E3%80%82.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>法は最強♡</h3>
           <p>Generated SongPack · 23.97 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E6%B3%95%E3%81%AF%E6%9C%80%E5%BC%B7%E2%99%A1.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E6%B3%95%E3%81%AF%E6%9C%80%E5%BC%B7%E2%99%A1.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>独身税パレード♡</h3>
           <p>Generated SongPack · 40.4 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E7%8B%AC%E8%BA%AB%E7%A8%8E%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%E2%99%A1.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E7%8B%AC%E8%BA%AB%E7%A8%8E%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%E2%99%A1.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>積層ミス</h3>
           <p>Generated SongPack · 48.6 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E7%A9%8D%E5%B1%A4%E3%83%9F%E3%82%B9.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E7%A9%8D%E5%B1%A4%E3%83%9F%E3%82%B9.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
         <article class="mz-pack-card">
           <span class="mz-pack-tag">AUTO GENERATED</span>
           <h3>迷惑名人</h3>
           <p>Generated SongPack · 52.95 MB</p>
-          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E8%BF%B7%E6%83%91%E5%90%8D%E4%BA%BA.zip" target="_blank" rel="noopener" download>Download SongPack ↓</a>
+          <a class="mz-cta mz-cta--ghost" href="https://pub-ce79f377b17a45b38d6b9b72e315604d.r2.dev/Public/charts/%E8%BF%B7%E6%83%91%E5%90%8D%E4%BA%BA.zip" target="_blank" rel="noopener noreferrer" download>Download SongPack ↓</a>
         </article>
       </div>
       <div class="mz-note">
@@ -251,15 +281,19 @@
       <p class="eyebrow">08 / PLAY</p>
       <h2>Bring a song.<br>Leave with a picture.</h2>
       <div class="mz-cta-row">
-        <a class="mz-cta mz-cta--primary" href="https://mandalizm.pages.dev/" target="_blank" rel="noopener">Play Mandalizm ↗</a>
-        <a class="mz-cta mz-cta--ghost" href="https://github.com/flyingbaby24/Mandalizm" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        <a class="mz-cta mz-cta--primary" href="https://mandalizm.pages.dev/" target="_blank" rel="noopener noreferrer">Play Mandalizm ↗</a>
+        <a class="mz-cta mz-cta--ghost" href="https://github.com/flyingbaby24/koseisha-os/tree/main/11_Mandalizm" target="_blank" rel="noopener noreferrer">Project notes on GitHub</a>
       </div>
-      <p>Source-available, all rights reserved. See the repository for the licence.</p>
+      <p>© Jinn Project. All rights reserved.</p>
     </section>
   </main>
 
   <footer class="mandalizm-footer"><a class="logo" href="../index.html"><img src="../images/logo.png" alt=""><span>JINN PROJECT</span></a><a class="back-home" href="../index.html">← Back to Jinn Project</a><div class="footer-bottom"><span>© 2026 Jinn Project</span><span>MANDALIZM / PLAYABLE</span></div></footer>
+<!-- company:start -->
+<nav class="company-links" aria-label="Jinn Project directory"><a href="../index.html">Jinn Project LLC</a><a href="../index.html#projects">Activities</a><a href="../index.html#research">Research</a><a href="../index.html#about">Company</a><a href="../index.html#contact">Contact</a></nav>
+<!-- company:end -->
   <script src="../script.js"></script>
+  <script src="../i18n/language-switch.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7da53f8ef3544cf0967279ebd140ff89"}'></script>
 </body>
 </html>

@@ -42,7 +42,7 @@ test('current pages contain no old platform, wishlist or screenshot placeholder 
   for(const p of ['index.html','index-ja.html']) {
     const h=fs.readFileSync(path.join(docs,p),'utf8');
     assert.doesNotMatch(h,/Screenshot Placeholder|スクリーンショット プレースホルダー/);
-    assert.ok(h.includes('screenshots/web-v1/battle.jpg'));
+    assert.ok(h.includes('assets/img/sot-battle-640.webp'));
   }
 });
 

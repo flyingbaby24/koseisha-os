@@ -1,0 +1,851 @@
+{
+  "areas": [
+    {
+      "id": "research",
+      "name": {
+        "en": "Research & Cognition",
+        "ja": "研究・認知"
+      }
+    },
+    {
+      "id": "game",
+      "name": {
+        "en": "Games & Simulation",
+        "ja": "ゲーム・シミュレーション"
+      }
+    },
+    {
+      "id": "art",
+      "name": {
+        "en": "Art & Culture",
+        "ja": "芸術・文化"
+      }
+    },
+    {
+      "id": "rights",
+      "name": {
+        "en": "Rights & Infrastructure",
+        "ja": "権利・社会基盤"
+      }
+    },
+    {
+      "id": "tool",
+      "name": {
+        "en": "Technology & Tools",
+        "ja": "技術・ツール"
+      }
+    },
+    {
+      "id": "body",
+      "name": {
+        "en": "Body & Material",
+        "ja": "身体・素材"
+      }
+    }
+  ],
+  "statuses": {
+    "public": {
+      "en": "Public",
+      "ja": "公開中"
+    },
+    "playable": {
+      "en": "Playable",
+      "ja": "プレイ可能"
+    },
+    "alpha": {
+      "en": "Public alpha",
+      "ja": "公開アルファ"
+    },
+    "pilot": {
+      "en": "R&D and pilot testing",
+      "ja": "研究開発・実証段階"
+    },
+    "internal": {
+      "en": "Internal research · public recording",
+      "ja": "内部研究・記録公開"
+    },
+    "development": {
+      "en": "In development · unreleased",
+      "ja": "研究開発中・製品未公開"
+    },
+    "store": {
+      "en": "Check store availability",
+      "ja": "販売状況はストアで確認"
+    }
+  },
+  "projects": [
+    {
+      "id": "music-archive",
+      "name": {
+        "en": "Music Archive",
+        "ja": "Music Archive"
+      },
+      "description": {
+        "en": "A listening library of original recordings. Browse jacket art or follow a genre, instrument or cultural tradition. Search track titles, tags and lyrics across the collection.",
+        "ja": "オリジナル楽曲を収めた音楽文化アーカイブ。ジャケットから選ぶほか、ジャンル・楽器・文化圏をたどったり、曲名・タグや歌詞の全文から録音を探したりできます。"
+      },
+      "area": "art",
+      "status": "public",
+      "url": {
+        "en": "https://portfolio.jinn-project.com/music/?lang=en",
+        "ja": "https://portfolio.jinn-project.com/music/?lang=ja"
+      },
+      "thumbnail": "assets/img/music-archive-whale.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "related": [
+        {
+          "id": "archive",
+          "reason": {
+            "en": "The portfolio links its listening library with its moving-image collection.",
+            "ja": "ポートフォリオ内で、録音を聴く音楽図書館と映像を鑑賞する美術館を行き来できます。"
+          },
+          "evidence": "https://portfolio.jinn-project.com/music/"
+        }
+      ],
+      "sources": {
+        "catalog": "https://portfolio.jinn-project.com/music/catalog.json",
+        "lyrics": "https://portfolio.jinn-project.com/music/lyrics/manifest.json"
+      },
+      "links": [],
+      "action": {
+        "en": "Listen to the archive",
+        "ja": "楽曲を聴く"
+      },
+      "plate": {
+        "en": "Cover art from the music collection",
+        "ja": "音楽アーカイブのジャケットアート"
+      },
+      "update": {
+        "label": {
+          "en": "Music Archive joins the official site",
+          "ja": "公式サイトに音楽アーカイブを掲載"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/dd20992fc38c9f47ef63387016c7557b6b164dcb"
+      }
+    },
+    {
+      "id": "archive",
+      "name": {
+        "en": "Infinite Archive",
+        "ja": "Infinite Archive"
+      },
+      "description": {
+        "en": "A spatial museum for music videos. Walk through the WebGL corridor, bring a work forward, or browse its production notes in the library.",
+        "ja": "ミュージックビデオを収蔵する空間型美術館。WebGLの回廊で映像を選んで再生でき、作品一覧から制作記録も読めます。"
+      },
+      "area": "art",
+      "status": "public",
+      "url": {
+        "en": "https://portfolio.jinn-project.com/",
+        "ja": "https://portfolio.jinn-project.com/ja/"
+      },
+      "thumbnail": "assets/img/archive-corridor-960.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": "2026-11-26",
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Browse the video library",
+            "ja": "映像作品一覧"
+          },
+          "url": {
+            "en": "https://portfolio.jinn-project.com/library/",
+            "ja": "https://portfolio.jinn-project.com/ja/library/"
+          }
+        }
+      ],
+      "action": {
+        "en": "Enter the museum",
+        "ja": "美術館に入る"
+      },
+      "plate": {
+        "en": "Inside the video exhibition",
+        "ja": "映像作品を展示する回廊"
+      },
+      "update": {
+        "label": {
+          "en": "Infinite Archive exhibition introduced",
+          "ja": "映像美術館の紹介を公開"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/71713e5b2736ceffcc9b756061fa8319201e5ec5"
+      },
+      "works": [
+        {
+          "id": "guardians-of-the-original",
+          "name": "Guardians of the Original",
+          "image": "assets/img/archive/guardians-of-the-original-240.webp",
+          "duration": "3:40"
+        },
+        {
+          "id": "trace-of-choices",
+          "name": "Trace of Choices",
+          "image": "assets/img/archive/trace-of-choices-240.webp",
+          "duration": "2:55"
+        },
+        {
+          "id": "human",
+          "name": "Human",
+          "image": "assets/img/archive/human-240.webp",
+          "duration": "1:25"
+        },
+        {
+          "id": "million-consumer",
+          "name": "Million consumer",
+          "image": "assets/img/archive/million-consumer-480.webp",
+          "duration": "3:10"
+        },
+        {
+          "id": "meaning-hollow",
+          "name": "Meaning Hollow",
+          "image": "assets/img/archive/meaning-hollow-240.webp",
+          "duration": "0:50"
+        },
+        {
+          "id": "wrapped-too-beautifully",
+          "name": "Wrapped Too Beautifully",
+          "image": "assets/img/archive/wrapped-too-beautifully-240.webp",
+          "duration": "1:33"
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "name": {
+        "en": "Jinn Rights",
+        "ja": "Jinn Rights"
+      },
+      "description": {
+        "en": "Copyright and licensing infrastructure for direct agreements between rights holders and users. The pilot covers publishing terms, applications, approval, final confirmation and checking agreement records. The project also publishes copyright education.",
+        "ja": "権利者と利用希望者が直接利用許諾を交わすための著作権・ライセンス事業です。条件提示、申請、承認、最終確認、契約記録の照合を研究・実証し、著作権と利用許諾の啓発にも取り組んでいます。"
+      },
+      "area": "rights",
+      "status": "pilot",
+      "url": {
+        "en": "https://rights.jinn-project.com/en/",
+        "ja": "https://rights.jinn-project.com/"
+      },
+      "thumbnail": "assets/img/jinn-rights-mark.svg",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": "2026-12-01",
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Read the business overview",
+        "ja": "事業紹介を読む"
+      },
+      "update": {
+        "label": {
+          "en": "Bilingual Jinn Rights business pages linked",
+          "ja": "日英のJinn Rights事業紹介を掲載"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/8c1a596be480d16ab88c7379c5e18f5395511134"
+      }
+    },
+    {
+      "id": "map",
+      "name": {
+        "en": "ThoughtMap",
+        "ja": "ThoughtMap"
+      },
+      "description": {
+        "en": "An open-source research platform for finding and comparing writing by meaning, and exploring the semantic profiles used in games.",
+        "ja": "作品を意味から検索・比較するオープンソースの研究基盤。作品間の関係を読み解き、意味プロファイルをゲームにも応用しています。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "https://koseisha-os.onrender.com/",
+        "ja": "https://koseisha-os.onrender.com/"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [
+        {
+          "id": "sot",
+          "reason": {
+            "en": "Semantic profiles inform cards, affinities and formations.",
+            "ja": "作品の意味プロファイルをカードの相性や陣形に応用しています。"
+          },
+          "evidence": "research/source-of-thought/"
+        },
+        {
+          "id": "sott",
+          "reason": {
+            "en": "The project lineage traces tactical units back to semantic profiles of works.",
+            "ja": "作品の意味プロファイルを戦術ユニットに応用する研究の系譜です。"
+          },
+          "evidence": "sott/#lineage"
+        }
+      ],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "About ThoughtMap",
+            "ja": "ThoughtMapについて"
+          },
+          "url": {
+            "en": "research/thoughtmap/",
+            "ja": "research/thoughtmap/index-ja.html"
+          }
+        }
+      ],
+      "action": {
+        "en": "Launch ThoughtMap",
+        "ja": "ThoughtMapを開く"
+      }
+    },
+    {
+      "id": "atlas",
+      "name": {
+        "en": "Stratagems Atlas",
+        "ja": "兵法三十六計アトラス"
+      },
+      "description": {
+        "en": "An interactive reading of the Thirty-Six Stratagems through cognitive biases, behavioural economics and primary sources.",
+        "ja": "兵法三十六計を、認知バイアスや行動経済学、原典の記述から読み比べるインタラクティブな研究資料です。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "research/stratagems/?lang=en",
+        "ja": "research/stratagems/?lang=ja"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Explore the stratagems",
+        "ja": "三十六計を読む"
+      }
+    },
+    {
+      "id": "kodomo-atlas",
+      "name": {
+        "en": "Kodomo Atlas",
+        "ja": "こどもアトラス"
+      },
+      "description": {
+        "en": "Explore fertility rates, the child population and household composition on a municipality map of Japan. The interactive map uses official statistics and is in Japanese.",
+        "ja": "公的統計に基づき、日本の市区町村ごとの出生率、子どもの人口分布、単独世帯などの世帯構造を地図上で探索・比較できます。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "/kodomo-atlas/",
+        "ja": "/kodomo-atlas/"
+      },
+      "thumbnail": "assets/img/kodomo-atlas-640.webp",
+      "listed": true,
+      "publishedAt": "2026-11-03",
+      "updatedAt": "2026-11-03",
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {
+        "data": "kodomo-atlas/data/statistics.json"
+      },
+      "links": [],
+      "action": {
+        "en": "Open the map (Japanese)",
+        "ja": "地図を開く"
+      },
+      "update": {
+        "label": {
+          "en": "Household statistics added to the map",
+          "ja": "地図に世帯構造の統計を追加"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/c4287cb17bfc6cddf07fa652fbb23dd1dde3b7be"
+      }
+    },
+    {
+      "id": "publications",
+      "name": {
+        "en": "Papers & research records",
+        "ja": "論文・研究記録"
+      },
+      "description": {
+        "en": "Research on cognition, circulation and the body. Read the author’s publication record and open the deposited papers through their persistent identifiers.",
+        "ja": "認知、循環、身体に関する研究。ORCIDで著者の業績を照合し、各論文の永続識別子から公開記録を読めます。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "https://orcid.org/0009-0008-6292-2429",
+        "ja": "https://orcid.org/0009-0008-6292-2429"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Flow-Based Grounding Mechanism",
+            "ja": "足裏の共振をめぐる生体力学的仮説"
+          },
+          "url": {
+            "en": "https://zenodo.org/records/17489704",
+            "ja": "https://zenodo.org/records/17489704"
+          }
+        },
+        {
+          "label": {
+            "en": "Low-temperature adhesion between ePTFE and TPU",
+            "ja": "ePTFEとTPUの低温接着に関する研究記録"
+          },
+          "url": {
+            "en": "https://zenodo.org/records/17424905",
+            "ja": "https://zenodo.org/records/17424905"
+          }
+        },
+        {
+          "label": {
+            "en": "The Paradox of High IQ",
+            "ja": "高IQのパラドックス"
+          },
+          "url": {
+            "en": "https://zenodo.org/records/17400572",
+            "ja": "https://zenodo.org/records/17400572"
+          }
+        }
+      ],
+      "action": {
+        "en": "View the research record",
+        "ja": "研究業績を見る"
+      }
+    },
+    {
+      "id": "sot",
+      "name": {
+        "en": "Source of Thought",
+        "ja": "Source of Thought"
+      },
+      "description": {
+        "en": "Literature, philosophy and science become cards. Build a deck, choose a formation and play the public browser build as a guest.",
+        "ja": "文学・哲学・科学の作品をカードにした戦略ゲーム。デッキと陣形を組み、公開Web版をゲストでプレイできます。"
+      },
+      "area": "game",
+      "status": "playable",
+      "url": {
+        "en": "research/source-of-thought/",
+        "ja": "research/source-of-thought/index-ja.html"
+      },
+      "thumbnail": "assets/img/sot-battle-640.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [
+        {
+          "id": "sott",
+          "reason": {
+            "en": "Two games interpret the same line of research as cards and territory.",
+            "ja": "同じ研究の系譜から、カード戦と領域を争う戦術ゲームが生まれました。"
+          },
+          "evidence": "sott/#lineage"
+        }
+      ],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Play in the browser",
+            "ja": "ブラウザで遊ぶ"
+          },
+          "url": {
+            "en": "https://sot-web.onrender.com/",
+            "ja": "https://sot-web.onrender.com/"
+          }
+        },
+        {
+          "label": {
+            "en": "Gameplay gallery",
+            "ja": "プレイ画面"
+          },
+          "url": {
+            "en": "research/source-of-thought/gallery.html",
+            "ja": "research/source-of-thought/gallery-ja.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Roadmap",
+            "ja": "ロードマップ"
+          },
+          "url": {
+            "en": "research/source-of-thought/roadmap.html",
+            "ja": "research/source-of-thought/roadmap-ja.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Development blog",
+            "ja": "開発ブログ"
+          },
+          "url": {
+            "en": "research/source-of-thought/devblog/",
+            "ja": "research/source-of-thought/devblog/index-ja.html"
+          }
+        }
+      ],
+      "action": {
+        "en": "Game and rules",
+        "ja": "ゲームと遊び方"
+      }
+    },
+    {
+      "id": "sott",
+      "name": {
+        "en": "Source of Thought Tactics",
+        "ja": "Source of Thought Tactics"
+      },
+      "description": {
+        "en": "A desktop-browser tactics alpha. Place units based on cultural works and contest territory across a network.",
+        "ja": "文化作品に基づくユニットを配置し、ネットワーク上の領域を争う戦術ゲーム。PCブラウザ向けのアルファ版を公開しています。"
+      },
+      "area": "game",
+      "status": "alpha",
+      "url": {
+        "en": "sott/",
+        "ja": "sott/index-ja.html"
+      },
+      "thumbnail": "assets/img/sott-battle-480.webp",
+      "listed": true,
+      "publishedAt": "2026-11-19",
+      "updatedAt": "2026-11-20",
+      "checkedAt": "2026-12-03",
+      "related": [
+        {
+          "id": "ai-session",
+          "reason": {
+            "en": "A local language model played a recorded match with character commentary.",
+            "ja": "ローカル言語モデルを外部プレイヤーにつなぎ、キャラクターが対戦を実況した実験です。"
+          },
+          "evidence": "sott/#ai"
+        }
+      ],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Visit the tactics project",
+        "ja": "ゲームの詳細"
+      },
+      "update": {
+        "label": {
+          "en": "Public TACTICAL alpha linked",
+          "ja": "TACTICALの公開アルファ版を案内"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/2cf4af93e67d44421bcec2f8fde8958a276ee203"
+      }
+    },
+    {
+      "id": "kunizukuri",
+      "name": {
+        "en": "Kunizukuri · Daidarabotchi",
+        "ja": "国創 — ダイダラボッチ"
+      },
+      "description": {
+        "en": "Follow one giant across a sumi-ink landscape. Land, settlements and memory change over the course of a simulation.",
+        "ja": "水墨の世界でダイダラボッチの行き先を示すと、大地と集落が変わり、その記憶が受け継がれていくシミュレーションです。"
+      },
+      "area": "game",
+      "status": "alpha",
+      "url": {
+        "en": "kunizukuri/index-en.html",
+        "ja": "kunizukuri/"
+      },
+      "thumbnail": "assets/img/kunizukuri-world-960.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Play the alpha",
+            "ja": "アルファ版で遊ぶ"
+          },
+          "url": {
+            "en": "https://jinn-kunizukuri.pages.dev/",
+            "ja": "https://jinn-kunizukuri.pages.dev/"
+          }
+        }
+      ],
+      "action": {
+        "en": "Explore the simulation",
+        "ja": "シミュレーションを見る"
+      },
+      "plate": {
+        "en": "A landscape from the public alpha",
+        "ja": "公開アルファ版の風景"
+      }
+    },
+    {
+      "id": "mandalizm",
+      "name": {
+        "en": "Mandalizm",
+        "ja": "Mandalizm"
+      },
+      "description": {
+        "en": "A rhythm game in which each performance paints a moving artwork. Replay a session, change its palette and record the result.",
+        "ja": "音に合わせた演奏が、動く絵画に変わるリズムゲーム。演奏を再生し、色を選んで映像として記録できます。"
+      },
+      "area": "game",
+      "status": "playable",
+      "url": {
+        "en": "mandalizm/",
+        "ja": "mandalizm/index-ja.html"
+      },
+      "thumbnail": "assets/img/mandalizm-480.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Play Mandalizm",
+            "ja": "ゲームで遊ぶ"
+          },
+          "url": {
+            "en": "https://mandalizm.pages.dev/",
+            "ja": "https://mandalizm.pages.dev/"
+          }
+        }
+      ],
+      "action": {
+        "en": "Explore Mandalizm",
+        "ja": "作品紹介"
+      }
+    },
+    {
+      "id": "jinnsp",
+      "name": {
+        "en": "JinnSP",
+        "ja": "JinnSP"
+      },
+      "description": {
+        "en": "An installable music player for personal libraries and playlists on desktop and mobile. The guide covers importing and managing a collection.",
+        "ja": "デスクトップ・スマートフォンで使える、個人の音楽ライブラリとプレイリストのためのプレーヤー。ガイドでは楽曲の取り込みと管理方法を紹介しています。"
+      },
+      "area": "tool",
+      "status": "public",
+      "url": {
+        "en": "jinnsp-android/",
+        "ja": "jinnsp-android/"
+      },
+      "thumbnail": "assets/img/jinnsp-480.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Player guide",
+            "ja": "プレーヤーガイド"
+          },
+          "url": {
+            "en": "jinnsp/",
+            "ja": "jinnsp/index-ja.html"
+          }
+        }
+      ],
+      "action": {
+        "en": "Launch the player",
+        "ja": "プレーヤーを開く"
+      }
+    },
+    {
+      "id": "ai-session",
+      "name": {
+        "en": "AI character commentary",
+        "ja": "AIキャラクター実況実験"
+      },
+      "description": {
+        "en": "In a recorded rehearsal, a local language model chose legal moves in SoTT while characters commented on the match. The recording and evaluation describe the internal setup.",
+        "ja": "ローカル言語モデルがSoTTの合法手を選び、キャラクターが対戦を実況した内部実験。公開記録ではリハーサル映像と評価、実験の限界を紹介しています。"
+      },
+      "area": "tool",
+      "status": "internal",
+      "url": {
+        "en": "sott/#ai",
+        "ja": "sott/index-ja.html#ai"
+      },
+      "thumbnail": "sott/media/ai-play-poster.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Read the experiment",
+        "ja": "実験記録を読む"
+      }
+    },
+    {
+      "id": "zero-flat",
+      "name": {
+        "en": "Jinn Sole Zero Flat Insole",
+        "ja": "ゼロフラットインソール"
+      },
+      "description": {
+        "en": "A flexible flat insole made from carbon-filled conductive TPU. The official store publishes its dimensions, test data, sizes and current sales conditions.",
+        "ja": "カーボン配合の導電性TPUを使った、薄く柔軟な平板構造のインソール。仕様・試験データ・サイズ・販売状況を公式ストアに掲載しています。"
+      },
+      "area": "body",
+      "status": "store",
+      "url": {
+        "en": "https://store.jinn-project.com/products/insole?lang=en&utm_source=jinn-project&utm_medium=website&utm_campaign=zero-flat-launch&utm_content=card-buy",
+        "ja": "https://store.jinn-project.com/products/insole?lang=ja&utm_source=jinn-project&utm_medium=website&utm_campaign=zero-flat-launch&utm_content=card-buy"
+      },
+      "thumbnail": "assets/img/zero-flat-insole-pair.webp",
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": "2026-11-27",
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {
+        "product": "https://store.jinn-project.com/api/products/insole"
+      },
+      "links": [],
+      "action": {
+        "en": "View the product",
+        "ja": "製品を見る"
+      },
+      "update": {
+        "label": {
+          "en": "Zero Flat joins the store directory",
+          "ja": "公式ストアのゼロフラットを掲載"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/350c98f9bf3ffc05f6772079d2759d4b4d1240d6"
+      }
+    },
+    {
+      "id": "sole",
+      "name": {
+        "en": "Grounding Sole",
+        "ja": "Grounding Sole"
+      },
+      "description": {
+        "en": "An experimental product exploring contact between the body, the ground and movement. Only the research outline has been released.",
+        "ja": "身体・地面・動きの関係を探る実験的なプロダクトです。現在は研究概要を公開しています。"
+      },
+      "area": "body",
+      "status": "development",
+      "url": null,
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {
+        "outline": "https://github.com/flyingbaby24/koseisha-os/commit/350c98f"
+      },
+      "links": []
+    },
+    {
+      "id": "koseisha",
+      "name": {
+        "en": "The Kōseisha OS",
+        "ja": "The Kōseisha OS"
+      },
+      "description": {
+        "en": "An openly published series of philosophical essays about social layers, value, happiness and the design of a society. The repository holds the texts and diagrams.",
+        "ja": "社会の層、価値、幸福をめぐり、社会の設計を考察する公開思想文書シリーズ。本文と構成図をリポジトリで読めます。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "https://github.com/flyingbaby24/koseisha-os/blob/main/02_README.md",
+        "ja": "https://github.com/flyingbaby24/koseisha-os/blob/main/02_README.md"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-03",
+      "related": [],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Read the texts",
+        "ja": "公開文書を読む"
+      }
+    }
+  ],
+  "plates": [
+    "music-archive",
+    "kunizukuri",
+    "archive"
+  ],
+  "destinations": [
+    {
+      "project": "rights"
+    },
+    {
+      "project": "music-archive"
+    },
+    {
+      "project": "archive"
+    },
+    {
+      "project": "publications"
+    },
+    {
+      "area": "game",
+      "label": {
+        "en": "Games",
+        "ja": "ゲーム"
+      }
+    },
+    {
+      "area": "tool",
+      "label": {
+        "en": "Public apps",
+        "ja": "公開アプリ"
+      },
+      "publicOnly": true
+    },
+    {
+      "label": {
+        "en": "Official store",
+        "ja": "公式ストア"
+      },
+      "url": {
+        "en": "https://store.jinn-project.com/?lang=en&utm_source=jinn-project&utm_medium=website&utm_campaign=zero-flat-launch&utm_content=nav",
+        "ja": "https://store.jinn-project.com/?lang=ja&utm_source=jinn-project&utm_medium=website&utm_campaign=zero-flat-launch&utm_content=nav"
+      }
+    }
+  ]
+}
