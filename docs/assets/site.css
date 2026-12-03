@@ -252,3 +252,13 @@ a.project-card:hover { border-color:var(--signal); }
  html { scroll-behavior:auto; }
  *,*::before,*::after { transition-duration:0s !important; }
 }
+
+.record-index { max-width: 82rem; padding-block: clamp(2.5rem,6vw,6rem); }
+.record-index h1 { font: 400 clamp(2.5rem,6vw,5rem)/1.1 var(--serif); }
+.record-index > p { max-width: 68ch; margin-block: 1rem; }
+.record-list { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+.record-list li { border-top: 1px solid var(--rule); padding-block: 1.2rem; overflow-wrap: anywhere; }
+.record-list h2 { margin: .3rem 0; font: 400 clamp(1.35rem,2.5vw,2rem)/1.24 var(--serif); }
+.record-list h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.record-meta,.record-doi { font-size: .875rem; color: var(--paper-2); }
+.record-doi { display: inline-block; margin-inline-start: .5em; }
