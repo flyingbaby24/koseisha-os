@@ -2,12 +2,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render } from '../../site-redesign/activity/render.mjs';
+import { renderPublications } from '../../site-redesign/activity/publications.mjs';
 import { routes, sitePage } from './page-shell.mjs';
 
 const docs = fileURLToPath(new URL('../', import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(new URL('../../site-redesign/activity/catalog.json',import.meta.url)));
 for (const [file, locale] of [['index.html','en'],['index-ja.html','ja']]) {
   fs.writeFileSync(path.join(docs,file), render(catalog,locale));
+}
+
+const research = JSON.parse(fs.readFileSync(new URL('../../site-redesign/activity/publications.json',import.meta.url)));
+const researchDir = path.join(docs,'research/publications');
+fs.mkdirSync(researchDir,{recursive:true});
+for (const [file, lang] of [['index.html','en'],['index-ja.html','ja']]) {
+  fs.writeFileSync(path.join(researchDir,file),renderPublications(research,lang));
 }
 
 const entries = [];

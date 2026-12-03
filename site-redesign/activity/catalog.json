@@ -382,23 +382,50 @@
         "ja": "論文・研究記録"
       },
       "description": {
-        "en": "Research on cognition, circulation and the body. Read the author’s publication record and open the deposited papers through their persistent identifiers.",
-        "ja": "認知、循環、身体に関する研究。ORCIDで著者の業績を照合し、各論文の永続識別子から公開記録を読めます。"
+        "en": "Papers, a dataset and material studies deposited in Zenodo and SocArXiv. Browse records by date and follow each DOI to its source.",
+        "ja": "ZenodoとSocArXivで公開した論文、データセット、素材の研究記録。公開日順の一覧から各資料の原典をDOIでたどれます。"
       },
       "area": "research",
       "status": "public",
       "url": {
-        "en": "https://orcid.org/0009-0008-6292-2429",
-        "ja": "https://orcid.org/0009-0008-6292-2429"
+        "en": "research/publications/",
+        "ja": "research/publications/index-ja.html"
       },
       "thumbnail": null,
       "listed": true,
       "publishedAt": null,
       "updatedAt": null,
       "checkedAt": "2026-12-03",
-      "related": [],
+      "related": [
+        {
+          "id": "map",
+          "evidence": "https://doi.org/10.5281/zenodo.20740003",
+          "reason": {
+            "en": "The ThoughtMap research record describes how the project maps similarities between texts.",
+            "ja": "ThoughtMapの研究資料は、文章の類似性を可視化する手法を記録しています。"
+          }
+        },
+        {
+          "id": "atlas",
+          "evidence": "https://doi.org/10.5281/zenodo.22804108",
+          "reason": {
+            "en": "The paper on the Thirty-Six Stratagems links to the interactive atlas.",
+            "ja": "兵法三十六計の研究論文から、対話型アトラスを参照できます。"
+          }
+        }
+      ],
       "sources": {},
       "links": [
+        {
+          "label": {
+            "en": "Author on ORCID",
+            "ja": "著者のORCID"
+          },
+          "url": {
+            "en": "https://orcid.org/0009-0008-6292-2429",
+            "ja": "https://orcid.org/0009-0008-6292-2429"
+          }
+        },
         {
           "label": {
             "en": "Flow-Based Grounding Mechanism",
@@ -431,8 +458,8 @@
         }
       ],
       "action": {
-        "en": "View the research record",
-        "ja": "研究業績を見る"
+        "en": "Browse research records",
+        "ja": "研究資料一覧を読む"
       }
     },
     {

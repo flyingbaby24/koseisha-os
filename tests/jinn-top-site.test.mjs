@@ -173,3 +173,29 @@ test('business, music and product entries preserve their release stage and local
     assert.doesNotMatch(prototype,/<a\b/);
   }
 });
+
+test('both research indexes preserve registered credits, types and version DOIs', () => {
+  const records = JSON.parse(fs.readFileSync(path.join(root, 'site-redesign/activity/publications.json')));
+  const dois = records.map(record => 'https://doi.org/' + record.doi);
+  assert.equal(new Set(dois).size, records.length);
+  for (const file of ['research/publications/index.html', 'research/publications/index-ja.html']) {
+    const html = read(file);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+    const person = graph.find(item => item['@type'] === 'Person');
+    const list = graph.find(item => item['@type'] === 'CollectionPage').mainEntity;
+    assert.deepEqual(person.sameAs, ['https://orcid.org/0009-0008-6292-2429']);
+    assert.equal(list.numberOfItems, records.length);
+    assert.deepEqual(list.itemListElement.map(entry => entry.item['@id']), dois);
+    for (const [i, record] of records.entries()) {
+      const item = list.itemListElement[i].item;
+      assert.equal(item.name, record.title);
+      assert.equal(item.datePublished, record.date);
+      assert.equal(item.author.name, record.author);
+      assert.equal(item.author.sameAs, record.orcid && 'https://orcid.org/' + record.orcid);
+      if (record.kind === 'dataset') assert.equal(item['@type'], 'Dataset');
+      assert.ok(html.includes('href="' + dois[i] + '"'));
+    }
+    assert.ok(read('sitemap.xml').includes('<loc>' + graph.find(n => n['@type'] === 'CollectionPage').url + '</loc>'));
+  }
+  assert.doesNotMatch(read('research/stratagems/index.html'), /https:\/\/editor\.note\.com/);
+});

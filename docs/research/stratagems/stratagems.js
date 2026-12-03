@@ -998,7 +998,7 @@ relatedConcepts: [
 
   noteTitle: "借屍還魂は「権威を借りる計略」ではない──成功体験を再利用する計略である",
 
-  noteUrl: "https://editor.note.com/notes/n7f9edbb0ab75/edit/",
+  noteUrl: "https://note.com/flying_baby/n/n7f9edbb0ab75",
 
   relatedStratagems: [1,7,10,29,30],
 
