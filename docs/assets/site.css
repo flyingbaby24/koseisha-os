@@ -262,3 +262,14 @@ a.project-card:hover { border-color:var(--signal); }
 .record-list h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .record-meta,.record-doi { font-size: .875rem; color: var(--paper-2); }
 .record-doi { display: inline-block; margin-inline-start: .5em; }
+
+/* Keep the publication and project destinations independently accessible. */
+.work-item:has(> .paper-card) { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:13px; }
+.paper-card { display:grid; align-content:center; gap:1rem; background:var(--ink-1); border:1px solid var(--rule); padding:clamp(18px,3vw,38px); overflow-wrap:anywhere; }
+.paper-card h4 { font:400 clamp(1.35rem,2.25vw,2.15rem)/1.32 var(--serif); }
+.paper-card p,.paper-body { max-width:72ch; }
+.paper-card .text-link,.paper-entry .text-link { white-space:normal; overflow-wrap:anywhere; }
+.record-list .paper-entry { border-left:3px solid var(--signal); background:var(--ink-1); padding:clamp(16px,2.5vw,30px); margin-bottom:1.2rem; scroll-margin-top:6rem; }
+.paper-entry p,.paper-body { margin-block:.65rem; }
+.paper-entry summary { cursor:pointer; color:var(--signal); padding-block:.4rem; }
+@media (max-width:760px) { .work-item:has(> .paper-card) { grid-template-columns:minmax(0,1fr); } }

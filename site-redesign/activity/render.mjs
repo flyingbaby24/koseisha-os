@@ -1,3 +1,6 @@
+import records from './publications.json' with { type: 'json' };
+import { paperCard, paperLink, paperSchema } from './publications.mjs';
+
 const base = 'https://www.jinn-project.com/';
 const github = 'https://github.com/flyingbaby24/koseisha-os';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -31,6 +34,8 @@ export function publicCatalog(catalog) {
 
 export function render(catalog, lang) {
   const projects = publicCatalog(catalog);
+  const papers = records.filter(r => r.kind === 'whitepaper' && projects.some(p => p.id === r.project));
+  const forProject = p => papers.filter(r => r.project === p.id);
   const t = (en, ja) => lang === 'ja' ? ja : en;
   const tx = obj => escape(obj[lang]);
   const get = id => projects.find(p => p.id === id);
@@ -58,7 +63,7 @@ export function render(catalog, lang) {
   const ld = {'@context':'https://schema.org','@graph':[
     {'@type':'Organization',...organization,name:'Jinn Project LLC',alternateName:'合同会社Jinn Project',url:base,logo:base+'assets/img/icon-512.png',sameAs:['https://linktr.ee/Jinn_project']},
     {'@type':'WebSite','@id':base+'#website',url:base,name:'Jinn Project',publisher:organization,inLanguage:['en','ja']},
-    {'@type':'CollectionPage','@id':url+'#webpage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':url+'#p-'+p.id,name:p.name[lang],description:p.description[lang],url:p.url ? new URL(p.url[lang],base).href : url+'#p-'+p.id,creativeWorkStatus:catalog.statuses[p.status][lang],...(p.thumbnail ? {thumbnailUrl:new URL(p.thumbnail,base).href}:{}),...(p.updatedAt ? {dateModified:p.updatedAt}:{})}}))}}
+    {'@type':'CollectionPage','@id':url+'#webpage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':url+'#p-'+p.id,name:p.name[lang],description:p.description[lang],url:p.url ? new URL(p.url[lang],base).href : url+'#p-'+p.id,creativeWorkStatus:catalog.statuses[p.status][lang],...(forProject(p).length ? {subjectOf:forProject(p).map(r=>paperSchema(r,lang))}:{}),...(p.thumbnail ? {thumbnailUrl:new URL(p.thumbnail,base).href}:{}),...(p.updatedAt ? {dateModified:p.updatedAt}:{})}}))}}
   ]};
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}">
@@ -94,14 +99,14 @@ ${plates.length ? `<div class="plates" aria-label="${t('Selected works','作品�
     const primary = p.url ? `<a class="project-card project-${p.id}" href="${escape(p.url[lang])}" id="p-${p.id}"${external(p.url[lang])}>` : `<article class="project-card project-${p.id}" id="p-${p.id}">`;
     const legacy = p.id === 'sot' ? ' id="source-of-thought"' : '';
     return `<li class="work-item" data-kind="${p.area}"${legacy}>${primary}<span class="card-image">${art(p)}</span>
-<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}</li>`;
+<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}${forProject(p).map(r=>paperCard(r,lang)).join('')}</li>`;
   }
   const directory = `<section class="chapter wrap" id="projects">${tagged(t('Directory','プロジェクト一覧'))}<div class="chapter-head"><h2 id="work-title">${t('Fields of <em>activity.</em>','活動の<em>領域。</em>')}</h2><p>${t('Explore ','掲載する')}${projects.length}${t(' projects and research records across ','件のプロジェクトと研究記録を、')}${areas.length}${t(' fields.','つの活動領域から探せます。')}</p></div>
 ${filters}<p class="sr-only" role="status" id="filter-status" data-template="${t('Showing {n} of {total} projects','{total}件中{n}件を表示')}"></p>
 ${list(areas.map(area=>`<section class="area-group" data-area="${area.id}" id="area-${area.id}"><h3>${tx(area.name)} <span>${String(projects.filter(p=>p.area===area.id).length).padStart(2,'0')}</span></h3><ul class="work-grid">${list(projects.filter(p=>p.area===area.id).map(card))}</ul></section>`))}</section>`;
   function detail(p) {
     const adjacent = neighbors(p);
-    return `<article data-panel="${p.id}" id="node-${p.id}" tabindex="-1"><span class="art-area">${areaName(p.area)}</span><h3>${tx(p.name)}</h3>${status(p)}<p>${tx(p.description)}</p><div class="resource-links">${action(p)}${p.links.map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div>
+    return `<article data-panel="${p.id}" id="node-${p.id}" tabindex="-1"><span class="art-area">${areaName(p.area)}</span><h3>${tx(p.name)}</h3>${status(p)}<p>${tx(p.description)}</p><div class="resource-links">${action(p)}${forProject(p).map(r=>paperLink(r,lang)).join('')}${p.links.map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div>
 ${adjacent.length ? `<h4>${t('Connected projects','関連プロジェクト')}</h4><ul class="branches">${list(adjacent.map(r=>`<li data-pair="${r.from} ${r.id}">${link('#node-'+r.other.id,tx(r.other.name),'node-link')}<span>${tx(r.reason)}</span></li>`))}</ul>` : `<p class="empty-relation">${t('No documented project connections.','公開資料で確認した関連プロジェクトはありません。')}</p>`}</article>`;
   }
   const graph = `<section class="chapter wrap" id="project-map">${tagged(t('Project atlas','プロジェクト相関図'))}<div class="chapter-head"><h2>${t('How the work <em>connects.</em>','活動の<em>つながり。</em>')}</h2><p id="field-caption">${t('Select a project to see its status and the documented relationships behind each connecting line.','項目を選ぶと概要と公開状況が表示されます。線をたどると、公開資料で確認できる関係を読めます。')}</p></div>
@@ -113,7 +118,7 @@ ${music ? `<div class="culture-feature" id="music-archive"><figure>${art(music)}
 ${action(music,'primary-action')} ${link(music.sources.catalog,t('Public catalog data','集計元データ'),'text-link')}</div></div>`:''}
 ${archive ? `<div class="museum" id="infinite-archive"><div><h3 id="archive-title">${tx(archive.name)}</h3><p>${tx(archive.description)}</p>${action(archive)} · ${link(archive.links[0].url[lang],tx(archive.links[0].label),'text-link')}</div><a class="museum-shot" href="${escape(archive.url[lang])}">${art(archive)}<span class="sr-only">${tx(archive.name)}</span></a></div><h4 class="small-heading">${t('Selected music videos','収蔵ミュージックビデオより')}</h4><ul class="reel">${list(archive.works.map(w=>`<li><a href="${escape(archive.url[lang]+'#'+w.id)}"${external(archive.url[lang])}><img src="${escape(w.image)}" width="240" height="240" loading="lazy" alt=""><strong>${escape(w.name)}</strong><small>${escape(w.duration)}</small></a></li>`))}</ul>`:''}</section>`;
   function resource(p) {
-    return `<article><h3>${tx(p.name)}</h3><p>${tx(p.description)}</p><div class="resource-links">${action(p)}${p.links.map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div></article>`;
+    return `<article><h3>${tx(p.name)}</h3><p>${tx(p.description)}</p><div class="resource-links">${action(p)}${forProject(p).map(r=>paperLink(r,lang)).join('')}${p.links.map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div></article>`;
   }
   const research = `<section class="chapter wrap" id="research">${tagged(t('Research & production','研究開発・制作技術'))}<div class="chapter-head"><h2 id="research-title">${t('Inside the <em>work.</em>','研究と<em>制作の現場。</em>')}</h2></div><div class="resources"><div id="publications"><h3 class="group-label">${t('Papers & open research','論文・公開研究')}</h3>${projects.filter(p=>p.id==='publications'||p.id==='map'||p.id==='koseisha').map(resource).join('')}</div><div><div id="public-apps"><h3 class="group-label">${t('Public apps','公開アプリ')}</h3>${projects.filter(p=>p.area==='tool'&&p.status==='public'||p.id==='kodomo-atlas').map(resource).join('')}</div><h3 class="group-label">${t('Internal production research','内部制作基盤・実証')}</h3>${projects.filter(p=>p.status==='internal').map(resource).join('')}</div></div></section>`;
   const product = get('zero-flat');

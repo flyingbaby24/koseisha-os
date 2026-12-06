@@ -5,6 +5,7 @@ const authorId = base + '#hitoshi-akimoto';
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
 const kinds = {
+  whitepaper: ['TechArticle', 'Technical White Paper', '技術白書'],
   article: ['ScholarlyArticle', 'Article', '論文'],
   preprint: ['ScholarlyArticle', 'Preprint', 'プレプリント'],
   dataset: ['Dataset', 'Dataset', 'データセット'],
@@ -13,6 +14,57 @@ const kinds = {
   technicalnote: ['TechArticle', 'Technical note', '技術ノート'],
   other: ['CreativeWork', 'Other publication', 'その他の出版物'],
 };
+
+const titleOf = (r, lang) => lang === 'ja' ? r.titleJa : r.title;
+const kindOf = (r, lang) => kinds[r.kind][lang === 'ja' ? 2 : 1];
+const doiLink = r => 'https://doi.org/' + r.doi;
+const recordLink = (r, lang) => 'research/publications/' + (lang === 'ja' ? 'index-ja.html' : '') + '#' + r.id;
+const citation = (r, lang) => `${r.author} (${r.date.slice(0,4)}). ${titleOf(r,lang)} (v${r.version}). ${r.repository}. ${doiLink(r)}`;
+
+export function paperSchema(r, lang) {
+  return {
+    '@type': kinds[r.kind][0], '@id': doiLink(r), url: doiLink(r), sameAs: r.url,
+    name: r.title, alternateName: r.titleJa, headline: titleOf(r,lang),
+    identifier: r.doi, datePublished: r.date, version: r.version, genre: kinds[r.kind][1],
+    author: {'@type':'Person','@id':authorId,name:r.author,sameAs:'https://orcid.org/'+r.orcid,
+      affiliation:{'@type':'Organization','@id':base+'#organization',name:r.affiliation}},
+    inLanguage: r.languages, license: r.license, keywords: r.keywords,
+    description: [...r.summary[lang],r.scope[lang]].join(' '),
+    creditText: citation(r,lang)
+  };
+}
+
+export function paperLink(r, lang) {
+  const label = lang === 'ja' ? '技術白書・検証補足資料' : 'White paper & verification materials';
+  return `<a class="text-link" href="${escape(recordLink(r,lang))}">${escape(label)} · v${escape(r.version)}</a>`;
+}
+
+export function paperCard(r, lang) {
+  return `<aside class="paper-card">
+<p class="record-meta">${kindOf(r,lang)} · v${escape(r.version)} · ${escape(r.date)}</p>
+<h4>${escape(titleOf(r,lang))}</h4>
+<p>${escape(r.summary[lang][0])}</p>
+<div class="resource-links">${paperLink(r,lang)}<a class="text-link" href="${escape(doiLink(r))}">DOI ${escape(r.doi)}</a></div>
+</aside>`;
+}
+
+function paperEntry(r, lang) {
+  const ja = lang === 'ja';
+  const stats = ja
+    ? `設計思想${r.commitments}項目 · 設計原則${r.principles}項目 · ADR ${r.adrs}件 · 各版 図${r.figures}点・表${r.tables}点`
+    : `${r.commitments} commitments · ${r.principles} principles · ${r.adrs} ADRs · ${r.figures} figures and ${r.tables} tables per edition`;
+  return `<li class="paper-entry" id="${escape(r.id)}">
+<p class="record-meta"><time datetime="${r.date}">${r.date}</time> · ${escape(r.repository)} · <strong>${kindOf(r,lang)}</strong> · v${escape(r.version)}</p>
+<h2><a href="${escape(doiLink(r))}">${escape(titleOf(r,lang))}</a></h2>
+<p lang="${ja?'en':'ja'}">${escape(ja?r.title:r.titleJa)}</p>
+<p>${escape(r.author)} · ${escape(r.affiliation)} <span class="record-doi">DOI ${escape(r.doi)}</span></p>
+<div class="paper-body">${r.summary[lang].map(s=>`<p>${escape(s)}</p>`).join('\n')}
+<p>${escape(stats)}</p><p>${escape(r.scope[lang])}</p></div>
+<div class="resource-links"><a class="text-link" href="${escape(r.url)}">${ja?'Zenodoで日英PDF・検証補足資料を読む':'Read both editions and the supplement on Zenodo'}</a>
+<a class="text-link" href="${escape(r.license)}">CC BY 4.0</a></div>
+<details class="paper-body"><summary>${ja?'推奨引用形式とキーワード':'Suggested citation and keywords'}</summary>
+<p>${escape(citation(r,lang))}</p><p lang="en">${escape(r.keywords.join(' · '))}</p></details></li>`;
+}
 
 export function renderPublications(records, lang) {
   const ja = lang === 'ja';
@@ -25,6 +77,10 @@ export function renderPublications(records, lang) {
     '合同会社Jinn Projectの論文、データセット、素材の研究記録を公開日順に掲載しています。原題と登録著者名から、各資料の公開版をDOIで確認できます。');
   const entries = [];
   const works = records.map(record => {
+    if (record.kind === 'whitepaper') {
+      entries.push(paperEntry(record,lang));
+      return paperSchema(record,lang);
+    }
     const [type, enKind, jaKind] = kinds[record.kind];
     const doiUrl = 'https://doi.org/' + record.doi;
     const author = {'@type':'Person', name:record.author};
