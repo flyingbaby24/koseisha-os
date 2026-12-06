@@ -19,7 +19,9 @@ for (const [file, lang] of [['index.html','en'],['index-ja.html','ja']]) {
 }
 
 const entries = [];
-for (const file of fs.readdirSync(docs,{recursive:true}).filter(f => f.endsWith('.html')).sort()) {
+const pages = fs.readdirSync(docs,{recursive:true}).filter(f => f.endsWith('.html'))
+  .map(f => f.split(path.sep).join('/')).sort();
+for (const file of pages) {
   const target = path.join(docs,file);
   const original = fs.readFileSync(target,'utf8');
   const html = file.includes('/') ? sitePage(file,original) : original;

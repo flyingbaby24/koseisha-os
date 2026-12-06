@@ -1,5 +1,65 @@
 [
   {
+    "id": "jinn-rights-white-paper",
+    "project": "rights",
+    "title": "Jinn Rights: A Decentralized Intellectual Property Management Framework for Human and AI-Mediated Creative Ecosystems",
+    "titleJa": "Jinn Rights ― 人間とAIが共存する創作環境のための分散型知的財産管理基盤",
+    "date": "2026-12-06",
+    "doi": "10.5281/zenodo.24879821",
+    "repository": "Zenodo",
+    "url": "https://zenodo.org/records/24879821",
+    "kind": "whitepaper",
+    "author": "Hitoshi Akimoto",
+    "affiliation": "Jinn Project LLC",
+    "orcid": "0009-0008-6292-2429",
+    "version": "1.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "languages": [
+      "ja",
+      "en"
+    ],
+    "pages": 60,
+    "figures": 18,
+    "tables": 24,
+    "commitments": 6,
+    "principles": 24,
+    "adrs": 8,
+    "keywords": [
+      "Intellectual Property Management",
+      "Copyright",
+      "Rights Autonomy",
+      "Decentralized Registries",
+      "Machine-Readable Licensing",
+      "AI Agents",
+      "License Discovery",
+      "Content Identity",
+      "Cryptographic Verification",
+      "Rights Provenance",
+      "Creative Lineage",
+      "Cultural Continuity",
+      "Digital Preservation",
+      "ODRL",
+      "Model Context Protocol"
+    ],
+    "summary": {
+      "ja": [
+        "Jinn Rightsは、創作者や権利主体が自身の知的財産を認識し、利用条件を設計し、作品の流通・利用・文化継承を継続的に管理するための分散型知財管理基盤です。",
+        "本ホワイトペーパーでは、権利の自律性、価値の多元性、技術的中立性、管理の独立性、記録の継続性、文化の継承性という六つの設計思想を体系化しています。",
+        "作品識別、ハッシュによるライセンス情報の逆引き、権利関係管理、機械可読ライセンス、分散レジストリ、AIによる条件照会、契約証跡の保全について、設計モデルと試作実証の結果を公開しています。",
+        "日英各60ページの技術白書および検証補足資料をZenodoから参照できます。"
+      ],
+      "en": [
+        "Jinn Rights proposes a decentralized intellectual property management framework that enables creators and rights holders to manage their rights, design licensing conditions, preserve records, and support creative circulation and cultural continuity.",
+        "The white paper presents six design commitments, 24 design principles, eight architectural decision records, and prototype validation covering rights provenance, content identity, hash-based license discovery, machine-readable licensing, decentralized registries, AI-assisted inquiry, and long-term record preservation.",
+        "Japanese and English editions, each comprising 60 pages, are available through Zenodo together with supplementary verification materials."
+      ]
+    },
+    "scope": {
+      "ja": "検証対象はTEST環境の試作です。白書の公開は本番稼働や法務監修の完了を示すものではありません。管理負担の軽減や文化継承への効果は未測定です。",
+      "en": "Validation covers prototypes in TEST environments. Publication does not establish production readiness or completion of legal review. Effects on administrative effort and cultural continuity remain unmeasured."
+    }
+  },
+  {
     "title": "Capital Saturation, Tactical Substitution, and Asymmetric Harm in Ransomware Payment Policy A Theoretical Analysis of Economic Incentives: The North Wind and the Sun in the Economics of Cybercrime",
     "date": "2026-10-28",
     "doi": "10.5281/zenodo.23718414",
