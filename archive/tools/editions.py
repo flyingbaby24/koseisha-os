@@ -76,6 +76,33 @@ def segments(r):
     return parts, indices, words
 
 
+EMPTY_PARAGRAPH = r'<p(?: id="[^"]+")?>\s*(?:<br\s*/?>\s*)?</p>'
+
+
+def prose_layout(markup):
+    """Preserve named anchors when folding export-only blank blocks."""
+    count = 0
+
+    def fold(match):
+        nonlocal count
+        blocks = list(re.finditer(EMPTY_PARAGRAPH, match[0]))
+        keep = bool(markup[: match.start()].strip() and markup[match.end() :].strip())
+        result = []
+        for index, block in enumerate(blocks):
+            if keep and index == 0:
+                result.append(block[0])
+            else:
+                count += 1
+                anchor = re.match(r'<p id="([^"]+)">', block[0])
+                if anchor:
+                    result.append('<span id="' + anchor[1] + '"></span>')
+        return "".join(result)
+
+    cleaned = re.sub("(?:(" + EMPTY_PARAGRAPH + r")\s*)+", fold, markup)
+    cleaned, captions = re.subn(r"<figcaption>\s*</figcaption>", "", cleaned)
+    return cleaned, dict(empty_paragraphs=count, empty_captions=captions)
+
+
 def body(r, lines, prefix, lang="ja", *, literary=False):
     parts, indices, words = segments(r)
     if len(lines) != len(words):
@@ -103,7 +130,10 @@ def body(r, lines, prefix, lang="ja", *, literary=False):
                 ):
                     parts[i] = " " + part
                 previous = visible
-    return "".join(parts).replace('src="archive-media:', 'src="' + prefix + "media/")
+    markup = "".join(parts)
+    if not literary:
+        markup = prose_layout(markup)[0]
+    return markup.replace('src="archive-media:', 'src="' + prefix + "media/")
 
 
 def shape(fields):
@@ -185,11 +215,40 @@ def term_candidates(r, lines):
     return list(found.values())
 
 
+def abstract_label(text):
+    return bool(
+        re.fullmatch(
+            r"[^\wぁ-んァ-ヶ一-龯]*(?:結論|要旨|概要|特徴|まとめ|conclusion|summary|abstract)\s*[:：]?\s*",
+            text,
+            re.I,
+        )
+    )
+
+
 def checks(r, edition):
-    from edition_segments import same_quantities
+    from edition_segments import same_quantities, duplicated_inline
 
     words = segments(r)[2]
     issues = []
+    saved = edition.get("segments", [])
+    if saved:
+        slots = {x["id"]: x["slot"] for x in saved}
+        rows = [
+            dict(
+                id=x["id"],
+                slot=x["slot"],
+                sentence_id=x["sentence"],
+                physical_line=x["line"],
+                text=x["source"],
+            )
+            for x in saved
+        ]
+        for a, b, phrase in duplicated_inline(
+            rows, {x["id"]: x for x in saved}, edition["genre"]
+        ):
+            issues.extend(
+                ["en", slots[sid], "inline duplicate: " + phrase] for sid in (a, b)
+            )
     names = common.read_json(common.META / "edition-names.json", {})
     meta = edition["metadata"]
     for name in ("topic", "question", "points", "conclusion"):
@@ -200,6 +259,14 @@ def checks(r, edition):
     for name in ("summary_ja", "summary_en"):
         if not isinstance(meta.get(name), str) or not meta[name].strip():
             raise ValueError("Missing abstract: " + name)
+        if abstract_label(meta[name]) and any(not abstract_label(s) for s in words[1:]):
+            issues.append(
+                [
+                    name[-2:],
+                    meta.get("abstract_slot", 0),
+                    "abstract label without content",
+                ]
+            )
     for lang in ("ja", "en"):
         lines = edition.get(lang, [])
         if len(lines) != len(words) or any(

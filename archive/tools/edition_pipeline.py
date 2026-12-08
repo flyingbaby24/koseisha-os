@@ -177,6 +177,12 @@ def translate(
                 )
                 for x in group
             }
+        if kind not in seg.LITERARY:
+            fragments = seg.inline_sentences(rows, group)
+            if fragments:
+                payload["inline_sentences"] = [
+                    {x["id"]: x["text"] for x in sentence} for sentence in fragments
+                ]
         instruction = (
             p["instruction"]
             + " "
@@ -184,6 +190,7 @@ def translate(
             + (
                 " Translate ONLY the text in each translate_only field into idiomatic English. "
                 "Each key is a fixed span. Use neighbouring clauses for syntax, never move their words here. "
+                "For inline_sentences, read all fragments as one sentence. Place each English phrase once, so adjoining slots read naturally after reassembly. "
                 "Preserve quotation marks, attribution, first person, negation, tentativeness and rhetorical questions. "
                 "Do not explain a glossary entry or add surrounding context. Return English strings keyed exactly as supplied."
             )
@@ -296,6 +303,7 @@ def main():
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--cohort", action="store_true")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--continue-after-cohort", action="store_true")
     parser.add_argument(
         "--mode",
         choices=["verify", "audit-pilot", "translate", "peer", "certify"],
@@ -311,10 +319,27 @@ def main():
         if a.pilot
         else []
     )
-    if not ids:
+    if a.continue_after_cohort and (ids or a.force or a.mode != "verify"):
+        parser.error(
+            "--continue-after-cohort evaluates the saved cohort without replacing it"
+        )
+    if not ids and not a.continue_after_cohort:
         parser.error("Select public article IDs, --pilot or --cohort")
     with common.import_lock():
         stop = a.stop_file.exists if a.stop_file else lambda: False
+        if a.ids and a.mode == "verify" and set(a.ids) == set(ed.manifest()):
+            import edition_cohort
+
+            if not edition_cohort.qualifies(
+                edition_cohort.evaluate(),
+                common.read_json(STATE / "cohort-sample.json", {}),
+            ):
+                print("全体展開の基準を満たしていません。")
+                return 1
+        if a.continue_after_cohort:
+            import edition_cohort
+
+            return int(bool(edition_cohort.continue_batch(stop).get("error")))
         result = run(ids, a.mode, a.force, stop, log=lambda s: print(s, flush=True))
         print(result)
         if stop():

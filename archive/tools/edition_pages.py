@@ -110,6 +110,14 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
                 else "AI支援による日本語整理版"
             )
             noted = REVIEW[d["review"]][int(is_en)]
+            if (
+                d["review"] == "quality"
+                and d["quality_gate"].get("editorial_reviewer") == "Codex"
+            ):
+                noted = (
+                    "AIによる原文対照済み・著者未確認",
+                    "Source compared by AI editor · author review pending",
+                )[int(is_en)]
             outline = ""
             for k, labels in (
                 ("topic", ("主題", "Subject")),

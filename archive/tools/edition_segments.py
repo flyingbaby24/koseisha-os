@@ -350,6 +350,41 @@ def edit(text, kind):
     return re.sub(r"[\t ]{2,}(?=\r?$)", " ", text.replace("\ufeff", "")) or text
 
 
+def inline_sentences(rows, selected):
+    wanted = {x["sentence_id"] for x in selected}
+    grouped = defaultdict(list)
+    for row in rows:
+        if row["sentence_id"] in wanted:
+            grouped[row["sentence_id"]].append(row)
+    return [
+        group
+        for group in grouped.values()
+        if len({x["slot"] for x in group}) > 1
+        and len({x["physical_line"] for x in group}) == 1
+    ]
+
+
+def duplicated_inline(rows, values, kind):
+    if kind in LITERARY:
+        return []
+    duplicates = []
+    for group in inline_sentences(rows, rows):
+        for a, b in zip(group, group[1:]):
+            if (
+                a["text"] in b["text"]
+                or b["text"] in a["text"]
+                or not JP.search(a["text"] + b["text"])
+            ):
+                continue
+            left = re.findall(r"[a-z]+", values[a["id"]]["en"].casefold())
+            right = re.findall(r"[a-z]+", values[b["id"]]["en"].casefold())
+            for length in range(min(len(left), len(right)), 3, -1):
+                if left[-length:] == right[:length]:
+                    duplicates.append((a["id"], b["id"], " ".join(right[:length])))
+                    break
+    return duplicates
+
+
 def assemble(structure, values, lang):
     expected = {r["id"] for r in structure["rows"]}
     if set(values) != expected:

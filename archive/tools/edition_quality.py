@@ -32,6 +32,30 @@ CODES = [
     "japanese",
     "context",
 ]
+LABELS = {
+    "omission": "翻訳漏れ",
+    "addition": "原文にない追加",
+    "negation": "否定表現",
+    "subject_predicate": "主体・述語",
+    "strength": "主張の強さ",
+    "name": "固有名詞",
+    "number_date": "数値・日付",
+    "numeral": "数値・日付",
+    "quotation": "引用・帰属",
+    "line_drift": "行ずれ",
+    "term": "用語",
+    "japanese": "日本語残存",
+    "context": "前後の文脈",
+    "url": "URL",
+    "semantic_edit": "意味に影響する日本語編集",
+    "literary_line": "詩・歌詞の行構造",
+    "source_fact": "原文の事実・主体",
+    "peer_context": "独立照合での文脈差",
+    "independent_semantics": "独立照合での意味差",
+    "independent_evidence": "独立照合の根拠不足",
+    "manual_edit": "個別修正後の再検証",
+    "inline_duplicate": "強調タグの前後で訳が重複",
+}
 STANCE = [
     (
         r"どうでもいい",
@@ -404,6 +428,8 @@ def audit(r, p, struct, state, stop):
         pairs = [[x["id"], x["text"], v[x["id"]]["ja"]] for x in batch]
         issues += opinions(r, p, struct, state, "edited", pairs, [], stop)
     issues.extend(i for row in rows for i in english_checks(row, v[row["id"]]))
+    for left, right, phrase in seg.duplicated_inline(rows, v, struct["genre"]):
+        issues.extend(item("inline_duplicate", sid, phrase) for sid in (left, right))
     findings = common.read_json(flow.STATE / r["id"] / "editor-findings.json", [])
     findings += common.read_json(flow.STATE / r["id"] / "peer-findings.json", [])
     for i in findings:
@@ -600,6 +626,11 @@ def extract_metadata(r, p, struct, state, stop):
             summary_en=en[0],
             abstract_slot=0,
         )
+    headings = {x["slot"] for x in struct["rows"] if x["role"] == "heading"}
+    substantive = [
+        i for i in candidates if i not in headings and not ed.abstract_label(src[i])
+    ]
+    candidates = substantive or candidates
     samples = (
         candidates
         if len(candidates) <= 65
@@ -710,6 +741,7 @@ def finish(r, p, struct, state, mode, stop):
         recipe=state["recipe"],
         segments=len(rows),
         embedding=emb,
+        layout={} if struct["genre"] in seg.LITERARY else ed.prose_layout(r["html"])[1],
         names=entities(struct, state),
         issues=issues,
         terms=terms,
@@ -782,6 +814,10 @@ def finish(r, p, struct, state, mode, stop):
                 d["quality_gate"]["independent"] = previous["quality_gate"][
                     "independent"
                 ]
+                if "editorial_reviewer" in previous["quality_gate"]:
+                    d["quality_gate"]["editorial_reviewer"] = previous["quality_gate"][
+                        "editorial_reviewer"
+                    ]
             ed.atomic(ed.EDITIONS / (nid + ".json"), d)
     report["status"] = "held" if issues else "passed"
     ed.atomic(cp, state)

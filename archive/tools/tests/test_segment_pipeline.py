@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common
 import editions as ed
 import edition_certify as cert
+import edition_cohort as cohort_gate
 from edition_inference import keyed
 import edition_pipeline as pipe
 import edition_peer as peer
@@ -32,6 +33,79 @@ def codes(text, translation):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_prose_layout_retains_anchors_captions_and_poetic_spacing(self):
+        html = '<p id="intro"><br></p><p>本文。</p><p><br></p><p id="extra"><br></p><p>次。</p><figure><img alt="画像"><figcaption>説明</figcaption></figure><figure><figcaption></figcaption></figure>'
+        cleaned, stats = ed.prose_layout(html)
+        self.assertEqual(stats, dict(empty_paragraphs=2, empty_captions=1))
+        self.assertIn('<span id="intro"></span>', cleaned)
+        self.assertIn('<span id="extra"></span>', cleaned)
+        self.assertIn("<figcaption>説明</figcaption>", cleaned)
+        r = article(html)
+        lines = ed.segments(r)[2]
+        self.assertEqual(ed.body(r, lines, "", literary=True), html)
+        self.assertEqual(ed.body(r, lines, ""), cleaned)
+
+    def test_invalid_cohort_record_keeps_other_article_results(self):
+        ids = [str(i) for i in range(50)]
+        with (
+            patch.object(common, "read_json", return_value=ids),
+            patch.object(
+                cohort_gate,
+                "candidate",
+                side_effect=[ValueError("invalid evidence")]
+                + [("hash", "held", None, False)] * 49,
+            ),
+        ):
+            result = cohort_gate.evaluate()
+        self.assertEqual(result["completed"], 49)
+        self.assertEqual(result["errors"], {"0": "invalid evidence"})
+
+    def test_inline_emphasis_does_not_repeat_the_next_translation(self):
+        r = article(
+            "<p>だからこそ極めて<strong>慎重に設計された存在コントラクト</strong>なのである。</p>"
+        )
+        plan = structure(r)
+        rows = plan["rows"]
+        en = [
+            "Title",
+            "This is an existence contract designed with extreme caution,",
+            "existence contract designed with extreme caution.",
+            "so it is.",
+        ]
+        values = {x["id"]: dict(en=en[x["slot"]]) for x in rows}
+        self.assertEqual(
+            seg.duplicated_inline(rows, values, "technical"),
+            [
+                (
+                    rows[1]["id"],
+                    rows[2]["id"],
+                    "existence contract designed with extreme caution",
+                )
+            ],
+        )
+        self.assertEqual(seg.duplicated_inline(rows, values, "lyrics"), [])
+        self.assertTrue(ed.abstract_label("🔥 結論："))
+        self.assertFalse(ed.abstract_label("結論は保留する。"))
+
+    def test_expansion_requires_current_complete_sample_and_no_major_misses(self):
+        gate = dict(
+            completed=50,
+            passed=45,
+            required=45,
+            fingerprint="batch",
+            reviewed=["sample"],
+        )
+        review = dict(fingerprint="batch", major=False, sample=["sample"])
+        self.assertTrue(cohort_gate.qualifies(gate, review))
+        for updated in [
+            dict(gate, passed=44),
+            dict(gate, completed=49),
+            dict(gate, reviewed=[]),
+        ]:
+            self.assertFalse(cohort_gate.qualifies(updated, review))
+        self.assertFalse(cohort_gate.qualifies(gate, dict(review, major=True)))
+        self.assertFalse(cohort_gate.qualifies(gate, dict(review, fingerprint="old")))
+
     def test_cohort_has_no_overlap_and_uses_public_sources(self):
         cohort = common.read_json(pipe.COHORT)
         self.assertEqual(len(set(cohort)), 50)

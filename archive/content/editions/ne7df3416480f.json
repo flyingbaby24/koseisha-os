@@ -142,6 +142,7 @@
    "model": "gemma4:12b-it-qat",
    "segments": 8,
    "digest": "5010ff53bf6c81ab7df3dad530dbd333073c360a4d6bf1106789357ee8926346"
-  }
+  },
+  "editorial_reviewer": "Codex"
  }
 }

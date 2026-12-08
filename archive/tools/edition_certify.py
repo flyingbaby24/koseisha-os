@@ -55,6 +55,10 @@ def certify(nid, stop, repair=True):
         raise ValueError("Candidate/checkpoint mismatch")
     issues = []
     missing = []
+    for left, right, phrase in seg.duplicated_inline(
+        rows, state["values"], struct["genre"]
+    ):
+        issues.extend(qa.item("inline_duplicate", sid, phrase) for sid in (left, right))
     for language, slot, reason in ed.checks(r, d):
         sid = next(x["id"] for x in rows if x["slot"] == slot)
         issues.append(qa.item("source_fact", sid, reason, language))

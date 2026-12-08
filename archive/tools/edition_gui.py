@@ -17,6 +17,7 @@ import common
 import editions
 import edition_pipeline as pipeline
 from edition_certify import publishable
+from edition_quality import LABELS
 
 
 def ensure_ollama():
@@ -75,6 +76,7 @@ class EditionManager:
             ("差分生成・再開", self.run),
             ("選択を再生成", lambda: self.run(True)),
             ("中断", self.stop.set),
+            ("全体展開の判定", self.cohort),
             ("モデル・指示", self.policy),
             ("関係解析", self.relate),
             ("静的サイト生成", self.build),
@@ -160,10 +162,72 @@ class EditionManager:
             [n for n in common.read_json(editions.POLICY)["pilot"] if n in self.data]
         )
 
-    def run(self, force=False):
+    def cohort(self):
+        import edition_cohort
+
+        gate = edition_cohort.evaluate()
+        win = tk.Toplevel(self.top)
+        win.title("追加50件の評価")
+        ttk.Label(
+            win,
+            text=f"判定完了 {gate['completed']}/50　合格 {gate['passed']}/50　展開基準 {gate['required']}/50",
+        ).pack()
+        choices = tk.Listbox(win, selectmode="extended", width=85, height=9)
+        choices.pack(fill="both", expand=True)
+        ids = common.read_json(pipeline.COHORT)
+        for n in ids:
+            prefix = "品質確認済み　" if n in gate["reviewed"] else ""
+            choices.insert("end", prefix + self.rows.item(n, "values")[2])
+        major = tk.BooleanVar(win, value=False)
+        ttk.Checkbutton(
+            win, text="合格候補の対照で重大な意味変更を検出した", variable=major
+        ).pack(anchor="w")
+
+        def save():
+            checked = [ids[j] for j in choices.curselection()]
+            reason = simpledialog.askstring(
+                "抽出確認の記録", "対照した箇所と結果", parent=win
+            )
+            if not reason:
+                return
+            try:
+                with common.import_lock():
+                    fresh = edition_cohort.evaluate()
+                    if gate["fingerprint"] != fresh["fingerprint"]:
+                        raise ValueError("候補が更新されています。開き直してください")
+                    edition_cohort.record_sample(fresh, checked, major.get(), reason)
+                self.message("抽出確認を記録しました")
+            except (ValueError, SystemExit) as e:
+                self.message(str(e))
+
+        ttk.Button(win, text="選択した記事の抽出確認を記録", command=save).pack()
+
+        def resume():
+            current = edition_cohort.evaluate()
+            if not edition_cohort.qualifies(
+                current, common.read_json(pipeline.STATE / "cohort-sample.json", {})
+            ):
+                return self.message("全体展開の基準を満たしていません")
+            win.destroy()
+            self.run(remaining=True)
+
+        ttk.Button(win, text="基準を照合して残りを開始・再開", command=resume).pack()
+
+    def run(self, force=False, remaining=False):
         ids = list(self.rows.selection())
-        if not ids:
+        if not ids and not remaining:
             return
+        if not remaining and set(ids) == set(self.data):
+            import edition_cohort
+
+            if not edition_cohort.qualifies(
+                edition_cohort.evaluate(),
+                common.read_json(pipeline.STATE / "cohort-sample.json", {}),
+            ):
+                return self.message(
+                    "全体展開の基準を満たしていません。「全体展開の判定」を確認してください。"
+                )
+            remaining = not force
         if force and not messagebox.askyesno(
             "再生成",
             "選択した派生版を置き換え、確認状態を機械検証に戻しますか？",
@@ -189,7 +253,7 @@ class EditionManager:
                         "--stop-file",
                         str(stop_file),
                         *(["--force"] if force else []),
-                        *ids,
+                        *(["--continue-after-cohort"] if remaining else ids),
                     ],
                     stop_file,
                 )
@@ -262,7 +326,7 @@ class EditionManager:
                 values=(
                     ("要照合", "用語候補", "根拠未確定")[rank - 1],
                     self.rows.item(nid, "values")[2],
-                    code + "  " + detail,
+                    LABELS.get(code, code) + "  " + detail,
                 ),
             )
 
@@ -301,7 +365,7 @@ class EditionManager:
             flags.setdefault(issue.get("id"), []).append(
                 ("要照合" if rank == 1 else "根拠未確定")
                 + " · "
-                + issue["code"]
+                + LABELS.get(issue["code"], issue["code"])
                 + "  "
                 + issue.get("detail", "")
             )
@@ -661,6 +725,7 @@ class EditionManager:
                     parent=self.top,
                 ):
                     d.update(issues=issues, review=kind)
+                    d["quality_gate"]["editorial_reviewer"] = "GUI"
                     editions.atomic(p, d)
                     self.message(f"{r['id']} review={kind}")
                     self.refresh()
