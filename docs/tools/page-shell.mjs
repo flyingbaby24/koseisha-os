@@ -46,9 +46,14 @@ export function sitePage(file, input) {
     const home = prefix+(en?'index.html':'index-ja.html');
     const labels = en ? ['Activities','Research','Company','Contact'] : ['活動一覧','研究・論文','法人概要','お問い合わせ'];
     const items = ['projects','research','about','contact'].map((hash,i)=>`<a href="${home}#${hash}">${labels[i]}</a>`);
+    const tipsLink = label => `<a href="${prefix}support/">${label}</a>`;
+    // Some sections already supply a Tips link in their own footer.
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
+    const hasTips = footer.includes(`href="${prefix}support/`);
+    if (!file.startsWith('support/') && !hasTips) items.push(tipsLink(en ? 'Support / Tips' : '任意の支援（Tips）'));
     let nav = `<nav class="company-links" aria-label="${en?'Jinn Project directory':'Jinn Project 活動案内'}"><a href="${home}">Jinn Project LLC</a>${items.join('')}</nav>`;
     if (file.startsWith('research/stratagems/')) {
-      const enNav = `<nav class="company-links" lang="en" aria-label="Jinn Project directory"><a href="${prefix}index.html">Jinn Project LLC</a>${['Projects','Research','Company','Contact'].map((name,i)=>`<a href="${prefix}index.html#${['projects','research','about','contact'][i]}">${name}</a>`).join('')}</nav>`;
+      const enNav = `<nav class="company-links" lang="en" aria-label="Jinn Project directory"><a href="${prefix}index.html">Jinn Project LLC</a>${['Projects','Research','Company','Contact'].map((name,i)=>`<a href="${prefix}index.html#${['projects','research','about','contact'][i]}">${name}</a>`).join('')}${tipsLink('Support / Tips')}</nav>`;
       nav = `<div class="atlas-company">${nav.replace('<nav ','<nav lang="ja" ')}${enNav}</div>`;
     }
     html = html.replace('</footer>', '</footer>'+wrap(nav));
