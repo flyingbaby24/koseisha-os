@@ -1,5 +1,7 @@
 # Jinn Project Knowledge Archive
 
+日英版の差分生成、原文対照、確認状態、Staging更新は[日英版の運用手順](EDITIONS.md)を参照してください。
+
 noteのエクスポートZIPから、公式サイト内の文章・思想・研究アーカイブ（`/archive/`）を生成する仕組みです。
 外部サービスに依存せず、Python標準ライブラリとNode.js（既存サイトの生成器）だけで動きます。追加の月額費用はありません。
 

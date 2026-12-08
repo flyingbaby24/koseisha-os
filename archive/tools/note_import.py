@@ -418,6 +418,12 @@ def apply(plan: dict, private: pathlib.Path, stamp: str) -> None:
     # Raw versions live in the immutable ZIP vault. The rollback snapshot also
     # contains these derivatives. Drop copies that belong to an old public edition.
     obsolete = set(plan["remove"]) | set(plan["updated"])
+    policy_path=common.CONTENT / "edition-policy.json"
+    policy=common.read_json(policy_path)
+    if plan["remove"] and policy:
+        for group in ("pilot","literary"):
+            policy[group]=[nid for nid in policy.get(group,[]) if nid not in plan["remove"]]
+        common.write_json(policy_path,policy)
     for note_id in obsolete:
         (common.CONTENT / "editions" / f"{note_id}.json").unlink(missing_ok=True)
     relations_path = common.CONTENT / "edition-relations.json"
