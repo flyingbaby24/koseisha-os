@@ -33,7 +33,8 @@ class ImporterTest(unittest.TestCase):
         root = pathlib.Path(self.tmp.name)
         self.imports = root / "imports"
         self.imports.mkdir()
-        self.saved = {k: getattr(common, k) for k in ("CONTENT", "ARTICLES", "OUT", "MEDIA")}
+        self.saved = {k: getattr(common, k) for k in ("REPO", "CONTENT", "ARTICLES", "OUT", "MEDIA")}
+        common.REPO = root
         common.CONTENT = root / "content"
         common.ARTICLES = common.CONTENT / "articles"
         common.OUT = root / "out"

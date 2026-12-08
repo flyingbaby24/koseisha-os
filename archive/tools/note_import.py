@@ -21,6 +21,8 @@ import re
 import shutil
 import sys
 import tarfile
+import tempfile
+import os
 import time
 import urllib.error
 import urllib.request
@@ -372,13 +374,66 @@ def snapshot(plan: dict, private: pathlib.Path, stamp: str) -> pathlib.Path:
     return folder
 
 
+def preserve_original(source: pathlib.Path, expected: str, private: pathlib.Path) -> pathlib.Path:
+    """Keep every export byte, including original XML metadata and image files, locally."""
+    folder = private / "originals"
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / (expected + ".zip")
+    if not dest.exists():
+        with tempfile.NamedTemporaryFile(dir=folder, delete=False) as tmp:
+            stage = pathlib.Path(tmp.name)
+            try:
+                with source.open("rb") as src:
+                    shutil.copyfileobj(src, tmp)
+            except Exception:
+                tmp.close()
+                stage.unlink(missing_ok=True)
+                raise
+        try:
+            if common.sha256_file(stage) != expected:
+                raise ValueError("Original export changed during copy")
+            try:
+                if os.name == "nt":
+                    # Windows rename never replaces an existing file and also works on FAT.
+                    os.rename(stage, dest)
+                else:
+                    os.link(stage, dest)
+            except FileExistsError:
+                pass
+        finally:
+            stage.unlink(missing_ok=True)
+    if common.sha256_file(dest) != expected:
+        raise ValueError("Stored original failed its SHA-256 check")
+    return dest
+
+
 def apply(plan: dict, private: pathlib.Path, stamp: str) -> None:
+    preserve_original(plan["export"]["zip"], plan["export"]["zip_sha256"], private)
     snapshot(plan, private, stamp)
     manifest = plan["manifest"]
     articles = manifest.setdefault("articles", {})
     for note_id in plan["remove"]:
         (common.ARTICLES / f"{note_id}.json").unlink(missing_ok=True)
         articles.pop(note_id, None)
+    # Raw versions live in the immutable ZIP vault. The rollback snapshot also
+    # contains these derivatives. Drop copies that belong to an old public edition.
+    obsolete = set(plan["remove"]) | set(plan["updated"])
+    for note_id in obsolete:
+        (common.CONTENT / "editions" / f"{note_id}.json").unlink(missing_ok=True)
+    relations_path = common.CONTENT / "edition-relations.json"
+    relations = common.read_json(relations_path)
+    if obsolete and relations:
+        relations["edges"] = [e for e in relations["edges"] if e["source"] not in obsolete and e["target"] not in obsolete]
+        common.write_json(relations_path, relations)
+    glossary_path = common.CONTENT / "edition-glossary.json"
+    glossary = common.read_json(glossary_path)
+    if obsolete and glossary:
+        for key, term in list(glossary.items()):
+            if (term.get("definition") or {}).get("source") in obsolete:
+                del glossary[key]
+            elif "changes" in term:
+                term["changes"] = [v for v in term["changes"] if v.get("source") not in obsolete]
+        common.write_json(glossary_path, glossary)
     changed = set(plan["new"]) | set(plan["updated"])
     for item in plan["public"]:
         entry = {"source_hash": item["source_hash"], "published": item["published"], "modified": item["modified"], "access_basis": item["access_basis"].split(":")[0]}

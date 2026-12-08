@@ -155,7 +155,8 @@ test('nothing private is tracked or published', () => {
   assert.match(ignore, /^\/imports\/$/m);
   assert.match(ignore, /^_archive_private\/$/m);
   const names = fs.readdirSync(out, { recursive: true }).map(String);
-  assert.ok(!names.some(n => /\.(xml|zip)$/.test(n) && !n.endsWith('feed.xml')), 'no export XML or ZIP in the published tree');
+  const publicXml = new Set(['feed.xml', 'en/feed.xml', 'en/sitemap.xml']);
+  assert.ok(!names.some(n => /\.(xml|zip)$/i.test(n) && !publicXml.has(n.split(path.sep).join('/'))), 'only the public feeds and English sitemap may be XML');
   assert.ok(!names.some(n => /draft|quarantine|_archive_private/.test(n)));
   for (const entry of Object.values(manifest.articles)) assert.match(entry.access_basis, /^(verified_on_note|approved_by_owner|assumed_public)$/);
 });

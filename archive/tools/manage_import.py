@@ -152,6 +152,8 @@ class Manager:
         ttk.Label(box, textvariable=self.name, wraplength=900).pack(anchor="w")
         bar = ttk.Frame(box)
         bar.pack(fill="x", pady=8)
+        from edition_gui import EditionManager
+        ttk.Button(bar, text="原文整理・英訳管理", command=lambda: EditionManager(root)).pack(side="right")
         self.choose = ttk.Button(bar, text="ZIPを選ぶ", command=self.pick)
         self.choose.pack(side="left")
         self.on = ttk.Button(bar, text="選択行を公開対象にする", command=lambda: self.mark(True))

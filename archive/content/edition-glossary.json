@@ -1,0 +1,82 @@
+{
+ "koseisha": {
+  "ja": "構成者",
+  "en": "Kōseisha (the composer of structure)",
+  "kind": "Jinn concept",
+  "aliases": [
+   "構成者"
+  ],
+  "policy": "Use Kōseisha as the name. On first mention add the Atlas gloss “the composer of structure”.",
+  "definition": {
+   "ja": "ひとことで言えば、「問いを起点に構造を再構築し、納得を基準に思考を進める人」。",
+   "en": "Someone who starts from a question, rebuilds the structure and moves forward when the explanation makes sense to them.",
+   "source": "n15b487cb6d23",
+   "slot": 9,
+   "source_hash": "5071d8c44f78a41ef6730d3108f7df31ed416b473b3299cfb001f746457eb2c7"
+  }
+ },
+ "creation": {
+  "ja": "創作・表現",
+  "en": "Creation & Expression",
+  "kind": "existing term; author-specific usage",
+  "aliases": [
+   "創作・表現"
+  ],
+  "policy": "The Atlas heading covers creation and expression. In this essay preserve the specific idea of rearranging references.",
+  "definition": {
+   "ja": "参照の再配置だ。",
+   "en": "In this essay the author calls creation a rearrangement of references.",
+   "source": "n9abe206a823e",
+   "slot": 18,
+   "source_hash": "fc43ccd3fc7bb9b59498079fddc85133a45a22d432d01f2930b7e3bbf079e60f"
+  }
+ },
+ "aesthetic-sense": {
+  "ja": "美意識",
+  "en": "aesthetic sense",
+  "kind": "existing term; author-specific usage",
+  "aliases": [
+   "美意識"
+  ],
+  "policy": "Keep the distinction between recognizing beauty and an ideal of how one wants to be.",
+  "definition": {
+   "ja": "自分がどう在りたいかという理想像である。",
+   "en": "Here aesthetic sense is the ideal of how one wants to be.",
+   "source": "n6ee2d359091b",
+   "slot": 10,
+   "source_hash": "b69cf3a0b2784328c2f57229ae11023514508951c2ca2cac975bfdb0013f32f0"
+  }
+ },
+ "asset-value": {
+  "ja": "資産価値",
+  "en": "asset value",
+  "kind": "economic term; author-specific contrast",
+  "aliases": [
+   "資産価値"
+  ],
+  "policy": "Keep distinct from capital value throughout the essay.",
+  "definition": {
+   "ja": "保有している数字",
+   "en": "In this contrast, asset value is measured in what one holds.",
+   "source": "nf8ff8c82a8f7",
+   "slot": 13,
+   "source_hash": "980d9db9fc972e876875078e7f3f94bbb926b495168910bee0f5b7a2e644d34b"
+  }
+ },
+ "capital-value": {
+  "ja": "資本価値",
+  "en": "capital value",
+  "kind": "economic term; author-specific contrast",
+  "aliases": [
+   "資本価値"
+  ],
+  "policy": "Retain the author’s distinction between holdings and the capacity for reproduction.",
+  "definition": {
+   "ja": "再生産できる力",
+   "en": "In this contrast, capital value is the capacity to reproduce.",
+   "source": "nf8ff8c82a8f7",
+   "slot": 21,
+   "source_hash": "980d9db9fc972e876875078e7f3f94bbb926b495168910bee0f5b7a2e644d34b"
+  }
+ }
+}

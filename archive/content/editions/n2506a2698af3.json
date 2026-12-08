@@ -1,0 +1,131 @@
+{
+ "id": "n2506a2698af3",
+ "source_hash": "2571e6c2f0560ea16c522f5a4f49b4e193fb9520daa02dd2a4edb19f98dbebbc",
+ "model": "qwen3.5:9b",
+ "recipe": "ee33137ff906e07e3fa368d64aad17810581bfb523ab75d8d12662c25b4c20f2",
+ "literary": false,
+ "ja": [
+  "差別化は異質ではない",
+  "「差別化が大事だ。」",
+  "クリエイティブの世界ではよく聞く言葉だ。",
+  "しかし、私はこの言葉に違和感を覚える。",
+  "差別化とは何か。",
+  "それは既に存在する評価軸を前提として、その中で少しだけ枝分かれすることではないだろうか。",
+  "例えば、",
+  "売れ線にジャズを混ぜる",
+  "AIイラストにグリッチを加える",
+  "流行曲に民族楽器を足す",
+  "これらは確かに差別化である。",
+  "しかし、それは「評価軸から外れた」のではない。",
+  "評価軸の上で少し横に移動しただけだ。",
+  "つまり、",
+  "差別化とは、評価軸を軸として分岐しているだけである。",
+  "だから差別化は異質ではない。",
+  "本当に異質なものは、そもそも既存の評価軸では測れない。",
+  "評価する言葉すら存在しない。",
+  "歴史を振り返れば、新しい表現は最初から「差別化」として認識されたわけではない。",
+  "「意味がわからない」",
+  "「そんなものは作品ではない」",
+  "「誰が評価するんだ」",
+  "そう扱われてきた。",
+  "後になって評価軸そのものが更新され、初めて価値が認識されたのである。",
+  "だから「どう差別化するか」を考えている限り、",
+  "実は既存のゲームから逃げてはいない。",
+  "ゲームのルールを受け入れ、その中で有利な場所を探しているだけだ。",
+  "本当に新しいものを生み出したいなら、",
+  "考えるべきは",
+  "「どう差別化するか」ではない。",
+  "「なぜその評価軸なのか」である。",
+  "異質とは、評価軸から少し外れることではない。",
+  "評価軸そのものを揺さぶることである。"
+ ],
+ "en": [
+  "Differentiation is not heterogeneity",
+  "\"Differentiation is important. \"",
+  "It's a phrase often heard in the creative world.",
+  "However, I feel a Sense of Dissonance toward this phrase.",
+  "What is differentiation?",
+  "Is it not merely branching off slightly within the premise of an existing axis of evaluation?",
+  "For example,",
+  "Mixing jazz into bestsellers",
+  "Adding glitch to AI illustrations",
+  "Adding ethnic instruments to pop songs",
+  "These are certainly forms of differentiation.",
+  "However, this is not \"stepping outside the axis of evaluation. \"",
+  "It's just a slight lateral move on the axis of evaluation.",
+  "In other words,",
+  "Differentiation is merely branching off using the axis of evaluation as its pivot.",
+  "Therefore, differentiation is not heterogeneity.",
+  "Truly heterogeneous things cannot be measured by existing axes of evaluation in the first place.",
+  "Not even words to evaluate them exist.",
+  "Looking back at history, new expressions were not recognized as \"differentiation\" from the start.",
+  "\"I don't understand the meaning \"",
+  "\"That's not a work of art \"",
+  "\"Who would evaluate that \"",
+  "They were treated thus.",
+  "Only after the axis of evaluation itself was updated was value finally recognized.",
+  "So long as one is thinking \"how to differentiate,\"",
+  "one has not actually escaped the existing game.",
+  "One merely accepts the game's rules and searches for advantageous positions within them.",
+  "If one truly wishes to create something new,",
+  "what should be considered is",
+  "\"how to differentiate,\" not.",
+  "\"why that axis of evaluation exists. \"",
+  "Heterogeneity is not merely stepping slightly outside the axis of evaluation.",
+  "It is shaking the axis of evaluation itself."
+ ],
+ "metadata": {
+  "topic": [],
+  "question": [],
+  "points": [
+   1,
+   2,
+   3
+  ],
+  "conclusion": [],
+  "summary_ja": "既存の評価軸で他と差をつけることと、評価軸そのものを揺さぶる異質さを、著者は区別する。",
+  "summary_en": "The author distinguishes standing out on an accepted scale from making people question why that scale is used at all.",
+  "queries": []
+ },
+ "glossary": {
+  "違和感": "Sense of Dissonance",
+  "意味": "Meaning",
+  "存在": "Existence",
+  "歴史": "History",
+  "AI": "AI"
+ },
+ "review": "machine",
+ "notes": [],
+ "issues": [],
+ "term_candidates": [
+  {
+   "ja": "差別化",
+   "slots": [
+    4,
+    5
+   ],
+   "ja_evidence": [
+    "差別化とは何か。",
+    "それは既に存在する評価軸を前提として、その中で少しだけ枝分かれすることではないだろうか。"
+   ],
+   "en_evidence": [
+    "What is differentiation?",
+    "Is it not merely branching off slightly within the premise of an existing axis of evaluation?"
+   ],
+   "owner_confirmed": false
+  },
+  {
+   "ja": "異質",
+   "slots": [
+    31
+   ],
+   "ja_evidence": [
+    "異質とは、評価軸から少し外れることではない。"
+   ],
+   "en_evidence": [
+    "Heterogeneity is not merely stepping slightly outside the axis of evaluation."
+   ],
+   "owner_confirmed": false
+  }
+ ]
+}

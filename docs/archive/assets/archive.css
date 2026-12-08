@@ -150,3 +150,7 @@ a.ka-bar:hover{opacity:1;background:var(--paper)}
   .ka-toc{border:1px solid #888;background:none}
   .ka-record{border-top:1px solid #888}
 }
+.ka-parallel > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);border-bottom:1px solid currentColor;padding:.6rem 0}
+.ka-parallel p {margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.ka-versions {margin:1rem 0}
+@media(max-width:640px){.ka-parallel > div{grid-template-columns:1fr;gap:.4rem}}

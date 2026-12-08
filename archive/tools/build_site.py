@@ -20,6 +20,7 @@ import unicodedata
 from email.utils import format_datetime
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import edition_pages
 import common  # noqa: E402
 from analyze import analyze, norm  # noqa: E402
 from sanitize import MEDIA_SCHEME, html_to_text  # noqa: E402
@@ -53,38 +54,40 @@ def jsonld(data: dict) -> str:
 
 
 def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type: str = "website", canonical: str | None = None,
-         image: str | None = None, head: str = "", scripts: tuple[str, ...] = (), body_class: str = "") -> None:
+         image: str | None = None, head: str = "", scripts: tuple[str, ...] = (), body_class: str = "", lang: str = "ja") -> None:
     depth = rel.count("/")
     a = "../" * depth          # archive root
     root = "../" * (depth + 1)  # site root
     url = base_url() + rel.removesuffix("index.html")
     image = image or CFG["site_base"] + "assets/img/og-jinn-project.jpg"
-    nav = "".join(f'<a href="{a}{href}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
+    nav_routes = {"search/": "en/search/", "topics/": "en/guide/"} if lang == "en" else {}
+    feed = "en/feed.xml" if lang == "en" else "feed.xml"
+    nav = "".join(f'<a href="{a}{nav_routes.get(href, href)}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
         ("search/", T("検索", "Search")), ("topics/", T("テーマ", "Topics")), ("timeline/", T("年表", "Timeline")), ("map/", T("概念地図", "Atlas"))))
     tags = "".join(f'<script src="{a}assets/{name}" defer></script>\n' for name in ("archive.js",) + scripts)
     emit(rel, f"""<!doctype html>
-<html lang="ja"><head>
+<html lang="{lang}"{' data-ui="en"' if lang == "en" else ""}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(description)}">
 <meta name="robots" content="{E(CFG['robots'])}">
 <link rel="canonical" href="{E(canonical or url)}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="{og_type}"><meta property="og:url" content="{E(url)}"><meta property="og:site_name" content="Jinn Project LLC"><meta property="og:image" content="{E(image)}"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="{og_type}"><meta property="og:url" content="{E(url)}"><meta property="og:site_name" content="Jinn Project LLC"><meta property="og:image" content="{E(image)}"><meta property="og:locale" content="{'en_US' if lang == 'en' else 'ja_JP'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Jinn Project Knowledge Archive" href="{a}feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Jinn Project Knowledge Archive" href="{a}{feed}">
 <link rel="icon" href="{root}favicon.ico"><link rel="stylesheet" href="{root}assets/site.css"><link rel="stylesheet" href="{a}assets/archive.css">
 <script>try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ka-ui');if(l==='en')document.documentElement.dataset.ui='en'}}catch(e){{}}</script>
 {head}{jsonld(ld)}
 </head>
 <body class="corporate archive {body_class}"><a class="skip-link" href="#main">{T("本文へ移動", "Skip to content")}</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="{root}index-ja.html" data-home-en="{root}index.html" data-home-ja="{root}index-ja.html">Jinn Project</a>
-<a class="ka-home" href="{a}">Knowledge Archive</a>
+<a class="ka-home" href="{a}{'en/' if lang == 'en' else ''}">Knowledge Archive</a>
 <nav class="ka-nav" aria-label="Archive">{nav}</nav>
 <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-ui-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-ui-lang="ja">日本語</button></div></div></header>
 <main id="main" class="wrap ka-main">
 {body}
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
-<p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}feed.xml">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a></p></div></footer>
+<p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a></p></div></footer>
 {tags}</body></html>
 """)
 
@@ -155,7 +158,7 @@ def shard_of(term: str, shards: int) -> int:
     return value % shards
 
 
-def build_search(articles, analysis, taxonomy) -> dict:
+def build_search(articles, analysis, taxonomy, prefix="") -> dict:
     shards = CFG["search"]["shards"]
     topic_index = {t["id"]: i for i, t in enumerate(taxonomy["topics"])}
     concept_index = {c["id"]: i for i, c in enumerate(taxonomy["concepts"])}
@@ -179,9 +182,9 @@ def build_search(articles, analysis, taxonomy) -> dict:
     sizes = []
     for index, bucket in enumerate(buckets):
         text = json.dumps(bucket, ensure_ascii=False, separators=(",", ":")) + "\n"
-        emit(f"data/search/idx/{index:03d}.json", text)
+        emit(f"{prefix}data/search/idx/{index:03d}.json", text)
         sizes.append(len(text.encode("utf-8")))
-    emit_json("data/search/docs.json", {
+    emit_json(prefix + "data/search/docs.json", {
         "version": 1, "shards": shards,
         "topics": [[t["id"], t["ja"], t["en"]] for t in taxonomy["topics"]],
         "concepts": [[c["id"], c["ja"], c["en"], c["aliases"]] for c in taxonomy["concepts"]],
@@ -265,6 +268,8 @@ def main(argv: list[str] | None = None) -> int:
             "topics": [{"id": t["id"], "basis": t["basis"], "keywords": t["keywords"]} for t in analysis["topics"][r["id"]]],
             "concepts": [{"id": c["id"], "count": c["count"], "in_title": c["in_title"]} for c in analysis["concepts"][r["id"]]],
         } for r in articles}}, compact=False)
+
+    selected_editions = edition_pages.load(articles)
 
     # ---------- articles
     for position, r in enumerate(articles):
@@ -352,9 +357,14 @@ def main(argv: list[str] | None = None) -> int:
 <p class="ka-note">{T("本文は原文のまま収録しています。テーマと概念は後から付与した分類で、原文の一部ではありません。", "The text is preserved as written. Topics and concepts are classification added afterwards, not part of the text.")}</p>
 {f'<p class="ka-chips"><span class="ka-label">{T("概念", "Concepts")}</span>{chips(c_list, a, "map")}</p>' if c_list else ""}</section>
 {related}{works}{prev_next}</aside>"""
+        extra_head = ""
+        if nid in selected_editions:
+            body = body.replace("</header>", edition_pages.versions(nid, a) + "</header>", 1)
+            extra_head = edition_pages.alternates(nid, base_url())
+            ld["workTranslation"] = {"@type": "Article", "@id": base_url() + f"en/articles/{nid}/", "inLanguage": "en"}
         page(f"articles/{nid}/index.html", f'{r["title"]} · Jinn Project Knowledge Archive', excerpt(r["text"]) or r["title"], body,
              ld=ld, og_type="article", canonical=canonical, image=image, body_class="ka-article-page",
-             head=f'<meta property="article:published_time" content="{E(r["published_local"])}"><meta property="article:modified_time" content="{E(r["modified_local"])}">\n')
+             head=extra_head + f'<meta property="article:published_time" content="{E(r["published_local"])}"><meta property="article:modified_time" content="{E(r["modified_local"])}">\n')
 
     # ---------- topics
     topic_members = {tid: [r for r in newest if any(t["id"] == tid for t in analysis["topics"][r["id"]])] for tid in topics}
@@ -431,6 +441,8 @@ def main(argv: list[str] | None = None) -> int:
 <ul class="ka-legend">{legend}</ul>
 <p class="ka-note">{T("接続は記事本文に現れる語から機械的に求めたもので、線の太さは共有記事の割合（Jaccard係数）です。語彙は archive/meta/taxonomy.json で管理し、修正できます。意味ベクトルによる探索は", "Connections are computed from terms in the article text; line weight is the share of articles in common (Jaccard). The vocabulary lives in archive/meta/taxonomy.json and can be corrected. For exploration by semantic vectors, see")} <a class="text-link" href="../../research/thoughtmap/index-ja.html">ThoughtMap</a>{T(" を参照してください。", ".")} <a class="text-link" href="../data/atlas.json">atlas.json</a></p>
 <section aria-labelledby="ci-h"><h2 id="ci-h">{T("概念一覧", "All concepts")}</h2><ul class="ka-cols">{index_list}</ul></section>"""
+    if selected_editions:
+        atlas_body += '<p><a href="../en/glossary/">日英概念辞典 / Concept dictionary</a> · <a href="../en/guide/">思想系列・テーマ別読書ガイド / Reading guide</a></p>'
     page("map/index.html", "概念地図（Knowledge Atlas） · Jinn Project Knowledge Archive", "記事を概念と概念の接続として探索するJinn Project Knowledge Archiveの概念地図。", atlas_body,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "url": base_url() + "map/", "name": "概念地図", "alternateName": "Knowledge Atlas", "inLanguage": "ja", "isPartOf": {"@id": site + "#website"}}, body_class="ka-wide")
 
@@ -510,6 +522,9 @@ def main(argv: list[str] | None = None) -> int:
 <li><a href="https://portfolio.jinn-project.com/music/?lang=ja" rel="noopener noreferrer"><strong>Music Archive</strong><span class="ka-meta">{T("録音と歌詞", "Recordings and lyrics")}</span></a></li>
 <li><a href="../research/thoughtmap/index-ja.html"><strong>ThoughtMap</strong><span class="ka-meta">{T("意味から探す思考地図", "A map searched by meaning")}</span></a></li>
 <li><a href="https://rights.jinn-project.com/" rel="noopener noreferrer"><strong>Jinn Rights</strong><span class="ka-meta">{T("権利と許諾の基盤", "Rights and licensing")}</span></a></li></ul></section>"""
+    if selected_editions:
+        home = home.replace("</h1>", '</h1><p><a class="ka-chip" href="en/">日本語整理版・英訳 / English editions</a></p>', 1)
+        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org)
     page("index.html", "Knowledge Archive — 文章・思想・研究のアーカイブ · Jinn Project", "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。テーマ、年表、概念地図、日本語・英語の全文検索に対応。", home,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "@id": base_url(), "url": base_url(), "name": "Jinn Project Knowledge Archive", "description": "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。", "inLanguage": "ja", "publisher": org, "isPartOf": {"@id": site + "#website"}})
 

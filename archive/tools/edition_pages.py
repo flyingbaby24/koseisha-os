@@ -1,0 +1,131 @@
+"""Render derived editions from local records; the public server does no inference."""
+import datetime as dt
+import html
+from email.utils import format_datetime
+from urllib.parse import quote
+import common
+import editions
+
+E = lambda s: html.escape(str(s),quote=True)
+REVIEW = {"machine":("機械検証・著者未確認","Machine checked · author review pending"),
+          "quality":("品質確認済み・著者未確認","Quality checked · author review pending"),
+          "owner":("Owner確認済み","Owner approved")}
+
+
+def load(records):
+    selected={}
+    for r in records:
+        d=common.read_json(editions.EDITIONS/(r["id"]+".json"))
+        if d and d["id"]==r["id"] and d["source_hash"]==r["source_hash"]:
+            editions.checks(r,d)
+            selected[r["id"]]=d
+    return selected
+
+
+def versions(nid,root):
+    return (f'<nav class="ka-chips ka-versions" aria-label="Article editions">'
+            f'<a class="ka-chip" lang="ja" href="{root}articles/{nid}/">日本語原文</a>'
+            f'<a class="ka-chip" lang="ja" href="{root}articles/{nid}/edited/">日本語整理版</a>'
+            f'<a class="ka-chip" lang="en" href="{root}en/articles/{nid}/">English Translation</a>'
+            f'<a class="ka-chip" href="{root}en/articles/{nid}/#parallel">日英対照 / Parallel text</a></nav>')
+
+
+def alternates(nid,base):
+    return "".join(f'<link rel="alternate" hreflang="{lang}" href="{url}">' for lang,url in
+                   (("ja",base+f"articles/{nid}/"),("en",base+f"en/articles/{nid}/"),("x-default",base+f"articles/{nid}/")))
+
+
+def render(b,records,selected,taxonomy,analysis,search_body,org):
+    base=b.base_url()
+    by_id={r["id"]:r for r in records}
+    english=[]
+    newest=[r for r in reversed(records) if r["id"] in selected]
+    links=lambda rows,prefix: "<ul class=\"ka-list\">"+"".join(f'<li><a href="{prefix}articles/{r["id"]}/">{E(selected[r["id"]]["en"][0])}</a> <time>{r["published"][:10]}</time></li>' for r in rows)+"</ul>"
+    graph=common.read_json(common.CONTENT/"edition-relations.json",{"edges":[]})
+    edges=[e for e in graph["edges"] if all(by_id.get(e[k],{}).get("source_hash")==e[k+"_hash"] and e[k] in selected for k in ("source","target"))]
+    atlas=common.read_json(common.OUT/"data"/"atlas.json")
+    for e in edges:
+        evidence={"source_slot":e["source_slot"],"target_slot":e["target_slot"],"reason":e["reason"],"review":e["review"],"model":graph.get("model")}
+        atlas["edges"].append({"source":"article:"+e["source"],"target":"article:"+e["target"],"type":e["type"],"evidence":evidence})
+    b.emit_json("data/atlas.json",atlas)
+    for r in newest:
+        nid=r["id"];d=selected[nid];src=editions.segments(r)[2];meta=d["metadata"]
+        url=base+f"articles/{nid}/"
+        english.append(dict(r,title=d["en"][0],text="\n".join(d["en"][1:])))
+        for lang,rel in (("en",f"en/articles/{nid}/"),("ja",f"articles/{nid}/edited/")):
+            is_en=lang=="en"; title=d[lang][0]; desc=meta["summary_"+lang]
+            intro="AI-assisted English translation" if is_en else "AI支援による日本語整理版"
+            noted=REVIEW[d["review"]][int(is_en)]
+            outline=""
+            for k,labels in (("topic",("主題","Subject")),("question",("問題提起","Questions")),("points",("主要論点","Key passages")),("conclusion",("結論","Conclusion"))):
+                if meta[k]: outline+=f'<h3>{labels[int(is_en)]}</h3><ul>'+''.join(f'<li>{E(d[lang][i])}</li>' for i in meta[k])+'</ul>'
+            compare='<details id="parallel"><summary>日英対照 / Parallel text</summary><div class="ka-parallel">'+''.join(
+                f'<div><p lang="ja">{E(a)}</p><p lang="en">{E(z)}</p></div>' for a,z in zip(src,d["en"]))+'</div></details>'
+            notes="".join(f'<p>{E(n)}</p>' for n in d.get("notes",[]) if isinstance(n,str))
+            if notes: notes='<aside><h2>翻訳注 / Translator’s notes</h2>'+notes+'</aside>'
+            terms=' · '.join(E(v if is_en else k) for k,v in d["glossary"].items())
+            public=f'''<article class="ka-article"><header><p class="ka-meta">{intro} · {noted}</p><h1>{E(title)}</h1>
+<p>{E(b.CFG["author"]["name"])} · <time datetime="{E(r["published"])}">{r["published"][:10]}</time></p></header>
+{versions(nid,"../../../")}<section><h2>{"Abstract" if is_en else "要旨"}</h2><p>{E(desc)}</p></section>
+<div id="article-body" class="ka-body" lang="{lang}">{editions.body(r,d[lang],"../../../",lang)}</div>{notes}
+<details><summary>{"Reading notes" if is_en else "論旨を読む"}</summary>{outline}<p>{terms}</p></details>{compare}
+<p><a href="../../../en/glossary/">概念辞典 / Concept dictionary</a> · <a href="../../../en/guide/">思想系列 / Reading guide</a> · <a href="{E(r["source_url"])}">note</a></p></article>'''
+            ld={"@context":"https://schema.org","@type":"Article","headline":title,"url":base+rel,"description":desc,
+                "author":{"@type":"Person","name":b.CFG["author"]["name"]},"publisher":org,"inLanguage":lang,
+                "datePublished":r["published"],"isBasedOn":{"@id":url},"mainEntityOfPage":base+rel}
+            if is_en: ld["translationOfWork"]={"@type":"Article","@id":url,"inLanguage":"ja"}
+            b.page(rel+"index.html",title+" · Jinn Knowledge Archive",desc,public,ld=ld,lang=lang,
+                   head=alternates(nid,base) if is_en else "",og_type="article")
+    def collection(rel,title,body):
+        b.page("en/"+rel+"index.html",title+" · Knowledge Archive",title,body,lang="en",
+               ld={"@context":"https://schema.org","@type":"CollectionPage","name":title,"inLanguage":"en","url":base+"en/"+rel})
+    menu='<nav class="ka-chips"><a class="ka-chip" href="search/">Full-text search</a><a class="ka-chip" href="guide/">Reading guide</a><a class="ka-chip" href="glossary/">Concept dictionary</a><a class="ka-chip" href="feed.xml">English RSS</a></nav>'
+    collection("","English translations",f'<h1>English translations</h1><p>{len(newest)} translated works · AI-assisted editions. Review status appears on each article.</p>{menu}'+links(newest,""))
+    b.build_search(english,analysis,taxonomy,prefix="en/")
+    b.page("en/search/index.html","Full-text search · English editions","Search the full English translations.",search_body,lang="en",scripts=("search.js",),ld={"@context":"https://schema.org","@type":"SearchResultsPage","inLanguage":"en"})
+    guide="<h1>Reading guide</h1><p>AI-assisted editorial groupings. Within each field, read in order of original publication.</p>"
+    for t in taxonomy["topics"]:
+        group=[r for r in reversed(newest) if any(x["id"]==t["id"] for x in analysis["topics"][r["id"]])]
+        if group: guide+=f'<section><h2>{E(t["en"])}</h2>'+links(group,"../")+'</section>'
+    guide+='<h2>Connections between passages</h2>'
+    for e in edges:
+        guide+=f'<section><h3>{E(e["type"].replace("_"," "))}</h3><p lang="ja">{E(e["reason"])}</p>'
+        for side in ("source","target"):
+            nid=e[side]; slot=e[side+"_slot"]
+            passage=editions.segments(by_id[nid])[2][slot]
+            guide+=f'<blockquote lang="ja">{E(passage)}</blockquote><a href="../../articles/{nid}/#:~:text={quote(passage[:65],safe="")}">原文箇所</a> · <a href="../articles/{nid}/">{E(selected[nid]["en"][0])}</a>'
+        guide+='</section>'
+    collection("guide/","Reading guide",guide)
+    policy=common.read_json(common.CONTENT/"edition-glossary.json",{})
+    dictionary="<h1>Concept dictionary</h1><p>English terminology follows the Knowledge Atlas. First appearance means the earliest indexed article in this archive. Dates document usage. Author confirmation is shown separately.</p>"
+    terms=[]
+    original_ids={c["id"] for c in taxonomy["concepts"]}
+    terms_to_show=[*taxonomy["concepts"],*(dict(item,id=key) for key,item in policy.items() if key not in original_ids)]
+    for c in terms_to_show:
+        cid=c["id"]
+        members=analysis["concept_members"].get(cid,[]) if cid in original_ids else [
+            r["id"] for r in records if any(alias in r["text"] or alias in r["title"] for alias in c["aliases"])]
+        if not members:continue
+        members=sorted(members,key=lambda n:by_id[n]["published"])
+        item=policy.get(cid,{})
+        entry=dict(id=cid,ja=c["ja"],en=item.get("en",c["en"]),aliases=item.get("aliases",c["aliases"]),classification=item.get("kind","unclassified"),definition=item.get("definition"),policy=item.get("policy","Follow the bilingual Atlas label in context."),owner_confirmed=item.get("owner_confirmed",False),
+                   first=members[0],articles=members,papers=[p for p,cs in analysis["paper_concepts"].items() if cid in cs],songs=sorted({l["id"] for nid in members for l in analysis["songs"][nid]}),timeline=analysis["concept_timeline"].get(cid,{}),documented_changes=item.get("changes",[]))
+        terms.append(entry)
+        first=by_id[members[0]];definition=entry["definition"]
+        gloss=E(definition["en"]) if definition else "Definition awaiting editorial review."
+        cite=''
+        if definition and definition["source"] in by_id and by_id[definition["source"]]["source_hash"]==definition["source_hash"]:
+            cite=f'<blockquote lang="ja">{E(editions.segments(by_id[definition["source"]])[2][definition["slot"]])}</blockquote>'
+        resources=f'<a href="../../map/{cid}/">Atlas · related articles, research, music and timeline</a>' if cid in original_ids else links([by_id[n] for n in members if n in selected],"../")
+        dictionary+=f'<section id="{cid}"><h2>{E(entry["en"])} <small lang="ja">{E(c["ja"])}</small></h2><p>{gloss}</p>{cite}<p>{E(entry["classification"])} · {"owner confirmed" if entry["owner_confirmed"] else "author review pending"}</p><p>Translation: {E(entry["policy"])}</p><p>First indexed: <a href="../../articles/{first["id"]}/">{first["published"][:10]} · {E(first["title"])}</a></p>{resources}</section>'
+    collection("glossary/","Concept dictionary",dictionary)
+    b.emit_json("data/bilingual-glossary.json",terms)
+    b.emit_json("data/edition-relations.json",dict(graph,edges=edges))
+    items=""
+    for r in newest[:b.CFG["feed_items"]]:
+        d=selected[r["id"]];url=base+'en/articles/'+r["id"]+'/'
+        date=format_datetime(dt.datetime.fromisoformat(r["published_local"]))
+        items+=f'<item><title>{E(d["en"][0])}</title><link>{url}</link><guid>{url}</guid><pubDate>{date}</pubDate><description>{E(d["metadata"]["summary_en"])}</description></item>'
+    b.emit("en/feed.xml",f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jinn Knowledge Archive · English</title><link>{base}en/</link><language>en</language><description>Translated articles</description>{items}</channel></rss>\n')
+    paths=["","search/","guide/","glossary/"]+["articles/"+r["id"]+"/" for r in newest]
+    b.emit("en/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}en/{p}</loc></url>' for p in paths)+'</urlset>\n')
