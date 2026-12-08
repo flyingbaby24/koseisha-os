@@ -25,7 +25,10 @@ export function sitePage(file, input) {
   const descTag = (html.match(/<meta\b[^>]*>/gi) || []).find(tag => attr(tag,'name') === 'description');
   const description = attr(descTag || '', 'content') || title;
   const prefix = '../'.repeat(file.split('/').length-1);
-  const head = [];
+  const head = [
+    `<meta name="jinn-path" content="/${quote(file.replace(/index\.html$/, ''))}">`,
+    `<script defer src="${prefix}assets/jinn-events.js"></script>`,
+  ];
   if (!/rel="canonical"/.test(html)) head.push(`<link rel="canonical" href="${url}">`);
   const social = {'og:title':title,'og:description':description,'og:type':'website','og:url':url,'og:site_name':'Jinn Project LLC','og:image':base+'assets/img/og-jinn-project.jpg'};
   for (const [key,value] of Object.entries(social)) {
