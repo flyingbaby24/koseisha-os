@@ -317,6 +317,14 @@ def generate(nid, force=False, stop=lambda: False):
     literary = nid in p["literary"] or bool(
         re.search(r"-\s*Jinn Project\s*-|歌詞|詩集", r["title"], re.I)
     )
+    if not literary and any(
+        link.startswith("https://jinnproject1.bandcamp.com/track/")
+        for link in r.get("links", [])
+    ):
+        body_lines = words[1:]
+        literary = len(body_lines) >= 8 and sum(
+            len(line.strip()) <= 36 for line in body_lines
+        ) >= 0.8 * len(body_lines)
     terms = glossary(r)
     key = digest([r["source_hash"], p["model"], p["instruction"], terms, literary, 3])
     job = CACHE / nid / key

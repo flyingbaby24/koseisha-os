@@ -47,7 +47,10 @@ def analyze(ids, directory, stop=lambda: False, prepare=False):
             if i and len(s.strip()) >= 16 and not s.startswith("http")
         ]
         if not group:
-            continue
+            # Some lyrics consist entirely of short lines. Preserve line boundaries.
+            group = [(nid, i, s) for i, s in enumerate(slots) if i and s.strip()] or [
+                (nid, 0, slots[0])
+            ]
         rows.extend(group)
         folder = editions.CACHE / "embedding" / nid
         cache = folder / (
