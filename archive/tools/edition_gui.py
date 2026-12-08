@@ -8,12 +8,15 @@ import shutil
 import subprocess
 import threading
 import time
+import uuid
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 from urllib.request import urlopen
 
 import common
 import editions
+import edition_pipeline as pipeline
+import edition_quality
 
 
 def ensure_ollama():
@@ -64,6 +67,10 @@ class EditionManager:
         bar.pack(fill="x")
         for label, cmd in [
             ("初期記事を選択", self.pilot),
+            (
+                "追加50件",
+                lambda: self.rows.selection_set(common.read_json(pipeline.COHORT)),
+            ),
             ("全件を選択", lambda: self.rows.selection_set(self.rows.get_children())),
             ("差分生成・再開", self.run),
             ("選択を再生成", lambda: self.run(True)),
@@ -87,11 +94,11 @@ class EditionManager:
         bar = ttk.Frame(self.top)
         bar.pack(fill="x")
         for label, cmd in [
-            ("原文と比較・個別修正", self.compare),
+            ("区間対照・修正", self.segment_editor),
+            ("確認待ち", self.queue),
             ("要旨・論点・訳注", self.metadata),
             ("用語候補・辞典", self.terms),
-            ("機械検証", self.verify),
-            ("指摘区間を再翻訳", self.repair),
+            ("機械検証・指摘再翻訳", self.run),
             ("品質確認済み", lambda: self.review("quality")),
             ("Owner承認", lambda: self.review("owner")),
         ]:
@@ -105,8 +112,12 @@ class EditionManager:
         for nid in self.data:
             r = common.read_json(common.ARTICLES / (nid + ".json"))
             d = common.read_json(editions.EDITIONS / (nid + ".json"))
+            report = common.read_json(pipeline.files(nid)[2], {})
             state = (
-                "未生成"
+                "確認待ち · " + str(len(report.get("issues", [])))
+                if report.get("status") in {"held", "error"}
+                and report.get("source_hash") == r["source_hash"]
+                else "未生成"
                 if not d
                 else "原本変更"
                 if d["source_hash"] != r["source_hash"]
@@ -160,13 +171,28 @@ class EditionManager:
 
         def batch():
             ensure_ollama()
-            with common.import_lock():
-                for nid in ids:
-                    if self.stop.is_set():
-                        raise InterruptedError("中断しました")
-                    result = editions.generate(nid, force, self.stop.is_set)
-                    self.top.after(0, self.message, f"{nid} {result}")
-            return "整理・翻訳・要旨・用語照合が完了しました"
+            pipeline.STATE.mkdir(parents=True, exist_ok=True)
+            stop_file = pipeline.STATE / ("stop-" + uuid.uuid4().hex)
+            python = os.environ.get(
+                "JINN_EMBED_PYTHON",
+                "D:/AI/JinnHarness/backend/.venv/Scripts/python.exe",
+            )
+            try:
+                return self.run_helper(
+                    [
+                        python,
+                        "-X",
+                        "utf8",
+                        str(common.ARCHIVE / "tools" / "edition_pipeline.py"),
+                        "--stop-file",
+                        str(stop_file),
+                        *(["--force"] if force else []),
+                        *ids,
+                    ],
+                    stop_file,
+                )
+            finally:
+                stop_file.unlink(missing_ok=True)
 
         self.submit(batch)
 
@@ -181,119 +207,199 @@ class EditionManager:
             raise ValueError("現在の原本に対応する派生版がありません")
         return r, p, d
 
-    def compare(self):
-        try:
-            r, p, d = self.one()
-        except ValueError as e:
-            self.message(str(e))
-            return
-        win = tk.Toplevel(self.top)
-        win.title("原文対照・編集 | " + r["title"])
-        win.geometry("1080x650")
-        lines = editions.segments(r)[2]
-        state = {"n": 0}
-        bar = ttk.Frame(win)
-        bar.pack(fill="x")
-        columns = ttk.Frame(win)
-        columns.pack(fill="both", expand=True)
-        boxes = []
-        for label in ("日本語原文", "日本語整理版", "English translation"):
-            frame = ttk.Frame(columns)
-            frame.pack(side="left", fill="both", expand=True)
-            ttk.Label(frame, text=label).pack()
-            box = tk.Text(frame, width=32, wrap="word")
-            box.pack(fill="both", expand=True)
-            boxes.append(box)
-        pos = tk.StringVar()
+    def queue(self):
+        ids = []
+        for nid in self.data:
+            report = common.read_json(pipeline.files(nid)[2], {})
+            if report.get("status") in {"held", "error"} or report.get("terms"):
+                ids.append(nid)
+        self.rows.selection_set(ids)
+        if ids:
+            self.rows.see(ids[0])
+        self.message(
+            f"確認対象 {len(ids)}記事。1記事を選び「区間対照・修正」を開いてください。"
+        )
 
-        def show(step):
-            i = max(0, min(len(lines) - 1, state["n"] + step))
-            state["n"] = i
-            for box, v in zip(boxes, [lines[i], d["ja"][i], d["en"][i]]):
-                box.configure(state="normal")
+    def segment_editor(self):
+        selected = self.rows.selection()
+        if len(selected) != 1:
+            return self.message("1記事を選択してください")
+        nid = selected[0]
+        ip, cp, rp = pipeline.files(nid)
+        structure = common.read_json(ip)
+        state = common.read_json(cp)
+        report = common.read_json(rp, {})
+        if not structure or not state:
+            return self.message("差分生成・再開で区間を準備してください")
+        if structure["source_hash"] != editions.article(nid)["source_hash"]:
+            return self.message("原文が更新されています")
+        flags = {}
+        for issue in report.get("issues", []):
+            flags.setdefault(issue.get("id"), []).append(
+                issue["code"] + "  " + issue.get("detail", "")
+            )
+        term_slots = {i for term in report.get("terms", []) for i in term["slots"]}
+        rows = sorted(
+            structure["rows"],
+            key=lambda x: (x["id"] not in flags, x["slot"] not in term_slots),
+        )
+        win = tk.Toplevel(self.top)
+        win.title("区間対照 | " + self.rows.item(nid, "values")[2])
+        names = tk.Listbox(win, width=108, height=11)
+        names.pack(fill="x")
+        for row in rows:
+            label = (
+                "要確認"
+                if row["id"] in flags
+                else "用語候補"
+                if row["slot"] in term_slots
+                else ""
+            )
+            names.insert("end", f"{label} {row['id']}  {row['text'][:56]}")
+        boxes = []
+        for label in ("原文", "日本語整理版", "English", "検証指摘"):
+            ttk.Label(win, text=label).pack(anchor="w")
+            box = tk.Text(win, width=108, height=3, wrap="word")
+            box.pack(fill="both")
+            boxes.append(box)
+
+        def show(event=None):
+            if not names.curselection():
+                return
+            row = rows[names.curselection()[0]]
+            sid = row["id"]
+            v = state["values"].get(sid, {})
+            for i, (box, txt) in enumerate(
+                zip(
+                    boxes,
+                    (
+                        row["text"],
+                        v.get("ja", ""),
+                        v.get("en", ""),
+                        "\n".join(flags.get(sid, [])),
+                    ),
+                )
+            ):
+                box.config(state="normal")
                 box.delete("1.0", "end")
-                box.insert("1.0", v)
-            boxes[0].configure(state="disabled")
-            if d["literary"]:
-                boxes[1].configure(state="disabled")
-            pos.set(f"{i + 1}/{len(lines)}")
+                box.insert("1.0", txt)
+                if i in (0, 3) or i == 1 and structure["genre"] in {"poetry", "lyrics"}:
+                    box.config(state="disabled")
 
         def save():
-            i = state["n"]
+            if not names.curselection():
+                return
+            row = rows[names.curselection()[0]]
+            sid = row["id"]
             try:
                 with common.import_lock():
                     if (
-                        common.read_json(p) != d
-                        or editions.article(r["id"])["source_hash"] != d["source_hash"]
+                        common.read_json(cp) != state
+                        or editions.article(nid)["source_hash"] != state["source_hash"]
                     ):
-                        raise ValueError(
-                            "保存後にデータが変更されました。比較画面を開き直してください"
-                        )
-                    updated = dict(
-                        d, ja=list(d["ja"]), en=list(d["en"]), review="machine"
+                        raise ValueError("データが更新されました。開き直してください")
+                    pair = dict(
+                        ja=boxes[1].get("1.0", "end-1c"),
+                        en=boxes[2].get("1.0", "end-1c"),
                     )
-                    updated["ja"][i] = boxes[1].get("1.0", "end-1c")
-                    updated["en"][i] = boxes[2].get("1.0", "end-1c")
-                    updated["issues"] = editions.checks(r, updated)
-                    editions.atomic(p, updated)
-                    d.update(updated)
+                    if row["text"].strip() and not all(
+                        t.strip() for t in pair.values()
+                    ):
+                        raise ValueError("空の区間です")
+                    state["values"][sid] = pair
+                    state.setdefault("manual", {})[sid] = editions.digest(pair)
+                    state["attempts"][sid] = 2
+                    editions.atomic(cp, state)
+                    editions.atomic(
+                        rp,
+                        dict(
+                            report,
+                            status="held",
+                            issues=[
+                                dict(
+                                    id=sid,
+                                    lang="ja/en",
+                                    code="manual_edit",
+                                    detail="再検証待ち",
+                                )
+                            ],
+                        ),
+                    )
+                self.message(sid + " を保存しました。機械検証で再照合してください")
                 self.refresh()
             except (ValueError, SystemExit) as e:
-                messagebox.showerror("保存", str(e), parent=win)
+                self.message(str(e))
 
-        ttk.Button(bar, text="前", command=lambda: show(-1)).pack(side="left")
-        ttk.Button(bar, text="次", command=lambda: show(1)).pack(side="left")
-        ttk.Label(bar, textvariable=pos).pack(side="left")
-        ttk.Button(bar, text="この区間の修正を保存", command=save).pack(side="right")
-        show(0)
-
-    def verify(self):
-        ids = list(self.rows.selection())
-        if not ids:
-            return
-
-        def go():
-            python = os.environ.get(
-                "JINN_EMBED_PYTHON",
-                "D:/AI/JinnHarness/backend/.venv/Scripts/python.exe",
-            )
-            args = [
-                python,
-                str(common.ARCHIVE / "tools" / "edition_alignment.py"),
-                *ids,
+        def decide():
+            if not names.curselection():
+                return
+            sid = rows[names.curselection()[0]]["id"]
+            allowed = {
+                "semantic_edit",
+                "strength",
+                "term",
+                "context",
+                "quotation",
+                "subject_predicate",
+                "name",
+                "negation",
+                "line_drift",
+                "omission",
+                "addition",
+            }
+            pending = [
+                i
+                for i in report.get("issues", [])
+                if i.get("id") == sid and i["code"] in allowed
             ]
-            self.run_helper(args)
-            audit = common.read_json(editions.CACHE / "alignment.json")
-            for nid in ids:
-                d = common.read_json(editions.EDITIONS / (nid + ".json"))
-                if not d or nid not in audit:
-                    continue
-                issues = editions.checks(editions.article(nid), d)
-                self.top.after(
-                    0,
-                    self.message,
-                    nid
+            if not pending:
+                return self.message("この区間に個別判断できる指摘はありません")
+            for i in pending:
+                reason = simpledialog.askstring(
+                    "Ownerの個別確認",
+                    i["code"]
                     + " "
-                    + json.dumps([*issues, *audit[nid]["flags"]], ensure_ascii=False),
+                    + i.get("detail", "")
+                    + "\n原文と照合し、現在の表現を採用する理由",
+                    parent=win,
                 )
-            return "区間・数値・固有名詞・Embedding照合が完了しました"
+                if not reason or not reason.strip():
+                    continue
+                try:
+                    with common.import_lock():
+                        if (
+                            common.read_json(cp) != state
+                            or editions.article(nid)["source_hash"]
+                            != state["source_hash"]
+                        ):
+                            raise ValueError(
+                                "データが更新されました。開き直してください"
+                            )
+                        key = editions.digest(
+                            [
+                                state["source_hash"],
+                                sid,
+                                i["lang"],
+                                i["code"],
+                                i["detail"],
+                                state["values"][sid],
+                            ]
+                        )
+                        state.setdefault("decisions", {})[key] = {
+                            "id": sid,
+                            "reason": reason.strip(),
+                            "by": "owner",
+                        }
+                        editions.atomic(cp, state)
+                except (ValueError, SystemExit) as e:
+                    return self.message(str(e))
+            self.message("区間判断を保存しました。機械検証で記事全体を照合してください")
 
-        self.submit(go)
-
-    def repair(self):
-        ids = list(self.rows.selection())
-        if not ids:
-            return
-
-        def run():
-            ensure_ollama()
-            with common.import_lock():
-                for nid in ids:
-                    result = editions.retranslate_flagged(nid, self.stop.is_set)
-                    self.top.after(0, self.message, f"{nid} {result}")
-            return "指摘区間の再翻訳が完了しました"
-
-        self.submit(run)
+        names.bind("<<ListboxSelect>>", show)
+        names.selection_set(0)
+        show()
+        ttk.Button(win, text="修正を保存", command=save).pack()
+        ttk.Button(win, text="この指摘をOwnerとして確認", command=decide).pack()
 
     def metadata(self):
         try:
@@ -334,7 +440,25 @@ class EditionManager:
                         review="machine",
                     )
                     new["issues"] = editions.checks(r, new)
-                    editions.atomic(p, new)
+                    cp = pipeline.files(r["id"])[1]
+                    state = common.read_json(cp)
+                    if not state or state["source_hash"] != r["source_hash"]:
+                        raise ValueError(
+                            "差分生成で現在のチェックポイントを準備してください"
+                        )
+                    if not messagebox.askyesno(
+                        "根拠確認",
+                        "原文と日英の要旨・指摘・訳注を照合し、この変更を保存しますか？",
+                        parent=win,
+                    ):
+                        return
+                    state.update(
+                        metadata_override=new["metadata"], notes_override=new["notes"]
+                    )
+                    editions.atomic(cp, state)
+                    self.message(
+                        "編集内容を保存しました。機械検証で公開候補を更新してください"
+                    )
                 self.refresh()
                 win.destroy()
             except (ValueError, KeyError, TypeError, SystemExit) as e:
@@ -344,7 +468,21 @@ class EditionManager:
 
     def terms(self):
         try:
-            r, p, d = self.one()
+            ids = self.rows.selection()
+            if len(ids) != 1:
+                raise ValueError("1記事を選択してください")
+            r = editions.article(ids[0])
+            ip, cp, _ = pipeline.files(r["id"])
+            structure = common.read_json(ip)
+            state = common.read_json(cp, {})
+            if not structure or state.get("source_hash") != r["source_hash"]:
+                raise ValueError("現在の原文の処理結果がありません")
+            from edition_segments import assemble
+
+            d = dict(
+                source_hash=r["source_hash"],
+                en=assemble(structure, state["values"], "en"),
+            )
         except ValueError as e:
             self.message(str(e))
             return
@@ -423,6 +561,8 @@ class EditionManager:
         try:
             with common.import_lock():
                 r, p, d = self.one()
+                if not edition_quality.eligible(r, d):
+                    raise ValueError("合格した版を選択してください")
                 issues = editions.checks(r, d)
                 if kind == "owner" and d["review"] != "quality":
                     raise ValueError("品質確認を先に記録してください")
@@ -446,10 +586,14 @@ class EditionManager:
         model = ttk.Entry(win, width=60)
         model.pack()
         model.insert(0, data["model"])
-        ttk.Label(win, text="指摘区間の再翻訳モデル").pack()
+        ttk.Label(win, text="区間・記事全体の意味検証モデル").pack()
         reviewer = ttk.Entry(win, width=60)
         reviewer.pack()
-        reviewer.insert(0, data.get("review_model", "qwen3.6:35b-a3b"))
+        reviewer.insert(0, data.get("validation_model", data["model"]))
+        ttk.Label(win, text="根拠が曖昧な指摘の独立照合モデル").pack()
+        peer = ttk.Entry(win, width=60)
+        peer.pack()
+        peer.insert(0, data.get("peer_model", ""))
         box = tk.Text(win, width=90, height=12, wrap="word")
         box.pack()
         box.insert("1.0", data["instruction"])
@@ -463,7 +607,8 @@ class EditionManager:
                 with common.import_lock():
                     data.update(
                         model=name,
-                        review_model=reviewer.get().strip() or name,
+                        validation_model=reviewer.get().strip() or name,
+                        peer_model=peer.get().strip(),
                         instruction=instruction,
                     )
                     editions.atomic(editions.POLICY, data)
@@ -473,7 +618,7 @@ class EditionManager:
 
         ttk.Button(win, text="保存", command=save).pack()
 
-    def run_helper(self, args):
+    def run_helper(self, args, stop_file=None):
         with subprocess.Popen(
             args,
             stdout=subprocess.PIPE,
@@ -490,6 +635,10 @@ class EditionManager:
                     return output.strip()
                 except subprocess.TimeoutExpired:
                     if self.stop.is_set():
+                        if stop_file is not None:
+                            if not stop_file.exists():
+                                stop_file.touch()
+                            continue
                         proc.terminate()
                         proc.communicate()
                         raise InterruptedError(

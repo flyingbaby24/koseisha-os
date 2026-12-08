@@ -2,10 +2,12 @@
 
 import datetime as dt
 import html
+import logging
 from email.utils import format_datetime
 from urllib.parse import quote
 import common
 import editions
+from edition_quality import eligible
 
 E = lambda s: html.escape(str(s), quote=True)
 REVIEW = {
@@ -18,10 +20,12 @@ REVIEW = {
 def load(records):
     selected = {}
     for r in records:
-        d = common.read_json(editions.EDITIONS / (r["id"] + ".json"))
-        if d and d["id"] == r["id"] and d["source_hash"] == r["source_hash"]:
-            editions.checks(r, d)
-            selected[r["id"]] = d
+        try:
+            d = common.read_json(editions.EDITIONS / (r["id"] + ".json"))
+            if eligible(r, d) and not editions.checks(r, d):
+                selected[r["id"]] = d
+        except (ValueError, KeyError, TypeError, IndexError):
+            logging.warning("Skipping invalid derived edition %s", r["id"])
     return selected
 
 
@@ -90,7 +94,6 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
     for r in newest:
         nid = r["id"]
         d = selected[nid]
-        src = editions.segments(r)[2]
         meta = d["metadata"]
         url = base + f"articles/{nid}/"
         english.append(dict(r, title=d["en"][0], text="\n".join(d["en"][1:])))
@@ -123,8 +126,8 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             compare = (
                 '<details id="parallel"><summary>日英対照 / Parallel text</summary><div class="ka-parallel">'
                 + "".join(
-                    f'<div><p lang="ja">{E(a)}</p><p lang="en">{E(z)}</p></div>'
-                    for a, z in zip(src, d["en"])
+                    f'<div id="{E(x["id"])}"><p lang="ja">{E(x["source"])}</p><p lang="en">{E(x["en"])}</p></div>'
+                    for x in d["segments"]
                 )
                 + "</div></details>"
             )
@@ -139,7 +142,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             public = f'''<article class="ka-article"><header><p class="ka-meta">{intro} · {noted}</p><h1>{E(title)}</h1>
 <p>{E(b.CFG["author"]["name"])} · <time datetime="{E(r["published"])}">{r["published"][:10]}</time></p></header>
 {versions(nid, "../../../")}<section><h2>{"Abstract" if is_en else "要旨"}</h2><p>{E(desc)}</p></section>
-<div id="article-body" class="ka-body" lang="{lang}">{editions.body(r, d[lang], "../../../", lang)}</div>{notes}
+<div id="article-body" class="ka-body" lang="{lang}">{editions.body(r, d[lang], "../../../", lang, literary=d["literary"])}</div>{notes}
 <details><summary>{"Reading notes" if is_en else "論旨を読む"}</summary>{outline}<p>{terms}</p></details>{compare}
 <p><a href="../../../en/glossary/">概念辞典 / Concept dictionary</a> · <a href="../../../en/guide/">思想系列 / Reading guide</a> · <a href="{E(r["source_url"])}">note</a></p></article>'''
             ld = {

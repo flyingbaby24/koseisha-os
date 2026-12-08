@@ -1,0 +1,86 @@
+{
+ "id": "n41e2b85b4a25",
+ "source_hash": "25f1de6971bd289b8dc2ad1f40ffff33fc393a63c6f1b0771b703e47bde1b4ca",
+ "model": "qwen3.5:9b",
+ "recipe": "b66587d8230b052fe082b8cd3bc5d3dc18600fc8b02c9935a19e3c343532fc8b",
+ "genre": "notice",
+ "literary": false,
+ "ja": [
+  "英語展開について",
+  "構造側に興味がある方向けに、英語圏用のMediumでも展開しています。",
+  "思想OSのソース構造はこちらから読めます。",
+  "→ "
+ ],
+ "en": [
+  "On the English Expansion",
+  "For those interested in the Structure, I'm also expanding on Medium for an English-speaking audience.",
+  "You can read the source structure of Thought OS here.",
+  "→ "
+ ],
+ "metadata": {
+  "topic": [],
+  "question": [],
+  "points": [],
+  "conclusion": [],
+  "summary_ja": "構造側に興味がある方向けに、英語圏用のMediumでも展開しています。",
+  "summary_en": "For those interested in the Structure, I'm also expanding on Medium for an English-speaking audience.",
+  "queries": [],
+  "abstract_slot": 1
+ },
+ "glossary": {
+  "構造": "Structure",
+  "思想OS": "Thought OS"
+ },
+ "notes": [],
+ "review": "machine",
+ "issues": [],
+ "term_candidates": [],
+ "segments": [
+  {
+   "id": "s0a1320502507b4",
+   "slot": 0,
+   "role": "title",
+   "paragraph": "p-s0a1320502507b4",
+   "sentence": "t-s0a1320502507b4",
+   "line": "l-s0a1320502507b4",
+   "source": "英語展開について",
+   "en": "On the English Expansion"
+  },
+  {
+   "id": "s36f9b83bbd4385",
+   "slot": 1,
+   "role": "sentence",
+   "paragraph": "p-s36f9b83bbd4385",
+   "sentence": "t-s36f9b83bbd4385",
+   "line": "l-s36f9b83bbd4385",
+   "source": "構造側に興味がある方向けに、英語圏用のMediumでも展開しています。",
+   "en": "For those interested in the Structure, I'm also expanding on Medium for an English-speaking audience."
+  },
+  {
+   "id": "s37bbf249c5b1af",
+   "slot": 2,
+   "role": "sentence",
+   "paragraph": "p-s36f9b83bbd4385",
+   "sentence": "t-s37bbf249c5b1af",
+   "line": "l-s37bbf249c5b1af",
+   "source": "思想OSのソース構造はこちらから読めます。",
+   "en": "You can read the source structure of Thought OS here."
+  },
+  {
+   "id": "sf3073fdd0c4131",
+   "slot": 3,
+   "role": "sentence",
+   "paragraph": "p-s36f9b83bbd4385",
+   "sentence": "t-sf3073fdd0c4131",
+   "line": "l-sf3073fdd0c4131",
+   "source": "→ ",
+   "en": "→ "
+  }
+ ],
+ "quality_gate": {
+  "version": "segments-3.1",
+  "evidence": "paired-evidence-2",
+  "passed": true,
+  "digest": "a041bf281da546c91d880066d6ae2d1fe856b228235e26d16d91ca99f13bf5c1"
+ }
+}

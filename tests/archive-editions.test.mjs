@@ -16,6 +16,9 @@ test('derivative URLs resolve only to matching published sources and identify th
   for (const id of ids) {
     const d = JSON.parse(read(content, 'editions/'+id+'.json'));
     assert.equal(d.source_hash, manifest[id].source_hash, id);
+    assert.equal(d.quality_gate.passed,true);
+    assert.deepEqual(d.issues,[]);
+    assert.equal(new Set(d.segments.map(s=>s.id)).size,d.segments.length);
     const src = read(out,'articles/'+id+'/index.html');
     const en = read(out,'en/articles/'+id+'/index.html');
     const ja = read(out,'articles/'+id+'/edited/index.html');
@@ -30,8 +33,20 @@ test('derivative URLs resolve only to matching published sources and identify th
     for (const doc of [ja,en]) {
       assert.match(doc, /id="parallel"/);
       assert.ok(!doc.includes('127.0.0.1'));
+      for (const segment of d.segments) assert.ok(doc.includes('id="'+segment.id+'"'));
     }
     assert.equal(d.en.length,d.ja.length);
+  }
+});
+
+test('originals without qualifying derivatives stay accessible without alternate edition links', () => {
+  const published = new Set(ids);
+  for (const id of Object.keys(manifest)) {
+    const original = read(out,'articles/'+id+'/index.html');
+    if (published.has(id)) continue;
+    assert.ok(!original.includes('/en/articles/'+id+'/'),id);
+    assert.ok(!fs.existsSync(path.join(out,'articles',id,'edited','index.html')),id);
+    assert.ok(!fs.existsSync(path.join(out,'en','articles',id,'index.html')),id);
   }
 });
 

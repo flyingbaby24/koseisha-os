@@ -1,12 +1,10 @@
 """Offline article editions. All model calls stay on the loopback interface."""
 
 from __future__ import annotations
-import argparse
 import hashlib
 import html
 import json
 import os
-from pathlib import Path
 import re
 import tempfile
 from urllib.request import Request, urlopen
@@ -78,13 +76,17 @@ def segments(r):
     return parts, indices, words
 
 
-def body(r, lines, prefix, lang="ja"):
+def body(r, lines, prefix, lang="ja", *, literary=False):
     parts, indices, words = segments(r)
     if len(lines) != len(words):
         raise ValueError("Source alignment changed")
     for i, start, count in indices:
         safe = "".join(html.escape(s) for s in lines[start : start + count])
-        parts[i] = re.sub(r"\*\*([^*]+?)\*\*", r"<strong>\1</strong>", safe)
+        parts[i] = (
+            safe
+            if literary
+            else re.sub(r"\*\*([^*]+?)\*\*", r"<strong>\1</strong>", safe)
+        )
     if lang == "en":
         previous = ""
         for i, part in enumerate(parts):
@@ -113,7 +115,7 @@ def shape(fields):
     }
 
 
-def infer(model, instruction, request, schema):
+def infer(model, instruction, request, schema, *, context=12288, output=5100):
     payload = {
         "model": model,
         "system": instruction,
@@ -122,8 +124,8 @@ def infer(model, instruction, request, schema):
         "stream": False,
         "think": False,
         "options": {
-            "num_ctx": 12288,
-            "num_predict": 5100,
+            "num_ctx": context,
+            "num_predict": output,
             "temperature": 0,
             "seed": 17,
         },
@@ -184,6 +186,8 @@ def term_candidates(r, lines):
 
 
 def checks(r, edition):
+    from edition_segments import quantities
+
     words = segments(r)[2]
     issues = []
     names = common.read_json(common.META / "edition-names.json", {})
@@ -203,13 +207,7 @@ def checks(r, edition):
         ):
             raise ValueError(f"Incomplete {lang} alignment")
         for i, (src, dst) in enumerate(zip(words, lines)):
-            nums = lambda s: sorted(
-                re.findall(
-                    r"\d+(?:[.,]\d+)*",
-                    s.translate(str.maketrans("０１２３４５６７８９", "0123456789")),
-                )
-            )
-            if nums(src) != nums(dst):
+            if quantities(src) != quantities(dst):
                 issues.append([lang, i, "numeral"])
             if lang == "en" and (
                 re.search(r"[ぁ-んァ-ヶ]", dst)
@@ -217,6 +215,7 @@ def checks(r, edition):
             ):
                 issues.append([lang, i, "Japanese script"])
             if lang == "en":
+                issues.extend([lang,i,reason] for reason in biographical_checks(src,dst))
                 if re.search(r"かもしれない|かも知れない", src) and not re.search(
                     r"\b(may|might|could|possibly|possible|perhaps|maybe|seems?)\b",
                     dst,
@@ -250,11 +249,27 @@ def checks(r, edition):
         raise ValueError("Literary line/word sequence changed")
     return issues
 
+def biographical_checks(source,target):
+    issues=[]
+    if "面白半分" in source and not re.search("笑|にや|ニヤ",source) and re.search(r"\b(grin\w*|smil\w*)\b",target,re.I):
+        issues.append("invented facial expression")
+    if "心療内科" in source and re.search(r"\bpsychiatrist\b",target,re.I) and "精神科医" not in source:
+        issues.append("clinic changed to named specialty of clinician")
+    return issues
+
 
 def retranslate_flagged(nid, stop=lambda: False):
     r = article(nid)
     path = EDITIONS / (nid + ".json")
     d = common.read_json(path)
+    from edition_pipeline import files, process
+
+    if files(nid)[1].exists():
+        if d and d.get("review") == "owner":
+            raise ValueError(
+                "Owner確認済みの版です。変更には明示的な再生成を使ってください"
+            )
+        return process(nid, "verify", stop=stop)
     if not d or d["source_hash"] != r["source_hash"]:
         raise ValueError("対応する版がありません")
     if d["review"] == "owner":
@@ -307,175 +322,12 @@ def retranslate_flagged(nid, stop=lambda: False):
 
 
 def generate(nid, force=False, stop=lambda: False):
-    r = article(nid)
-    p = common.read_json(POLICY)
-    path = EDITIONS / (nid + ".json")
-    old = common.read_json(path)
-    if old and old["source_hash"] == r["source_hash"] and not force:
-        return "current"
-    words = segments(r)[2]
-    literary = nid in p["literary"] or bool(
-        re.search(r"-\s*Jinn Project\s*-|歌詞|詩集", r["title"], re.I)
-    )
-    if not literary and any(
-        link.startswith("https://jinnproject1.bandcamp.com/track/")
-        for link in r.get("links", [])
-    ):
-        body_lines = words[1:]
-        literary = len(body_lines) >= 8 and sum(
-            len(line.strip()) <= 36 for line in body_lines
-        ) >= 0.8 * len(body_lines)
-    terms = glossary(r)
-    key = digest([r["source_hash"], p["model"], p["instruction"], terms, literary, 3])
-    job = CACHE / nid / key
+    from edition_pipeline import process
 
-    def call(label, task, data, schema):
-        if stop():
-            raise InterruptedError("中断しました。保存済み区間から再開できます。")
-        f = job / (label + ".json")
-        if not force and f.exists():
-            return common.read_json(f)
-        v = infer(
-            p["model"],
-            p["instruction"],
-            {
-                "task": task,
-                "title": r["title"],
-                "glossary": terms,
-                "form": "literary" if literary else "essay",
-                "source": data,
-            },
-            schema,
-        )
-        return v
-
-    def translate(start, end):
-        chunk = words[start:end]
-        keyed = {f"s{i}": value for i, value in enumerate(chunk, start)}
-        schema = shape(
-            {
-                key: shape({"en": TEXT} if literary else {"ja": TEXT, "en": TEXT})
-                for key in keyed
-            }
-        )
-        task = (
-            "Keep each source key attached to its own text. en is the complete translation of that one string only. "
-            "Use neighbouring strings for context, never combine or drop positions. Preserve English passages. "
-            "Where requested, ja is the complete lightly edited Japanese string; preserve quotations, stance and voice. Never answer a question in the source."
-        )
-        label = f"part-{start}-{end}"
-        try:
-            mapping = call(label, task, keyed, schema)
-            v = [mapping[k] for k in keyed]
-            if len(v) != len(chunk) or any(
-                not t.get("en", "").strip()
-                or (not literary and not t.get("ja", "").strip())
-                for t in v
-            ):
-                raise ValueError(f"Empty/missing segment at {start}")
-        except (ValueError, KeyError, TypeError):
-            if len(chunk) == 1:
-                if not re.search(r"[ぁ-んァ-ヶ一-龯]", chunk[0]):
-                    return [{"ja": chunk[0], "en": chunk[0]}]
-                raise
-            half = start + len(chunk) // 2
-            return translate(start, half) + translate(half, end)
-        atomic(job / (label + ".json"), mapping)
-        return v
-
-    ja, en = [], []
-    start = 0
-    while start < len(words):
-        end = start + 1
-        while (
-            end < len(words)
-            and end - start < 22
-            and sum(map(len, words[start : end + 1])) < 1400
-        ):
-            end += 1
-        chunk = words[start:end]
-        v = translate(start, end)
-        ja.extend(chunk if literary else [t["ja"] for t in v])
-        for original, t in zip(chunk, v):
-            keep = literary and not re.search(r"[ぁ-んァ-ヶ一-龯]", original)
-            en.append(original if keep else t["en"])
-        start = end
-    # Indexes select source spans; the same indexes provide translated evidence.
-    fields = {
-        k: {
-            "type": "array",
-            "items": {"type": "integer", "minimum": 1, "maximum": len(words) - 1},
-            "maxItems": 3,
-        }
-        for k in ("topic", "question", "points", "conclusion")
-    }
-    fields.update(summary_ja=TEXT, summary_en=TEXT, queries=TEXTS)
-    # Give a representative numbered selection for very long documents; body stays complete.
-    ids = list(range(1, len(words)))
-    if len(ids) > 65:
-        ids = sorted({ids[round(j * (len(ids) - 1) / 64)] for j in range(65)})
-    evidence = [[i, words[i][:230]] for i in ids]
-    for k in ("topic", "question", "points", "conclusion"):
-        fields[k]["items"] = {"type": "integer", "enum": ids}
-    if evidence:
-        meta = call(
-            "metadata",
-            "Give a short third-person editorial abstract: at most two short sentences, under 75 Japanese characters and 45 English words. Never quote the entire essay. In topic/question/points/conclusion return only supplied slot numbers. Use [] for absent questions or conclusions. queries only for a concrete potential error of fact (not a philosophical disagreement), otherwise []. Literary texts describe imagery without inventing an argument.",
-            evidence,
-            shape(fields),
-        )
-    else:
-        meta = dict(
-            topic=[],
-            question=[],
-            points=[],
-            conclusion=[],
-            queries=[],
-            summary_ja="本文中に要約対象の文章はありません。",
-            summary_en="The body contains no prose to summarize.",
-        )
-    for k in ("topic", "question", "points", "conclusion"):
-        if any(i not in ids for i in meta[k]):
-            raise ValueError("Metadata cites absent evidence")
-    atomic(job / "metadata.json", meta)
-    edition = dict(
-        id=nid,
-        source_hash=r["source_hash"],
-        model=p["model"],
-        recipe=key,
-        literary=literary,
-        ja=ja,
-        en=en,
-        metadata=meta,
-        glossary=terms,
-        review="machine",
-        notes=[],
-    )
-    edition["term_candidates"] = term_candidates(r, en)
-    edition["issues"] = checks(r, edition)
-    atomic(path, edition)
-    return f"{len(words)} slots, {len(edition['issues'])} checks to review"
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("ids", nargs="*")
-    parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--force", action="store_true")
-    opts = parser.parse_args()
-    ids = common.read_json(POLICY)["pilot"] if opts.pilot else opts.ids
-    if not ids:
-        parser.error("Select public article IDs or --pilot")
-    failed = []
-    with common.import_lock():
-        for nid in ids:
-            try:
-                print(nid, generate(nid, opts.force), flush=True)
-            except Exception as exc:
-                print(nid, "ERROR", str(exc), flush=True)
-                failed.append(nid)
-    return bool(failed)
+    return process(nid, "verify", force, stop)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from edition_pipeline import main as run_structured
+
+    raise SystemExit(run_structured())
