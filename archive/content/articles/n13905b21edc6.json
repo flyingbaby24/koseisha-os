@@ -1,0 +1,49 @@
+{
+ "id": "n13905b21edc6",
+ "title": "「AI slop」という曖昧な言葉",
+ "source_url": "https://note.com/flying_baby/n/n13905b21edc6",
+ "published": "2026-07-13T01:18:35Z",
+ "published_local": "2026-07-13T10:18:35+09:00",
+ "modified": "2026-07-13T01:18:35Z",
+ "modified_local": "2026-07-13T10:18:35+09:00",
+ "source_hash": "440a6e8791ab0bd461530dc2b169171431df4ec3e5effa1760979a563e18f2a3",
+ "access_basis": "approved_by_owner",
+ "headings": [
+  {
+   "level": 2,
+   "id": "sec-1",
+   "text": "ゴミを大量生産する意味はあるのか"
+  },
+  {
+   "level": 2,
+   "id": "sec-2",
+   "text": "AIではなくアルゴハック"
+  },
+  {
+   "level": 2,
+   "id": "bf6e54bc-8f2e-475c-ab17-2991d577dd92",
+   "text": "KPIと全く同じ構造"
+  },
+  {
+   "level": 2,
+   "id": "c3aea1ba-f052-481d-a638-5b457fc35ab3",
+   "text": "slopを生み出しているのは誰か"
+  },
+  {
+   "level": 2,
+   "id": "sec-5",
+   "text": "slop対策では解決しない"
+  },
+  {
+   "level": 2,
+   "id": "sec-6",
+   "text": "私の定義"
+  }
+ ],
+ "images": [],
+ "external_images": [],
+ "links": [],
+ "embeds": [],
+ "removed_markup": {},
+ "html": "<p id=\"f50adfd6-ee51-452e-b66d-4b71bcd9eba7\">今、「AI slop」という言葉が流行っている。<br>しかし、よく考えてほしい。<br>slopとは何なのか。</p><ul><li><p>AIで作ったから？</p></li><li><p>大量生産だから？</p></li><li><p>面白くないから？</p></li><li><p>自分が嫌いだから？</p></li></ul><p>実は定義が曖昧である。</p><h2 id=\"sec-1\">ゴミを大量生産する意味はあるのか<br></h2><p id=\"b07b9ab6-1b3e-41f7-98ae-e42878e25165\">仮に、<br>何の目的もなくAIで1000本動画を作ったとする。<br>誰も見ない。<br>収益もない。<br>認知もされない。<br>そんなことを継続する合理性はほとんどない。<br>では、なぜ大量生産するのか。<br>答えは、<br><strong>アルゴリズムを攻略するため</strong><br>だからだ。</p><h2 id=\"sec-2\">AIではなくアルゴハック<br></h2><p>例えば、<br>SEO記事。<br>クリックベイト。<br>テンプレShorts。<br>炎上商法。<br>これらはAI以前から存在した。<br>共通しているのは、<br>作品<br>↓</p><p id=\"c9b88e62-3904-4759-8fbf-df7803138a4d\">評価<br>ではなく、<br>評価される方法<br>↓</p><p id=\"c84be06f-94e0-4af0-95a8-5dcc6f6054c6\">作品<br>になっていることだ。</p><h2 id=\"bf6e54bc-8f2e-475c-ab17-2991d577dd92\">KPIと全く同じ構造</h2><p>企業でも同じである。<br>本来、<br>目的<br>↓</p><p>KPI<br>だった。<br>しかし、<br>KPI<br>↓</p><p>目的<br>になると、<br>人はKPIだけを最適化する。<br>作品でも同じ。<br>表現したい<br>↓</p><p id=\"b934508c-1801-424d-b792-e19667deef68\">AIを使う<br>なら創作である。<br>しかし、<br>再生数を取りたい<br>↓</p><p id=\"ff3aa591-e4a3-488e-aa9a-45b754dbda53\">アルゴリズムが好む形を量産<br>なら、<br>作品は手段ではなく、<br>アルゴリズム攻略の副産物になる。</p><h2 id=\"c3aea1ba-f052-481d-a638-5b457fc35ab3\">slopを生み出しているのは誰か</h2><p>もし、<br>100万作品<br>↓</p><p id=\"dca6c0de-da9b-47d7-ad50-672c67c96cae\">人気だけ推薦<br>という仕組みなら、<br>最も合理的な戦略は、<br><strong>人気を取るためのハック</strong><br>になる。<br>すると、<br>人気だけ推薦<br>↓</p><p>ハック<br>↓</p><p id=\"fb93c1d8-8990-440a-9669-1099e1e45efe\">テンプレ化<br>↓</p><p>slop<br>という循環が生まれる。<br>だから、<br>slop問題はAI問題ではない。<br><strong>評価関数の問題</strong>なのである。</p><h2 id=\"sec-5\">slop対策では解決しない</h2><p>slopを規制する。<br>すると、<br>ハックする側は新しい方法を考える。<br>また規制する。<br>また回避する。<br>このゲームは永遠に終わらない。<br>なぜなら、<br><strong>slopを作るインセンティブそのものが残っている</strong><br>からだ。</p><h2 id=\"sec-6\">私の定義</h2><p>私は、<br><strong>slopとは低品質なコンテンツではない。</strong><br><strong>評価関数だけを最適化し、本来の目的を失ったコンテンツである。</strong><br>AIはその手段の一つに過ぎない。<br>だから本当に議論すべきなのは、<br>「AIをどう規制するか」<br>ではなく、<br><strong>「なぜアルゴリズム攻略が最も合理的なゲームになっているのか」</strong><br>なのである。</p>"
+}

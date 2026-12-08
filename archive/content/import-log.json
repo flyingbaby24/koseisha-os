@@ -17,5 +17,24 @@
    "assumed_public": 114
   },
   "problems": 0
+ },
+ {
+  "imported_at": "20261208T053027757146Z",
+  "zip_sha256": "3fac6ea6efbf07ec38bb45a5f79bb1b14b0a8dd728ebb0664a3c3306c27b3771",
+  "exported_at": "Tue, 08 Dec 2026 10:25:16 +0900",
+  "items_in_xml": 993,
+  "public_in_export": 895,
+  "published_total": 895,
+  "quarantined": 0,
+  "not_public_in_export": 98,
+  "new": 781,
+  "updated": 25,
+  "unchanged": 89,
+  "removed": 0,
+  "missing_from_export_kept": 0,
+  "access": {
+   "approved_by_owner": 895
+  },
+  "problems": 0
  }
 ]

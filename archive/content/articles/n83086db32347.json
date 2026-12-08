@@ -1,0 +1,52 @@
+{
+ "id": "n83086db32347",
+ "title": "Mandalizm開発ノート",
+ "source_url": "https://note.com/flying_baby/n/n83086db32347",
+ "published": "2026-09-09T04:02:27Z",
+ "published_local": "2026-09-09T13:02:27+09:00",
+ "modified": "2026-09-09T04:02:27Z",
+ "modified_local": "2026-09-09T13:02:27+09:00",
+ "source_hash": "70c00c4561d56dfcf077400c24fae9ab0536428fd873675f24bdd550a4eded3c",
+ "access_basis": "approved_by_owner",
+ "headings": [
+  {
+   "level": 2,
+   "id": "ef096088-f87a-4000-82e8-e41062173078",
+   "text": "これはやっててつまらない。"
+  },
+  {
+   "level": 2,
+   "id": "sec-2",
+   "text": "これ、音ゲーというよりアートビジュアルエンジンに近いんじゃないか？"
+  },
+  {
+   "level": 2,
+   "id": "sec-3",
+   "text": "ボロクソに叩かれました。"
+  }
+ ],
+ "images": [
+  "n83086db32347_1788921276-mFRPOAdCT3lZ9wjJkEbG1aQH.png",
+  "n83086db32347_1788921628-RGNlTcCU3aoL8mJbqi2tzvdj.png",
+  "n83086db32347_1788921713-WxAfYqFBHaRmjhU0CGuykl35.png",
+  "n83086db32347_1788921741-NdRIp8gmusy6FhoaHUGAErSb.png",
+  "n83086db32347_1788921767-dmhVQ5Iu9Kc8H1StDq67FlA0.png",
+  "n83086db32347_1788921871-E61zDMwx3NVyWPquGHCOBa9b.png",
+  "n83086db32347_1788924731-iWIkpcBq0XPl7xegCo9zdrnh.png",
+  "n83086db32347_1788924741-5aNxBlYQME6r93Vzioesg1Dv.png",
+  "n83086db32347_1788924766-1wKpEQagTBc7MmH5R6L04CyI.png",
+  "n83086db32347_1788924777-bdEIGOJHvwiYSXCtxVD6qRno.png",
+  "n83086db32347_1788924790-NUmXEzvT1KZbxpMd7rGF2f5q.png",
+  "n83086db32347_1788924922-TRLkyZqhY7B3NlO1Xc2zs49v.png",
+  "n83086db32347_1788924934-HDc0ylJq4nftEjuh5NxrdBL3.png",
+  "n83086db32347_be99f7901a935810f354c13114755028.png"
+ ],
+ "external_images": [],
+ "links": [
+  "https://youtu.be/w3kh2uKZggc",
+  "https://www.jinn-project.com/mandalizm/"
+ ],
+ "embeds": [],
+ "removed_markup": {},
+ "html": "<figure><img src=\"archive-media:n83086db32347_be99f7901a935810f354c13114755028.png\" alt=\"\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><p>SUNOで自身の考えを歌詞にして楽曲を作り続けていたら、1300曲以上のストックが出来てしまった。</p><p id=\"eb1a0e51-4ddc-4def-96ce-53ba3f6e4cad\">せっかくなので無駄にショートMVなんてものも作ったが、誰にも見られず、聴かれず、倉庫の肥やしになっていた。</p><p id=\"d2a80a9d-d9ee-43eb-8031-6f271a8a8eef\">まあ公開しておけば、そのうち誰かが見るだろう。</p><p>そんなことを思っていた頃、CodexがPlusでも使えるということを知り、ThoughtMapを作り始めた。その派生でSoTをUnityで作り始め、そこで以前作った曲をベースに、音ゲー風の曼荼羅避けゲーでも作れるんじゃないかと気がついてしまった。</p><p>元々ズボラな私は、1300曲という大量のストックに対してノーツを手動で設定するという無謀なことはできない。</p><p>何か自動で生成できる手法はないか？と調べたところ、自動譜面ジェネレーターというものがOSSで存在しているという。</p><p>じゃあ、これを軸に作ってみよう。</p><p>そうして要件定義を進めていく。</p><p>Mandalizmというゲームタイトルは、「音は音波として広がる」というイメージから付けた。</p><p id=\"ff8004ee-8da6-4db6-b649-0dc0af67309e\">視覚的に波紋が拡散し、その波紋を縫うように避けていく。</p><p>そんなコンセプトで作ろうと思っていた。</p><p>まずは当初のコンセプト通り、ビートに合わせて波紋を生成し、それを避けるという動作でテストプレイを行った。</p><p>だが、リズムにも乗れないし、避けている感じも薄い。</p><h2 id=\"ef096088-f87a-4000-82e8-e41062173078\">これはやっててつまらない。</h2><p><br></p><p id=\"b47d014b-2abc-4342-b54e-874c0c3acc5b\">ならばいっそ、曼荼羅を避けるのではなく、叩いて消していく方がいいのでは？</p><p>そう考えて方向転換した。</p><p>そこで初めて、今のMandalizmの雛形が誕生する。</p><p id=\"dfe62fc8-7ad9-45c3-b20e-4d4f833a44bc\">リズムゲームとして、Unityを使って再誕させる。</p><p>だが、見た目が地味だった。</p><p>派手さがない。</p><p id=\"fd8e755f-b376-40fd-af0c-9a60299b7c46\">まあBlenderを使って修正していけば、そのうち思い描いていた綺麗な見た目に変わっていくだろうと思い、そのまま開発を続けた。</p><p id=\"f0a1fccc-5ec5-4802-bccb-9756ebc216cb\">しかし、一向に改善される気配がない。</p><p id=\"bdb1965e-7fdd-4541-b4ca-293d40ee10ac\"><br></p><figure id=\"cb6bbf74-520d-430b-96c3-bc6def091efb\"><img src=\"archive-media:n83086db32347_1788921276-mFRPOAdCT3lZ9wjJkEbG1aQH.png\" alt=\"\" width=\"620\" height=\"393\" loading=\"lazy\" decoding=\"async\"><figcaption>実際のプレイ画像</figcaption></figure><p id=\"e9a620b5-cf22-437e-953a-adaa5b4bcd02\"><br></p><p id=\"c35f0151-3a1c-4c6a-86e4-4eefb65323af\">そんな時、Three.jsで作られた綺麗な映像を目にすることが増えた。</p><p>もしかして、CodexはUnityやBlenderよりThree.jsの方が得意なのでは？</p><p>そう思い、UnityからThree.jsへの換装を計画した。</p><p>調べてみると、思っていたほど難しくなさそうだったので、そのまま実行することにした。</p><p>ちょうどその頃、Codexでは他にも多数のプロジェクトを並行していた。</p><p>また、当時のSolベースのCodexはグラフィック実装があまり得意ではないのでは？とも感じていたため、Claude Codeの使用を検討する。</p><p id=\"df4eec15-d4aa-4e3f-9fe0-78f03db072f4\">Codexにシステム周りの換装を担当させ、完了後にClaude Codeへグラフィックを担当させることにした。</p><p id=\"d4f9fbf2-774f-46bb-b0dd-a7a7233a12b6\">Claude Codeのグラフィック実装とThree.jsの相性は抜群だった。</p><p><br></p><figure><img src=\"archive-media:n83086db32347_1788921628-RGNlTcCU3aoL8mJbqi2tzvdj.png\" alt=\"\" width=\"620\" height=\"293\" loading=\"lazy\" decoding=\"async\"><figcaption>実際のプレイ画像</figcaption></figure><p id=\"c65b843c-ef8f-497e-a7fa-54b167ccbded\"><br></p><p>これなら、他の表現も色々実装して遊べるのではないか？</p><p id=\"f1811c9d-a86d-4c80-832d-c040562d2024\">そう思い、「実装できたらいいな」と思ったものが本当に実装可能なのか、一つずつ検証していくことにした。</p><p id=\"d2710023-9825-430a-9226-84d02370f462\">結果、思いついたものはほぼ全て実装可能だと確認でき、以下の表現を追加することになった。</p><ul><li><p id=\"ee565acb-2fd9-4590-a463-bcc0606daa43\">幾何学模様</p></li><li><p>数式</p></li><li><p>実際に裏で使用されているコード</p></li><li><p>水墨画</p></li><li><p>水彩画</p></li><li><p id=\"a8f72787-231c-4a3d-8ebd-c4dc1b3fd55f\">煙</p></li><li><p id=\"e33da213-7430-4b1a-9e33-f5de346ab4c3\">インク</p></li></ul><p>当初は曼荼羅そのものをこれらの表現へ置き換える予定だった。</p><p>しかしCodexへの指示が悪く、曼荼羅とは別にバックグラウンドで生成される仕様になった。</p><p>まあ、そのままでもいいか。</p><p id=\"de187d00-27cb-441d-b14e-e40663c990bc\">そう思って実装を進め、見た目の改修を行っていく。</p><p id=\"b1f8055a-e2eb-4298-8d57-acf11a07b95e\">一通り満足のいく結果になった後、曼荼羅そのものも上記の表現へ置き換えられるように改修した。</p><p id=\"d2177504-b626-4202-abba-ba6b7906c2d8\">インクと水彩画にあまり違いが見られなかったため、発色の修正や色パターンの追加なども実装した。</p><figure><img src=\"archive-media:n83086db32347_1788921713-WxAfYqFBHaRmjhU0CGuykl35.png\" alt=\"\" width=\"620\" height=\"291\" loading=\"lazy\" decoding=\"async\"><figcaption>アートビジュアルエンジン追加画像1</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788921741-NdRIp8gmusy6FhoaHUGAErSb.png\" alt=\"\" width=\"620\" height=\"292\" loading=\"lazy\" decoding=\"async\"><figcaption>アートビジュアルエンジン追加画像2</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788921767-dmhVQ5Iu9Kc8H1StDq67FlA0.png\" alt=\"\" width=\"620\" height=\"293\" loading=\"lazy\" decoding=\"async\"><figcaption>アートビジュアルエンジン追加画像3</figcaption></figure><p><br></p><p>ここまできて、ふと思う。</p><h2 id=\"sec-2\">これ、音ゲーというよりアートビジュアルエンジンに近いんじゃないか？</h2><p>ならば録画機能も欲しいだろう。</p><p id=\"d156cc1c-baa8-435e-9eed-5057b4140828\">ということで、録画機能も実装した。</p><p id=\"c926fabc-2104-49a0-bd33-056ac79daa43\">ここまででMandalizmの形がある程度見えてきたので、世の中がどう反応するのかを確かめるため、Redditへ投稿した。</p><h2 id=\"sec-3\">ボロクソに叩かれました。</h2><p>「見た目はいいが、音ゲーとして成り立っていない」</p><p>「自動譜面では音ゲーにはならない」</p><p>「音ゲーを作りたいなら自動譜面をやめるべき」</p><p id=\"f66ea479-8a99-4cdc-8c56-f339b27797ec\">「自動譜面には意図や意思が宿っていない」</p><p>と、散々な結果になった。</p><p id=\"a500f813-34c5-4541-aadb-0f36c30e0782\">だが、元々のコンセプトは自動で譜面を生成することにある。</p><p>手動譜面の方がいいという話は分かる。</p><p>ただ、それでは単純に音ゲーを作っているだけで、自分としてはあまり面白くない。</p><p>何より、1300曲以上ある自身の楽曲すべてに対して手動で譜面を作るなど非現実的だった。</p><p>そこで、自動譜面そのものを捨てるのではなく、</p><p><strong>なぜ自動譜面がダメだと言われるのか？</strong></p><p>その原因を探ることにした。</p><p>指摘された内容を自分なりに整理すると、大きく以下の3点に集約された。</p><ul id=\"e33e80f0-e1fe-4842-891c-32742fa0347a\"><li><p>ランダム生成には意図が感じられない</p></li><li><p>押したいと思うタイミングでノーツが発生しない</p></li><li><p>どこに作者のこだわりがあるのか見えない</p></li></ul><p>ならば、自動生成のままこれらをカバーするにはどうすればいいかを考える。</p><p id=\"b564c9df-0caa-4090-b7c7-c5cdaf544296\">まず、</p><p><strong>「ランダム生成には意図が感じられない」</strong></p><p>という問題。</p><p id=\"bbc881e4-f511-4cbd-bf89-22eae2e53298\">それなら、事前に「丸を描く」「星を描く」といった形を指定できるようにしたらいいのではないか。</p><p id=\"cd403859-c06d-4be1-b2a4-86162f893df2\">さらに、描き方についても、</p><p>ランダムに描く。</p><p id=\"acb6d145-fa92-4fb4-8622-fca95f02bbf0\">順番通りに描く。</p><p>規則性のある対称形で描く。</p><p>といったオプションを選べるようにすれば、単なるランダム生成ではなくなる。</p><p id=\"ae29753c-47dd-42e8-bec3-1dcf2ca3c82e\">次に、</p><p><strong>「押したいと思うタイミングで出ない」</strong></p><p>という問題。</p><p id=\"ddbd002b-9e93-4f09-9933-52ff0c87f7af\">自動譜面自体もビートを取得し、そこから機械的にノーツを発生させているため、完全に音源と乖離しているわけではない。</p><p>では、なぜ「押したいタイミングではない」と感じるのか。</p><p id=\"b214e72f-09e5-4aea-8593-b8d03841fd43\">考えた結果、原因は人間が譜面を作る時のように、</p><p>「ここではビートを取る」</p><p id=\"b850862c-15f4-4ac8-8ae4-86a8c14aa3c0\">「ここではメロディを取る」</p><p>といった意図的な切り替えが、自動生成ではできていないからではないかと考えた。</p><p>そこで、Verse、Chorus、Introなど任意の区間ごとに、どのリズムを基準にノーツを発生させるか指定できるように変更した。</p><p>最後に、</p><p><strong>「こだわりのポイントが見えない」</strong></p><p id=\"b1d2a339-e9cd-4fd6-a48e-38125d243c6b\">という問題。</p><p>これは逆に、上記の「どんなパターンを描かせるか」「どの区間でどのリズムを取るか」という選択そのものが、作者のこだわりになるのではないかと考えた。</p><p id=\"b627a360-286e-40dc-9293-0a38c8b515f6\">つまり、自動生成そのものをなくすのではなく、</p><p><strong>自動生成に人間の意図を挿入できるようにする。</strong></p><p id=\"ae1e34dd-8d3b-45cb-9b3a-0148293e2f45\">そうすれば、自動譜面というコンセプトを維持したまま、指摘された問題もある程度解決できるのではないか。</p><p>そうして実装したのが、<strong>自動譜面カスタムモード</strong>である。</p><figure><img src=\"archive-media:n83086db32347_1788921871-E61zDMwx3NVyWPquGHCOBa9b.png\" alt=\"\" width=\"620\" height=\"715\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード1</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924731-iWIkpcBq0XPl7xegCo9zdrnh.png\" alt=\"\" width=\"620\" height=\"772\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード2</figcaption></figure><figure id=\"f6ea7d3c-ff77-469b-b9a9-9658b6438dab\"><img src=\"archive-media:n83086db32347_1788924741-5aNxBlYQME6r93Vzioesg1Dv.png\" alt=\"\" width=\"620\" height=\"797\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード3</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924766-1wKpEQagTBc7MmH5R6L04CyI.png\" alt=\"\" width=\"620\" height=\"785\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード4</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924777-bdEIGOJHvwiYSXCtxVD6qRno.png\" alt=\"\" width=\"620\" height=\"762\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード5</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924790-NUmXEzvT1KZbxpMd7rGF2f5q.png\" alt=\"\" width=\"620\" height=\"783\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード6</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924922-TRLkyZqhY7B3NlO1Xc2zs49v.png\" alt=\"\" width=\"620\" height=\"686\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード7</figcaption></figure><figure><img src=\"archive-media:n83086db32347_1788924934-HDc0ylJq4nftEjuh5NxrdBL3.png\" alt=\"\" width=\"620\" height=\"738\" loading=\"lazy\" decoding=\"async\"><figcaption>自動譜面カスタムモード8</figcaption></figure><p>そして今。</p><p id=\"c1462b5a-2934-46d2-9ee3-5901b1fb8e81\">音ゲーを作っていたはずなのに、</p><p><strong>音ゲーのようなアートビジュアルエンジンが出来上がった。</strong></p><p><a href=\"https://youtu.be/w3kh2uKZggc\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">https://youtu.be/w3kh2uKZggc</a></p><p><a href=\"https://www.jinn-project.com/mandalizm/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">https://www.jinn-project.com/mandalizm/</a></p><p><br></p>"
+}
