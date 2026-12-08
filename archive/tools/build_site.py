@@ -87,7 +87,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {body}
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
-<p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a></p></div></footer>
+<p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a> · <a class="text-link" href="{root}support/">{T("任意の支援（Tips）", "Support / Tips")}</a></p></div></footer>
 {tags}</body></html>
 """)
 
