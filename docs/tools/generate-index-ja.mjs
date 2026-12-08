@@ -28,6 +28,7 @@ for (const file of pages) {
   if (html !== original) fs.writeFileSync(target,html);
   if (file.includes('post-template') || /name="robots"[^>]*noindex/.test(html)) continue;
   const {url, alternates} = routes(file,html);
+  if (!url.startsWith('https://www.jinn-project.com/')) continue; // canonical points off-site (e.g. an archive article whose primary copy is on note)
   const escape = s => s.replaceAll('&','&amp;');
   const links = alternates.map(a => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${escape(a.url)}"/>`);
   entries.push(`<url><loc>${escape(url)}</loc>${links.join('')}</url>`);

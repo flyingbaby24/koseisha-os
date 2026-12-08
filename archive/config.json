@@ -1,0 +1,27 @@
+{
+ "site_base": "https://www.jinn-project.com/",
+ "archive_path": "archive/",
+ "author": {
+  "name": "Flying baby",
+  "url": "https://note.com/flying_baby"
+ },
+ "publisher": "Jinn Project LLC",
+ "timezone_offset_hours": 9,
+ "canonical": "archive",
+ "canonical_options": [
+  "archive",
+  "note"
+ ],
+ "robots": "index,follow",
+ "feed_items": 50,
+ "search": {
+  "shards": 128,
+  "text_chunk": 16
+ },
+ "analytics": {
+  "cloudflare_token": "7da53f8ef3544cf0967279ebd140ff89"
+ },
+ "imports_dir_default_windows": "D:\\JinnProject\\imports",
+ "private_dir_name": "_archive_private",
+ "access_policy": "verify"
+}

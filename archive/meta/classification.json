@@ -1,0 +1,6827 @@
+{
+ "note": "build_site.py が生成する派生メタデータ。直接編集せず taxonomy.json / overrides.json を修正してください。",
+ "articles": {
+  "nec17535a1abd": {
+   "topics": [
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "ChatGPT",
+      "AI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "chatgpt",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n15b487cb6d23": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "知性",
+      "脳",
+      "無意識",
+      "意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "intelligence",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "chatgpt",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n681443278263": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "学習",
+      "学び",
+      "大学",
+      "子ども"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 11,
+     "in_title": true
+    },
+    {
+     "id": "education",
+     "count": 21,
+     "in_title": true
+    },
+    {
+     "id": "learning",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 18,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n0cb019bfc02f": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "学び",
+      "education"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "education",
+     "count": 24,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "learning",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "institution",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 16,
+     "in_title": true
+    }
+   ]
+  },
+  "n3e04b635f123": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "感情",
+      "脳"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "ChatGPT"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "chatgpt",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "emotion",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "structure",
+     "count": 0,
+     "in_title": true
+    }
+   ]
+  },
+  "n386f2fb88fc9": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "知性",
+      "思考",
+      "IQ",
+      "違和感"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 44,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "approval",
+     "count": 9,
+     "in_title": false
+    }
+   ]
+  },
+  "ncc2c6a791def": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "排除",
+      "構造",
+      "社会"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "価値観",
+      "本質",
+      "存在"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "感情",
+      "感覚",
+      "思考"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 24,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "exclusion",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "education",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n4d93d0f758f9": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "読書感想文",
+      "教育"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "learning",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "education",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n2b6c680c6e22": {
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "作品",
+      "物語",
+      "小説"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": []
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "存在",
+      "思想",
+      "本質"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "history",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "story",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "creation",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n9ed9e4ea0b02": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "違和感",
+      "無意識",
+      "意識"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "消費",
+      "中抜き"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "history",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 15,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "consumption",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n44ca8bc60e2d": {
+   "topics": [
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "仮説",
+      "検証"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "違和感",
+      "思考",
+      "無意識",
+      "意識"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "学校"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "research",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 7,
+     "in_title": false
+    }
+   ]
+  },
+  "n98767e8b32fa": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "孤独",
+      "構造"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "作品",
+      "物語"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "loneliness",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "story",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 8,
+     "in_title": false
+    }
+   ]
+  },
+  "n685cd6320ab4": {
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "作品",
+      "物語"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "本質",
+      "思想"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "reconstruction",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "story",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 15,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n7a70134fbff3": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "本質",
+      "存在"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造",
+      "社会構造",
+      "空気",
+      "社会"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "無意識",
+      "感覚",
+      "意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 22,
+     "in_title": true
+    },
+    {
+     "id": "structure",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n48789f06a523": {
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "小説",
+      "作品",
+      "物語",
+      "創作"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "story",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "creation",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "faith",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nc50a8ec9f7b3": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "無意識",
+      "意識",
+      "違和感",
+      "思考",
+      "記憶"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "consciousness",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 30,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "research",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 26,
+     "in_title": true
+    }
+   ]
+  },
+  "na934112ae398": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "恋愛",
+      "家族",
+      "構造",
+      "社会"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "love",
+     "count": 19,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 18,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "consciousness",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "emotion",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n780666a2f61e": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "哲学",
+      "世界観",
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "物語",
+      "作品",
+      "小説",
+      "ZINE"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "信仰"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "story",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 35,
+     "in_title": true
+    },
+    {
+     "id": "question",
+     "count": 25,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n1b5aabcc58e8": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "education"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "ZINE"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 21,
+     "in_title": true
+    },
+    {
+     "id": "zine",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n1ad15bbf9f54": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": []
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "cognition"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 14,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 3,
+     "in_title": true
+    }
+   ]
+  },
+  "n7a07861dd385": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "倫理",
+      "思想",
+      "仏教",
+      "存在"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "歴史",
+      "文化"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "排除",
+      "構造"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "history",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "discomfort",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 30,
+     "in_title": true
+    },
+    {
+     "id": "optimization",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n59d5696f1371": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "学習"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n3c9b1b600d1a": {
+   "topics": [
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "国家",
+      "制度",
+      "権力",
+      "政治",
+      "官僚"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "中抜き"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "階層",
+      "構造",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intermediary",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 22,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "democracy",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "nf09551b6c5a4": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "中抜き",
+      "消費"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造",
+      "社会",
+      "空気"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intermediary",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "design",
+     "count": 11,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 14,
+     "in_title": true
+    }
+   ]
+  },
+  "n710657c5d7d9": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "中抜き",
+      "資本主義",
+      "資本",
+      "労働",
+      "市場"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS",
+      "DAO",
+      "Web3",
+      "スマートコントラクト"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intermediary",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "dao",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "blockchain",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "ethics",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n23beddf89cb7": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "違和感"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造",
+      "社会構造",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 10,
+     "in_title": false
+    }
+   ]
+  },
+  "nd3de53beb5f2": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "BI",
+      "中抜き",
+      "資本主義",
+      "資本",
+      "経済"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "Web3",
+      "DAO",
+      "OS",
+      "デジタル"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "circulation",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "blockchain",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "dao",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "intermediary",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 15,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "nd9c90d711630": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "BI",
+      "貨幣",
+      "ベーシックインカム",
+      "搾取",
+      "中抜き"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "basic-income",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "intermediary",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 19,
+     "in_title": true
+    },
+    {
+     "id": "dao",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "na19857894c9a": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "capitalism"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "zine",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "ne206069f9d6e": {
+   "topics": [
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "生成AI",
+      "AI"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "中抜き",
+      "資本主義",
+      "資本"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "intermediary",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nbbbf66074e41": {
+   "topics": [
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "信仰",
+      "宗教"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "階層",
+      "共同体",
+      "排除",
+      "空気",
+      "構造"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "faith",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "body",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 20,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "nb08baad5bef0": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "ADHD",
+      "脳",
+      "思考",
+      "知性",
+      "違和感"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "neurodiversity",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "metacognition",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "intelligence",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "atmosphere",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "nac9c426356b0": {
+   "topics": [
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "ナショナリズム",
+      "国家",
+      "制度",
+      "政治"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "OS",
+      "アルゴリズム",
+      "トークン",
+      "Web3"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "宗教",
+      "信仰",
+      "文化"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "排除",
+      "構造",
+      "世代",
+      "分断",
+      "共同体"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 18,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 20,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "faith",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "zine",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 26,
+     "in_title": false
+    }
+   ]
+  },
+  "nf73e8ca7b8fc": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "BI",
+      "ベーシックインカム",
+      "資本主義",
+      "資本"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "basic-income",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "ethics",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "love",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n49dba94bbd86": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "トークン",
+      "スマートコントラクト",
+      "Web3",
+      "技術"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 26,
+     "in_title": true
+    },
+    {
+     "id": "blockchain",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "faith",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n1999785e7c0e": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "life-death",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 7,
+     "in_title": false
+    }
+   ]
+  },
+  "n41e2b85b4a25": {
+   "topics": [],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nf0d274419458": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS",
+      "SNS",
+      "スマホ"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "本質"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "戦争",
+      "国家"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "circulation",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n45130264e381": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": []
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "happiness",
+     "count": 21,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "emotion",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "future",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 19,
+     "in_title": true
+    }
+   ]
+  },
+  "nd355af027364": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": []
+    }
+   ],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "memory",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "question",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n779105ae5205": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "ルッキズム",
+      "恋愛",
+      "社会",
+      "構造"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "感覚",
+      "感情",
+      "意識",
+      "思考",
+      "無意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "gender",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "love",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "zine",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 27,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 19,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 12,
+     "in_title": false
+    }
+   ]
+  },
+  "n26d30b062029": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "恋愛",
+      "孤独",
+      "構造",
+      "ルッキズム",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "love",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 24,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 21,
+     "in_title": false
+    },
+    {
+     "id": "loneliness",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 28,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": true
+    }
+   ]
+  },
+  "n04381bb89aba": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "OS",
+      "技術"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "神話",
+      "宗教"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "分断",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "koseisha",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 32,
+     "in_title": true
+    },
+    {
+     "id": "faith",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "zine",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 30,
+     "in_title": true
+    },
+    {
+     "id": "question",
+     "count": 34,
+     "in_title": false
+    }
+   ]
+  },
+  "n3d3d75f87c26": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "OS",
+      "トークン"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "本質",
+      "存在"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "循環",
+      "BI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "zine",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n58e93f6316f3": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "育児",
+      "子ども",
+      "子育て",
+      "学習"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 41,
+     "in_title": true
+    },
+    {
+     "id": "family",
+     "count": 27,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 34,
+     "in_title": false
+    },
+    {
+     "id": "zine",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 71,
+     "in_title": true
+    },
+    {
+     "id": "connection",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 10,
+     "in_title": false
+    }
+   ]
+  },
+  "n7f9edbb0ab75": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "中抜き",
+      "資本主義",
+      "資本",
+      "capitalism",
+      "課税"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "IQ",
+      "脳",
+      "知性",
+      "思考",
+      "無意識"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS",
+      "DAO",
+      "スマートコントラクト",
+      "技術",
+      "PoS"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "芸術",
+      "神話",
+      "歴史",
+      "漫画",
+      "信仰"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "thought-os",
+     "count": 32,
+     "in_title": true
+    },
+    {
+     "id": "basic-income",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "innovation",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 24,
+     "in_title": false
+    },
+    {
+     "id": "koseisha",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "neurodiversity",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "dao",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n36b77456c623": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "本質",
+      "善悪"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ethics",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "question",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "structure",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n794d60a26e19": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "違和感",
+      "ADHD",
+      "ASD",
+      "脳",
+      "感覚"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会",
+      "孤立",
+      "婚活",
+      "構造"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "制度"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "neurodiversity",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "institution",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "ne25feb7183b2": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "記憶",
+      "脳",
+      "感覚",
+      "意識",
+      "違和感"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "memory",
+     "count": 15,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "nc41ac3c605f9": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "記憶",
+      "脳",
+      "感覚",
+      "感情",
+      "違和感"
+     ]
+    },
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "研究",
+      "理論",
+      "論文"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "research",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 25,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n0195463ee9ad": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "無意識",
+      "意識",
+      "不安",
+      "記憶",
+      "感覚"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "consciousness",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 25,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 29,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "ne9f9ac4580c1": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "SNS",
+      "スマホ"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "ジェンダー",
+      "空気",
+      "構造"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "感情",
+      "感覚",
+      "記憶"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "sns",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "gender",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 21,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 32,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n6b7e91df97c4": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "労働",
+      "資本主義",
+      "搾取",
+      "利益"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "state",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "welfare",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n77ba15dcf026": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "課税",
+      "BI",
+      "ベーシックインカム",
+      "搾取",
+      "消費"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "taxation",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "basic-income",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "ne5703fbb1780": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "空気",
+      "家庭",
+      "恋愛",
+      "家族"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "偏差値",
+      "大学"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "love",
+     "count": 23,
+     "in_title": true
+    },
+    {
+     "id": "gender",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n4cb50d3c7e3b": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "構造"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "記憶",
+      "感情"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作大賞",
+      "創作",
+      "物語"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "silence",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nf7d086b3cf62": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "孤独",
+      "家庭",
+      "社会",
+      "構造"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "制度",
+      "福祉"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "感覚",
+      "ADHD",
+      "不安",
+      "違和感"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 30,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 40,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n748f3257848b": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本主義",
+      "資本",
+      "課税",
+      "ベーシックインカム"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "政党",
+      "制度"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "taxation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nfe51001f67fa": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "孤独",
+      "社会"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "違和感",
+      "感情",
+      "感覚"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "アルバム",
+      "物語",
+      "創作大賞",
+      "創作"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "子ども"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 20,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 22,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "story",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "na6cdc5325f32": {
+   "topics": [
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "小説",
+      "物語"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "違和感",
+      "記憶",
+      "感情"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "story",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "discomfort",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n4497980ebe4c": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "空気",
+      "社会"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "大学",
+      "学校",
+      "子ども"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "アルバム",
+      "創作大賞",
+      "創作",
+      "物語"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "データ",
+      "スマホ",
+      "技術"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "gender",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n6af577354bf7": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "家族",
+      "婚活",
+      "恋愛",
+      "空気",
+      "家庭"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "学校",
+      "受験",
+      "大学",
+      "先生",
+      "子ども"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "family",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "gender",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n83276906a152": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "課税",
+      "資本",
+      "市場",
+      "利益",
+      "労働"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "育児",
+      "子ども",
+      "教育"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "政策",
+      "制度"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "family",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "taxation",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "design",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n63331c1f07df": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "大学",
+      "偏差値",
+      "授業",
+      "先生",
+      "教師"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "空気",
+      "家庭",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "correct-answer",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 26,
+     "in_title": false
+    }
+   ]
+  },
+  "n0ce6d4e4453c": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "空気"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "記憶",
+      "違和感",
+      "意識"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "スマホ"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "gender",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "neeaa7bae8722": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "社会"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "スマホ",
+      "SNS"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "哲学",
+      "本質"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "sns",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n641329ae9f9c": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "婚活",
+      "恋愛",
+      "家族",
+      "空気",
+      "ジェンダー"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "love",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "gender",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n345d653415ba": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "育児",
+      "先生",
+      "学校",
+      "子ども",
+      "教育"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "家庭",
+      "格差",
+      "空気",
+      "社会",
+      "世代"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "不安",
+      "感情",
+      "無意識",
+      "意識",
+      "違和感"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "family",
+     "count": 41,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 23,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 19,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 56,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "nb588e6e916ab": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "投資",
+      "資本",
+      "利益",
+      "企業",
+      "市場"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "innovation",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 30,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "correct-answer",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 45,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "neaba0ed3cab0": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "市場",
+      "投資"
+     ]
+    },
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "研究",
+      "論文",
+      "理論"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "research",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "innovation",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n32eb6054e2d6": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "利益",
+      "労働",
+      "資本主義"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "platform",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "future",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "ncd1372c19750": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "認知",
+      "記憶",
+      "感情",
+      "思考",
+      "脳"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "制度",
+      "権力"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "倫理",
+      "存在",
+      "価値観",
+      "思想"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会",
+      "世代",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "power",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "climate",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 14,
+     "in_title": false
+    }
+   ]
+  },
+  "n27126e728288": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "ASD",
+      "認知",
+      "感情",
+      "感覚"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "物語",
+      "創作大賞",
+      "創作"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "子ども",
+      "教育"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "neurodiversity",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "story",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n9ae4e91572da": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "IQ",
+      "知性",
+      "違和感",
+      "記憶",
+      "思考"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "correct-answer",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "discomfort",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n24732cef5a8b": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "脳",
+      "IQ",
+      "記憶",
+      "知性",
+      "感覚"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": true
+    }
+   ]
+  },
+  "n05127a15406e": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "IQ",
+      "思考",
+      "違和感",
+      "知性",
+      "バイアス"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "discomfort",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "question",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n1623578a5eb3": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "育児",
+      "子ども",
+      "子育て",
+      "学び"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "family",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n53024621b36f": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "IQ",
+      "知性",
+      "メタ認知",
+      "思考",
+      "認知"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "偏差値",
+      "教育",
+      "受験",
+      "大学",
+      "学校"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 44,
+     "in_title": true
+    },
+    {
+     "id": "research",
+     "count": 27,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 36,
+     "in_title": false
+    },
+    {
+     "id": "metacognition",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "faith",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 22,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 13,
+     "in_title": false
+    }
+   ]
+  },
+  "n55872c7598ec": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "ADHD",
+      "ASD",
+      "脳",
+      "記憶",
+      "知性"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "neurodiversity",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "reconstruction",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "memory",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "ndc844b3ad268": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "テクノロジー",
+      "ブロックチェーン",
+      "スマートコントラクト",
+      "PoS",
+      "トークン"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "body",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "blockchain",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 7,
+     "in_title": false
+    }
+   ]
+  },
+  "n8ab63d31a666": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "トークン",
+      "スマートコントラクト",
+      "Web3",
+      "PoS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 17,
+     "in_title": false
+    },
+    {
+     "id": "gender",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 6,
+     "in_title": false
+    }
+   ]
+  },
+  "n9e13b9506ee9": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "家庭",
+      "空気",
+      "家族"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "学校",
+      "先生",
+      "子ども",
+      "育児"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "無意識",
+      "意識",
+      "不安",
+      "記憶",
+      "感覚"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "スマホ"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "sns",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 0,
+     "in_title": true
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n8f7dde67585e": {
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "表現",
+      "詩"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "消費"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "creation",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "neaae02f1a144": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "approval",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n1a61fa68b1a7": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "搾取",
+      "労働",
+      "消費",
+      "資本",
+      "資本主義"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "真理",
+      "思想",
+      "哲学",
+      "本質",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "labor",
+     "count": 31,
+     "in_title": false
+    },
+    {
+     "id": "intermediary",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "neurodiversity",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 26,
+     "in_title": false
+    }
+   ]
+  },
+  "n598bd3577655": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "企業",
+      "市場",
+      "経済",
+      "資本主義",
+      "資本"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "国家",
+      "統治",
+      "行政",
+      "政策",
+      "福祉"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "state",
+     "count": 32,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 39,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "dao",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "nc0b49c01f544": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "労働",
+      "消費",
+      "資本主義",
+      "投資"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "フェミニズム",
+      "共同体",
+      "家族",
+      "孤立",
+      "孤独"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "信仰",
+      "宗教",
+      "歴史",
+      "文化",
+      "芸術"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "倫理",
+      "真理",
+      "価値観",
+      "世界観",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "faith",
+     "count": 24,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 66,
+     "in_title": false
+    },
+    {
+     "id": "gender",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n5fca83e72b87": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本主義",
+      "搾取",
+      "資本",
+      "消費",
+      "市場"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "フェミニズム",
+      "家族",
+      "家庭",
+      "共同体",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "gender",
+     "count": 47,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 80,
+     "in_title": true
+    },
+    {
+     "id": "freedom",
+     "count": 58,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 56,
+     "in_title": false
+    },
+    {
+     "id": "intermediary",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 10,
+     "in_title": false
+    }
+   ]
+  },
+  "na63dbc782dff": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "先生"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "emotion",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "education",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n012dd8b48db4": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本主義",
+      "資本",
+      "循環",
+      "消費"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "倫理",
+      "本質",
+      "存在"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "共同体",
+      "社会",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "freedom",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "education",
+     "count": 26,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "faith",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "na9bfcaf5267b": {
+   "topics": [
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "思想",
+      "倫理"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "OS"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "資本主義",
+      "労働",
+      "企業"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "脳",
+      "記憶"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "koseisha",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "thought-os",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "story",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": false
+    }
+   ]
+  },
+  "n3844de44f0ea": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "スマートコントラクト",
+      "トークン",
+      "DAO",
+      "Web3"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "dao",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "na6676a182de6": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "PoS",
+      "DAO",
+      "データ",
+      "アルゴリズム",
+      "スマートコントラクト"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "dao",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "memory",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 0,
+     "in_title": true
+    }
+   ]
+  },
+  "ne944c364c3cf": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "PoS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "blockchain",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nc9679885f35c": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "トークン",
+      "PoS"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "家庭",
+      "構造",
+      "社会"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "子育て",
+      "子ども",
+      "教育"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "dao",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "family",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "blockchain",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n3f96f552292e": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本主義",
+      "資本",
+      "利益",
+      "経済",
+      "投資"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 24,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nd73702d3b71a": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "サブスク",
+      "企業",
+      "資本主義",
+      "市場"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "政府",
+      "公共",
+      "制度"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 21,
+     "in_title": true
+    },
+    {
+     "id": "taxation",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "life-death",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "story",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n53ec3c1236b9": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "ブロックチェーン",
+      "Web3",
+      "PoS",
+      "デジタル"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "dao",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "faith",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "reconstruction",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "ndda925b9ebee": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "スマートコントラクト",
+      "トークン",
+      "DAO",
+      "PoS",
+      "Web3"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "dao",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n14c686b2d5a8": {
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "DAO",
+      "トークン",
+      "PoS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "blockchain",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "dao",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n7cd4258430e5": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "先生",
+      "学校",
+      "子ども"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "education",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "silence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n261c17917e39": {
+   "topics": [
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "公共",
+      "国家",
+      "制度"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "サブスク",
+      "資本",
+      "利益",
+      "市場",
+      "資本主義"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "consumption",
+     "count": 11,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 14,
+     "in_title": true
+    },
+    {
+     "id": "welfare",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "platform",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "n3b09a5de4224": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "サブスク",
+      "市場",
+      "投資",
+      "企業",
+      "資本"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "market",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "consumption",
+     "count": 7,
+     "in_title": true
+    },
+    {
+     "id": "platform",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nca726ed3ba00": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "資本",
+      "企業",
+      "投資",
+      "資本主義"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "倫理",
+      "思想",
+      "本質",
+      "哲学",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "market",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "ethics",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nac2119c6c95b": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "利益",
+      "資本主義",
+      "経済",
+      "投資"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "ソフトウェア",
+      "トークン",
+      "Web3",
+      "DAO"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "innovation",
+     "count": 28,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 18,
+     "in_title": true
+    },
+    {
+     "id": "future",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "blockchain",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "n939b8dc0b81d": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "資本主義",
+      "市場",
+      "投資"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "音楽",
+      "制作",
+      "表現",
+      "物語"
+     ]
+    },
+    {
+     "id": "copyright",
+     "basis": "auto",
+     "keywords": [
+      "特許",
+      "著作権"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "innovation",
+     "count": 14,
+     "in_title": true
+    },
+    {
+     "id": "music",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "future",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nb3fffb8aecfb": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "学校",
+      "先生",
+      "授業",
+      "教師"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "silence",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 10,
+     "in_title": false
+    }
+   ]
+  },
+  "n0e0d3f159a0c": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "資本主義",
+      "投資",
+      "市場"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "climate",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "atmosphere",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "language",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "nf6358c52f509": {
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "循環",
+      "資本",
+      "資本主義",
+      "経済"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "構造",
+      "社会構造",
+      "社会"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "climate",
+     "count": 23,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "atmosphere",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "emotion",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 22,
+     "in_title": true
+    }
+   ]
+  },
+  "nd405bd1f9c83": {
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "先生",
+      "子ども",
+      "学校"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "education",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "nc44729fac6aa": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "知性",
+      "無意識",
+      "意識",
+      "感情"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "OS"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI",
+      "ChatGPT"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "intelligence",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "chatgpt",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "nd471ac5f3827": {
+   "topics": [
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "福祉",
+      "制度"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会",
+      "排除",
+      "構造",
+      "空気"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "脳",
+      "意識",
+      "認知",
+      "不安"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "存在",
+      "倫理",
+      "本質",
+      "思想"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "silence",
+     "count": 5,
+     "in_title": true
+    },
+    {
+     "id": "welfare",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "power",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n0fbae85a13f1": {
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "社会",
+      "排除",
+      "構造"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "存在"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "政策",
+      "政治"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ethics",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "atmosphere",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "language",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "n860415420bce": {
+   "topics": [
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考",
+      "意識",
+      "違和感",
+      "感情",
+      "知性"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "空気",
+      "社会",
+      "孤立",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "atmosphere",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "culture",
+     "count": 1,
+     "in_title": true
+    },
+    {
+     "id": "consciousness",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "state",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "thought-os",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 7,
+     "in_title": false
+    }
+   ]
+  }
+ }
+}

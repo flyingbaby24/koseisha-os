@@ -1,0 +1,69 @@
+{
+ "id": "n45130264e381",
+ "title": "幸福とは接続と共鳴の現象である──構造的幸福度の定義と保存則",
+ "source_url": "https://note.com/flying_baby/n/n45130264e381",
+ "published": "2025-05-11T00:37:45Z",
+ "published_local": "2025-05-11T09:37:45+09:00",
+ "modified": "2025-05-11T00:37:45Z",
+ "modified_local": "2025-05-11T09:37:45+09:00",
+ "source_hash": "09710bc2cac76f6990fcf6b098a8b56255e8e4422aee55db8f00c76429b158b1",
+ "access_basis": "assumed_public",
+ "headings": [
+  {
+   "level": 2,
+   "id": "a236b538-3b75-426a-9736-a8937876a62b",
+   "text": "■ 幸福の3要素"
+  },
+  {
+   "level": 2,
+   "id": "f77ae6ca-7e64-488c-adc0-3c2d33668a33",
+   "text": "■ 幸福度の構造式"
+  },
+  {
+   "level": 2,
+   "id": "sec-3",
+   "text": "■ 構造的な示唆"
+  },
+  {
+   "level": 3,
+   "id": "sec-4",
+   "text": "1. 幸福は“出力”である"
+  },
+  {
+   "level": 2,
+   "id": "sec-5",
+   "text": "■ 構造的な示唆"
+  },
+  {
+   "level": 3,
+   "id": "sec-6",
+   "text": "1. 幸福は“出力”である"
+  },
+  {
+   "level": 3,
+   "id": "f7d4ff98-bde4-45ed-afe5-b929aeccac39",
+   "text": "2. “不幸”は未来のための戦略である"
+  },
+  {
+   "level": 3,
+   "id": "f4fcb90f-7519-40ff-aa72-d12426e405fd",
+   "text": "3. 共苦は集団最適化プロセスである"
+  },
+  {
+   "level": 3,
+   "id": "sec-9",
+   "text": "4. 幸福は保存される"
+  },
+  {
+   "level": 2,
+   "id": "cffef84f-12e4-4c8a-bf28-a3c3f6b6c67b",
+   "text": "■ 結語"
+  }
+ ],
+ "images": [],
+ "external_images": [],
+ "links": [],
+ "embeds": [],
+ "removed_markup": {},
+ "html": "<p id=\"f2fab1cc-2185-4199-9153-42d6a66baf23\">幸福とは、主観的な“気分”ではない。<br>それは構造的に発生する<strong>現象</strong>である。</p><p>本稿では、幸福を以下の要素から再定義する。</p><h2 id=\"a236b538-3b75-426a-9736-a8937876a62b\">■ 幸福の3要素</h2><ul id=\"fea75bb1-ca3b-4171-89c6-f537f3301d9a\"><li><p id=\"c464dbfb-2491-4100-9f71-9652673a983e\"><strong>接続（Connection）</strong></p></li><li><p id=\"e56b3067-3fcb-41d6-87b6-53ff7189a6a0\"><strong>共鳴（Resonance）</strong></p></li><li><p><strong>感受性（Sensitivity）──過去の接続履歴に基づく個体差</strong></p></li></ul><h2 id=\"f77ae6ca-7e64-488c-adc0-3c2d33668a33\">■ 幸福度の構造式</h2><p>感受性_i = 関数(過去の接続_i, 共鳴履歴_i)<br>個人幸福度_i = （現在の接続 × 現在の共鳴） × 感受性_i</p><hr><h2 id=\"sec-3\">■ 構造的な示唆</h2><h3 id=\"sec-4\">1. 幸福は“出力”である</h3><p>幸福とは、現在の接続と共鳴に、過去の感受性が掛け算されて出力される<strong>構造的な現象</strong>である。<br>つまり、「今、幸福を感じていない」状態でも、構造上は発生している可能性がある。</p><h2 id=\"sec-5\">■ 構造的な示唆</h2><h3 id=\"sec-6\">1. 幸福は“出力”である</h3><p>幸福とは、現在の接続と共鳴に、過去の感受性が掛け算されて出力される<strong>構造的な現象</strong>である。<br>つまり、「今、幸福を感じていない」状態でも、構造上は発生している可能性がある。</p><h3 id=\"f7d4ff98-bde4-45ed-afe5-b929aeccac39\">2. “不幸”は未来のための戦略である</h3><p id=\"ed78e846-4b01-45ad-a7c2-0fe942ebe049\">自らを「不幸」と定義する行為は、未来の幸福に対する<strong>感情的バッファ</strong>として働く。<br>将来的な変化幅（Δ）を大きく感じる準備を整えているとも言える。</p><p>if 現在の幸福感が低い:<br>将来の幸福 - 現在の幸福 = Δ（変化幅）<br>if Δ &gt; 閾値:<br>感情報酬が増幅される準備が整う</p><h3 id=\"f4fcb90f-7519-40ff-aa72-d12426e405fd\">3. 共苦は集団最適化プロセスである</h3><p id=\"bf15dabe-3837-4d13-a548-fe16b6190a0b\">痛みや苦しみを共有することは、集団内の<strong>感情的ベースラインを同期させる</strong>行為である。<br>その結果、将来的な共鳴体験を集合的に増幅する土台ができあがる。</p><p id=\"eec5f1ed-ef74-49b0-9850-9462bb511327\">for each participant in group:<br>participant.baseline_happiness -= 共苦による同期的痛み</p><h3 id=\"sec-9\">4. 幸福は保存される</h3><p>主観的な幸福感に差があっても、構造的な幸福の合計値は<strong>保存される</strong>。<br>これはエネルギー保存則のように、幸福度もまた構造として累積可能であることを示す。</p><p>構造的総幸福 = ∑ (接続 × 共鳴) for all agents</p><h2 id=\"cffef84f-12e4-4c8a-bf28-a3c3f6b6c67b\">■ 結語</h2><figure><blockquote><p id=\"a86216b5-deb1-4cb0-8842-1f35dc0a6c74\">幸福は構造である。<br>そして私たちは皆、それを実行している。</p></blockquote><figcaption></figcaption></figure><p id=\"ed1c5a62-f203-46f0-b099-cbc3c6683da4\"><br></p>"
+}

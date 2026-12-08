@@ -1,0 +1,21 @@
+[
+ {
+  "imported_at": "20261208T020107Z",
+  "zip_sha256": "564798b30739c472722affba5a96737aabe8ee5c84515a69d7206fe2e65cc6fc",
+  "exported_at": "Fri, 06 Jun 2025 06:59:34 +0900",
+  "items_in_xml": 123,
+  "public_in_export": 114,
+  "published_total": 114,
+  "quarantined": 0,
+  "not_public_in_export": 9,
+  "new": 114,
+  "updated": 0,
+  "unchanged": 0,
+  "removed": 0,
+  "missing_from_export_kept": 0,
+  "access": {
+   "assumed_public": 114
+  },
+  "problems": 0
+ }
+]

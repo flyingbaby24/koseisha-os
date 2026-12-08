@@ -463,6 +463,65 @@
       }
     },
     {
+      "id": "knowledge-archive",
+      "name": {
+        "en": "Knowledge Archive",
+        "ja": "Knowledge Archive（文章アーカイブ）"
+      },
+      "description": {
+        "en": "The archive of essays and thought first published on note, preserved as written. Browse by topic, timeline and concept map, or search the full text in Japanese and English.",
+        "ja": "noteで発表した文章と思想を原文のまま収蔵するアーカイブ。テーマ、年表、概念地図からたどり、日本語と英語で全文検索できます。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "archive/?lang=en",
+        "ja": "archive/"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-12-08",
+      "related": [
+        {
+          "id": "publications",
+          "evidence": "archive/map/",
+          "reason": {
+            "en": "The concept map lists research records whose titles or keywords share a concept with the articles.",
+            "ja": "概念地図では、記事と概念を共有する研究資料を根拠とともに一覧できます。"
+          }
+        }
+      ],
+      "sources": {},
+      "links": [
+        {
+          "label": {
+            "en": "Knowledge Atlas",
+            "ja": "概念地図"
+          },
+          "url": {
+            "en": "archive/map/?lang=en",
+            "ja": "archive/map/"
+          }
+        },
+        {
+          "label": {
+            "en": "Search",
+            "ja": "全文検索"
+          },
+          "url": {
+            "en": "archive/search/?lang=en",
+            "ja": "archive/search/"
+          }
+        }
+      ],
+      "action": {
+        "en": "Open the archive",
+        "ja": "アーカイブを開く"
+      }
+    },
+    {
       "id": "sot",
       "name": {
         "en": "Source of Thought",

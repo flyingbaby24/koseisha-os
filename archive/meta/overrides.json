@@ -1,0 +1,23 @@
+{
+ "note": "記事単位の手動修正。topics_add / topics_remove / concepts_add / concepts_remove はID配列。papers は site-redesign/activity/publications.json のID、songs は songs.json のID。reason には関連の根拠を書きます。",
+ "articles": {
+  "_example_note_id": {
+   "topics_add": [],
+   "topics_remove": [],
+   "concepts_add": [],
+   "concepts_remove": [],
+   "papers": [
+    {
+     "id": "",
+     "reason": ""
+    }
+   ],
+   "songs": [
+    {
+     "id": "",
+     "reason": ""
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "n14c686b2d5a8",
+ "title": "スワップとブリッジ──その違いと禁忌性",
+ "source_url": "https://note.com/flying_baby/n/n14c686b2d5a8",
+ "published": "2025-06-03T02:22:12Z",
+ "published_local": "2025-06-03T11:22:12+09:00",
+ "modified": "2025-06-03T02:22:12Z",
+ "modified_local": "2025-06-03T11:22:12+09:00",
+ "source_hash": "7fddcf917831a74e618ad754f48383cbf51c53ed476d2bb142fc7aa5922f44da",
+ "access_basis": "assumed_public",
+ "headings": [
+  {
+   "level": 2,
+   "id": "ebcdb7c2-f431-4402-8044-92a68f913fc8",
+   "text": "🔄 スワップとは？"
+  },
+  {
+   "level": 3,
+   "id": "bf4b5022-5ea8-4e88-99b5-f13556c6840a",
+   "text": "🧬 現実での対応："
+  },
+  {
+   "level": 2,
+   "id": "sec-3",
+   "text": "🌉 ブリッジとは？"
+  },
+  {
+   "level": 3,
+   "id": "sec-4",
+   "text": "🧬 現実での対応："
+  },
+  {
+   "level": 2,
+   "id": "sec-5",
+   "text": "☠️ 禁忌とされる理由"
+  },
+  {
+   "level": 2,
+   "id": "e2d53b8f-f254-4ee3-a51a-1fb76d307647",
+   "text": "⚖️ ブリッジ vs スワップ：命の転送比較表"
+  },
+  {
+   "level": 2,
+   "id": "sec-7",
+   "text": "🔥 結論："
+  }
+ ],
+ "images": [
+  "n14c686b2d5a8_1748916671-MFwylToJ0PC5gptuOxLi9QfK.png",
+  "n14c686b2d5a8_1748916742-aiEBou6ldpXt1FCyPVk72R0z.png",
+  "n14c686b2d5a8_1748916797-AeBqYX81a3rpkfdFbgN0GOIR.png"
+ ],
+ "external_images": [],
+ "links": [],
+ "embeds": [],
+ "removed_markup": {},
+ "html": "<h2 id=\"ebcdb7c2-f431-4402-8044-92a68f913fc8\">🔄 スワップとは？</h2><p><strong>“同一チェーン内”でのトークン交換。</strong></p><h3 id=\"bf4b5022-5ea8-4e88-99b5-f13556c6840a\">🧬 現実での対応：</h3><ul id=\"ba04bfac-8d41-41d3-a9b3-b78422d02b74\"><li><p><strong>パートナー変更（再婚・乗り換え）</strong></p></li><li><p>卵子 or 精子を変えて<strong>別のPoS／PoLに接続</strong>し直す</p></li></ul><hr><p>✅ 特徴</p><figure><img src=\"archive-media:n14c686b2d5a8_1748916671-MFwylToJ0PC5gptuOxLi9QfK.png\" alt=\"\" width=\"620\" height=\"229\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><h2 id=\"sec-3\">🌉 ブリッジとは？</h2><p><strong>“異なるチェーン間”でトークンを送る操作。</strong></p><h3 id=\"sec-4\">🧬 現実での対応：</h3><ul id=\"f5f5ff98-f708-4be4-80be-2554941099b2\"><li><p id=\"ba8085fc-0a0b-4d32-8398-12eaaae4079e\"><strong>国際養子縁組／代理出産／精子・卵子提供／出生地と育成地の乖離</strong></p></li></ul><hr><h2 id=\"sec-5\">☠️ 禁忌とされる理由</h2><figure id=\"ef822833-8558-473d-be97-9536bf6c3667\"><img src=\"archive-media:n14c686b2d5a8_1748916742-aiEBou6ldpXt1FCyPVk72R0z.png\" alt=\"\" width=\"620\" height=\"205\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><h2 id=\"e2d53b8f-f254-4ee3-a51a-1fb76d307647\">⚖️ ブリッジ vs スワップ：命の転送比較表</h2><figure id=\"cdf96ddc-4e9e-41c4-9b06-af4af25d20de\"><img src=\"archive-media:n14c686b2d5a8_1748916797-AeBqYX81a3rpkfdFbgN0GOIR.png\" alt=\"\" width=\"620\" height=\"208\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><h2 id=\"sec-7\">🔥 結論：</h2><p><strong>スワップはDAO再構築、ブリッジはDAO転送。</strong><br>人間の命は、気軽にブリッジできるほど軽くない。<br>だからこそ、「子どもDAO」は極めて<strong>慎重に設計された存在コントラクト</strong>なのである。</p>"
+}

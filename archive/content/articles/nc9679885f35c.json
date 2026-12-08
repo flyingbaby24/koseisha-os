@@ -1,0 +1,52 @@
+{
+ "id": "nc9679885f35c",
+ "title": "DAOとしての家庭・子育て",
+ "source_url": "https://note.com/flying_baby/n/nc9679885f35c",
+ "published": "2025-06-02T06:48:54Z",
+ "published_local": "2025-06-02T15:48:54+09:00",
+ "modified": "2025-06-02T06:48:54Z",
+ "modified_local": "2025-06-02T15:48:54+09:00",
+ "source_hash": "872b405bb4ae9ec3cc7beb56b700387fb5268656273a0f034337aceec411720e",
+ "access_basis": "assumed_public",
+ "headings": [
+  {
+   "level": 2,
+   "id": "sec-1",
+   "text": "🏡 家庭とは、最小単位のDAOである"
+  },
+  {
+   "level": 2,
+   "id": "sec-2",
+   "text": "👨‍👩‍👧‍👦 家庭DAOの構成要素"
+  },
+  {
+   "level": 2,
+   "id": "b7236e15-1cf8-4954-b8d3-5f82fccd5641",
+   "text": "🔄 DAOとしての意思決定とは？"
+  },
+  {
+   "level": 2,
+   "id": "a05c9436-cb99-42f6-ab19-1a4058c7b759",
+   "text": "📉 家庭DAOの崩壊パターン（よくあるGOX）"
+  },
+  {
+   "level": 2,
+   "id": "sec-5",
+   "text": "💡 結論："
+  },
+  {
+   "level": 2,
+   "id": "sec-6",
+   "text": "📌 第4講まとめフレーズ："
+  }
+ ],
+ "images": [
+  "nc9679885f35c_1748846782-t4FI7Vv2oa1le9GsXjdNBCL8.png",
+  "nc9679885f35c_1748846816-fajtMusG8AdQp0vzVYBEXPWi.png"
+ ],
+ "external_images": [],
+ "links": [],
+ "embeds": [],
+ "removed_markup": {},
+ "html": "<p id=\"f0f2eb67-6993-4b5f-89a2-b61cb3351e6e\">──命のトークンは、どこで意思決定されるのか？</p><h2 id=\"sec-1\">🏡 家庭とは、最小単位のDAOである</h2><p><strong>PoSでもPoLでも、命がMintされたあと、<br>その“トークン”をどこでどう運用するか──</strong><br>それを決める場こそが、「家庭」というDAO。</p><h2 id=\"sec-2\">👨‍👩‍👧‍👦 家庭DAOの構成要素</h2><figure><img src=\"archive-media:nc9679885f35c_1748846782-t4FI7Vv2oa1le9GsXjdNBCL8.png\" alt=\"\" width=\"620\" height=\"258\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><h2 id=\"b7236e15-1cf8-4954-b8d3-5f82fccd5641\">🔄 DAOとしての意思決定とは？</h2><ul><li><p id=\"cde2f8be-2e89-4164-be69-44cc4236d243\">子どもの進路、教育方針、生活環境、言語環境…<br>→ すべて「提案・同意・執行」＝DAOのガバナンス構造と一致。</p></li><li><p>ガバナンスが破綻すれば？<br>→ 子トークンがフォーク（逃避／反抗／逸脱）する。</p></li><li><p>ステーブルな運営には？<br>→ 共通ビジョンと継続的なリクエスト・コメント・アップデートが必要。</p></li></ul><h2 id=\"a05c9436-cb99-42f6-ab19-1a4058c7b759\">📉 家庭DAOの崩壊パターン（よくあるGOX）</h2><figure><img src=\"archive-media:nc9679885f35c_1748846816-fajtMusG8AdQp0vzVYBEXPWi.png\" alt=\"\" width=\"620\" height=\"179\" loading=\"lazy\" decoding=\"async\"><figcaption></figcaption></figure><h2 id=\"sec-5\">💡 結論：</h2><p>家庭とは、<strong>命の運用DAO</strong>であり、<br>PoS／PoLに続く第3フェーズである。<br>家庭の中でガバナンス構造を学べなかった命は、<br>やがて社会DAO（国家・企業）で<strong>不信任トークン</strong>となる。</p><h2 id=\"sec-6\">📌 第4講まとめフレーズ：</h2><p id=\"dbd7e2ce-a2f1-42cb-8736-ad948c305f9e\">「命をバリデートするのはPoS／PoLだが、<br>それを育てるのは家庭というDAOである」</p><p id=\"e5bc9e9d-f71e-49a9-9193-d3f2937c4586\"><br></p>"
+}
