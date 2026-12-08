@@ -43,6 +43,31 @@ DATE_FORMS = [
     ),
 ]
 
+SCALES = {
+    "千": 1000,
+    "万": 10000,
+    "億": 100000000,
+    "兆": 1000000000000,
+    "thousand": 1000,
+    "million": 1000000,
+    "billion": 1000000000,
+    "trillion": 1000000000000,
+}
+SMALL_WORDS = dict(
+    zip(
+        "zero one two three four five six seven eight nine ten eleven twelve".split(),
+        range(13),
+    )
+)
+SMALL_WORDS.update(
+    zip(
+        "first second third fourth fifth sixth seventh eighth ninth tenth".split(),
+        range(1, 11),
+    )
+)
+SMALL_WORDS.update(single=1, once=1, twice=2)
+SMALL_WORD = re.compile(r"\b(?:" + "|".join(SMALL_WORDS) + r")\b", re.I)
+
 
 def quantities(text):
     dates = []
@@ -60,11 +85,27 @@ def quantities(text):
     text = unicodedata.normalize("NFKC", text).replace("−", "-")
     for form in DATE_FORMS:
         text = form.sub(date, text)
-    numbers = [
-        Decimal(x.replace(",", ""))
-        for x in re.findall(r"(?<!\d)-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", text)
-    ]
+    numbers = []
+    for raw, unit in re.findall(
+        r"(?<!\d)(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(千|万|億|兆|thousand\b|million\b|billion\b|trillion\b))?",
+        text,
+        re.I,
+    ):
+        numbers.append(Decimal(raw.replace(",", "")) * SCALES.get(unit.lower(), 1))
     return sorted(dates), sorted(numbers)
+
+
+def same_quantities(source, candidate):
+    expected = quantities(source)
+    if expected == quantities(candidate):
+        return True
+    # Japanese uses Arabic numerals for short counters where idiomatic English
+    # spells the same count out. Compare both complete inventories, including scale.
+    if not expected[1]:
+        return False
+    text = re.sub(r"\bone of a kind\b", "unique", candidate, flags=re.I)
+    normalized = SMALL_WORD.sub(lambda m: str(SMALL_WORDS[m[0].lower()]), text)
+    return expected == quantities(normalized)
 
 
 ROMAN = re.compile(r"(?<![A-Za-z])[A-Z][A-Za-z0-9]*(?:[ -][A-Z][A-Za-z0-9]*)*")

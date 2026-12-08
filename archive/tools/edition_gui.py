@@ -16,7 +16,7 @@ from urllib.request import urlopen
 import common
 import editions
 import edition_pipeline as pipeline
-import edition_quality
+from edition_certify import publishable
 
 
 def ensure_ollama():
@@ -121,6 +121,8 @@ class EditionManager:
                 if not d
                 else "原本変更"
                 if d["source_hash"] != r["source_hash"]
+                else "公開前の独立照合待ち"
+                if not publishable(r, d)
                 else d["review"] + f" · 指摘 {len(d['issues'])}"
             )
             values = (nid, state, r["title"])
@@ -208,19 +210,76 @@ class EditionManager:
         return r, p, d
 
     def queue(self):
-        ids = []
-        for nid in self.data:
-            report = common.read_json(pipeline.files(nid)[2], {})
-            if report.get("status") in {"held", "error"} or report.get("terms"):
-                ids.append(nid)
+        entries = []
+        for nid, article in self.data.items():
+            ip, _, rp = pipeline.files(nid)
+            report = common.read_json(rp, {})
+            if report.get("source_hash") != article["source_hash"]:
+                continue
+            for issue in report.get("issues", []):
+                rank = 1 if issue.get("actionable", True) else 3
+                entries.append(
+                    (
+                        rank,
+                        nid,
+                        issue.get("id", ""),
+                        issue["code"],
+                        issue.get("detail", ""),
+                    )
+                )
+            if report.get("terms"):
+                rows = common.read_json(ip)["rows"]
+                for term in report["terms"]:
+                    sid = next(
+                        (row["id"] for row in rows if row["slot"] in term["slots"]), ""
+                    )
+                    entries.append((2, nid, sid, "用語候補", term["ja"]))
+        entries.sort()
+        ids = list(dict.fromkeys(e[1] for e in entries))
         self.rows.selection_set(ids)
-        if ids:
-            self.rows.see(ids[0])
-        self.message(
-            f"確認対象 {len(ids)}記事。1記事を選び「区間対照・修正」を開いてください。"
+        self.message(f"確認対象 {len(ids)}記事・{len(entries)}箇所")
+        if not entries:
+            return
+        self.rows.see(ids[0])
+        win = tk.Toplevel(self.top)
+        win.title("確認待ちの箇所")
+        table = ttk.Treeview(
+            win, columns=("priority", "title", "reason"), show="headings", height=18
         )
+        for key, label, width in [
+            ("priority", "優先度", 82),
+            ("title", "記事", 285),
+            ("reason", "照合する箇所", 550),
+        ]:
+            table.heading(key, text=label)
+            table.column(key, width=width)
+        table.pack(fill="both", expand=True)
+        for index, (rank, nid, sid, code, detail) in enumerate(entries):
+            table.insert(
+                "",
+                "end",
+                iid=str(index),
+                values=(
+                    ("要照合", "用語候補", "根拠未確定")[rank - 1],
+                    self.rows.item(nid, "values")[2],
+                    code + "  " + detail,
+                ),
+            )
 
-    def segment_editor(self):
+        def open_pair(event=None):
+            if not table.selection():
+                return
+            _, nid, sid, _, _ = entries[int(table.selection()[0])]
+            self.rows.selection_set(nid)
+            self.rows.see(nid)
+            self.segment_editor(sid)
+
+        table.selection_set("0")
+        table.bind("<Double-1>", open_pair)
+        table.bind("<Return>", open_pair)
+        ttk.Button(win, text="原文と候補を開く", command=open_pair).pack()
+
+    def segment_editor(self, focus=None):
         selected = self.rows.selection()
         if len(selected) != 1:
             return self.message("1記事を選択してください")
@@ -234,14 +293,25 @@ class EditionManager:
         if structure["source_hash"] != editions.article(nid)["source_hash"]:
             return self.message("原文が更新されています")
         flags = {}
+        priority = {}
         for issue in report.get("issues", []):
+            sid = issue.get("id")
+            rank = 1 if issue.get("actionable", True) else 3
+            priority[sid] = min(priority.get(sid, rank), rank)
             flags.setdefault(issue.get("id"), []).append(
-                issue["code"] + "  " + issue.get("detail", "")
+                ("要照合" if rank == 1 else "根拠未確定")
+                + " · "
+                + issue["code"]
+                + "  "
+                + issue.get("detail", "")
             )
         term_slots = {i for term in report.get("terms", []) for i in term["slots"]}
         rows = sorted(
             structure["rows"],
-            key=lambda x: (x["id"] not in flags, x["slot"] not in term_slots),
+            key=lambda x: (
+                min(priority.get(x["id"], 4), 2 if x["slot"] in term_slots else 4),
+                x["slot"],
+            ),
         )
         win = tk.Toplevel(self.top)
         win.title("区間対照 | " + self.rows.item(nid, "values")[2])
@@ -346,6 +416,9 @@ class EditionManager:
                 "line_drift",
                 "omission",
                 "addition",
+                "peer_context",
+                "independent_semantics",
+                "independent_evidence",
             }
             pending = [
                 i
@@ -396,7 +469,11 @@ class EditionManager:
             self.message("区間判断を保存しました。機械検証で記事全体を照合してください")
 
         names.bind("<<ListboxSelect>>", show)
-        names.selection_set(0)
+        initial = next(
+            (index for index, row in enumerate(rows) if row["id"] == focus), 0
+        )
+        names.selection_set(initial)
+        names.see(initial)
         show()
         ttk.Button(win, text="修正を保存", command=save).pack()
         ttk.Button(win, text="この指摘をOwnerとして確認", command=decide).pack()
@@ -561,7 +638,7 @@ class EditionManager:
         try:
             with common.import_lock():
                 r, p, d = self.one()
-                if not edition_quality.eligible(r, d):
+                if not publishable(r, d):
                     raise ValueError("合格した版を選択してください")
                 issues = editions.checks(r, d)
                 if kind == "owner" and d["review"] != "quality":

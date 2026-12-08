@@ -186,7 +186,7 @@ def term_candidates(r, lines):
 
 
 def checks(r, edition):
-    from edition_segments import quantities
+    from edition_segments import same_quantities
 
     words = segments(r)[2]
     issues = []
@@ -207,7 +207,7 @@ def checks(r, edition):
         ):
             raise ValueError(f"Incomplete {lang} alignment")
         for i, (src, dst) in enumerate(zip(words, lines)):
-            if quantities(src) != quantities(dst):
+            if not same_quantities(src, dst):
                 issues.append([lang, i, "numeral"])
             if lang == "en" and (
                 re.search(r"[ぁ-んァ-ヶ]", dst)
@@ -215,7 +215,9 @@ def checks(r, edition):
             ):
                 issues.append([lang, i, "Japanese script"])
             if lang == "en":
-                issues.extend([lang,i,reason] for reason in biographical_checks(src,dst))
+                issues.extend(
+                    [lang, i, reason] for reason in source_fact_checks(src, dst)
+                )
                 if re.search(r"かもしれない|かも知れない", src) and not re.search(
                     r"\b(may|might|could|possibly|possible|perhaps|maybe|seems?)\b",
                     dst,
@@ -249,12 +251,27 @@ def checks(r, edition):
         raise ValueError("Literary line/word sequence changed")
     return issues
 
-def biographical_checks(source,target):
-    issues=[]
-    if "面白半分" in source and not re.search("笑|にや|ニヤ",source) and re.search(r"\b(grin\w*|smil\w*)\b",target,re.I):
+
+def source_fact_checks(source, target):
+    issues = []
+    if any(key not in source for key in re.findall(r"\bs[0-9a-f]{14}\b", target)):
+        issues.append("internal segment ID in translation")
+    if (
+        "面白半分" in source
+        and not re.search("笑|にや|ニヤ", source)
+        and re.search(r"\b(grin\w*|smil\w*)\b", target, re.I)
+    ):
         issues.append("invented facial expression")
-    if "心療内科" in source and re.search(r"\bpsychiatrist\b",target,re.I) and "精神科医" not in source:
+    if (
+        "心療内科" in source
+        and re.search(r"\bpsychiatrist\b", target, re.I)
+        and "精神科医" not in source
+    ):
         issues.append("clinic changed to named specialty of clinician")
+    if "選ばされ" in source and re.search(
+        r"\bbeing chosen\b|\b(?:are|were)(?: not|n['’]t)? chosen\b", target, re.I
+    ):
+        issues.append("being made to choose changed to being chosen")
     return issues
 
 

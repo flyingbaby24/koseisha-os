@@ -17,6 +17,8 @@ test('derivative URLs resolve only to matching published sources and identify th
     const d = JSON.parse(read(content, 'editions/'+id+'.json'));
     assert.equal(d.source_hash, manifest[id].source_hash, id);
     assert.equal(d.quality_gate.passed,true);
+    assert.equal(d.quality_gate.independent.segments,d.segments.length);
+    assert.ok(d.quality_gate.independent.model && d.quality_gate.independent.model !== d.model);
     assert.deepEqual(d.issues,[]);
     assert.equal(new Set(d.segments.map(s=>s.id)).size,d.segments.length);
     const src = read(out,'articles/'+id+'/index.html');

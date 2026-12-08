@@ -67,7 +67,7 @@ def compare(nid, stop):
             key = ed.digest([model, task, frame])
             cache = state.setdefault("peer_comparisons", {})
             if key not in cache:
-                response = keyed(model,task,frame,"pairs",fields,output=1500)
+                response = keyed(model, task, frame, "pairs", fields, output=1500)
                 if set(response) != set(request):
                     raise ValueError("Incomplete independent comparison")
                 cache[key] = response

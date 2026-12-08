@@ -7,7 +7,7 @@ from email.utils import format_datetime
 from urllib.parse import quote
 import common
 import editions
-from edition_quality import eligible
+from edition_certify import publishable
 
 E = lambda s: html.escape(str(s), quote=True)
 REVIEW = {
@@ -22,7 +22,7 @@ def load(records):
     for r in records:
         try:
             d = common.read_json(editions.EDITIONS / (r["id"] + ".json"))
-            if eligible(r, d) and not editions.checks(r, d):
+            if publishable(r, d) and not editions.checks(r, d):
                 selected[r["id"]] = d
         except (ValueError, KeyError, TypeError, IndexError):
             logging.warning("Skipping invalid derived edition %s", r["id"])

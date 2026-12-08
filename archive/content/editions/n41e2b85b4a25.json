@@ -81,6 +81,12 @@
   "version": "segments-3.1",
   "evidence": "paired-evidence-2",
   "passed": true,
-  "digest": "a041bf281da546c91d880066d6ae2d1fe856b228235e26d16d91ca99f13bf5c1"
+  "digest": "a041bf281da546c91d880066d6ae2d1fe856b228235e26d16d91ca99f13bf5c1",
+  "independent": {
+   "version": "independent-full-text-1",
+   "model": "gemma4:12b-it-qat",
+   "segments": 4,
+   "digest": "a041bf281da546c91d880066d6ae2d1fe856b228235e26d16d91ca99f13bf5c1"
+  }
  }
 }

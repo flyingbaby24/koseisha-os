@@ -94,14 +94,14 @@ def edited_checks(row, pair, kind):
 
 def english_checks(row, pair):
     sid, s, t = row["id"], row["text"], pair["en"]
-    found = [item("addition",sid,detail) for detail in ed.biographical_checks(s,t)]
+    found = [item("source_fact", sid, detail) for detail in ed.source_fact_checks(s, t)]
     if not s.strip():
         return found if s == t else [*found, item("line_drift", sid)]
     if not t.strip():
         return [*found, item("omission", sid)]
     if seg.JP.search(t):
         found.append(item("japanese", sid))
-    if seg.quantities(s) != seg.quantities(t):
+    if not seg.same_quantities(s, t):
         found.append(item("number_date", sid))
     if seg.URL.findall(s) != seg.URL.findall(t):
         found.append(item("url", sid))
@@ -411,7 +411,12 @@ def audit(r, p, struct, state, stop):
             i["source_hash"] == r["source_hash"]
             and ed.digest(v.get(i["id"])) == i["pair_hash"]
         ):
-            issues.append(item(i["code"], i["id"], i["detail"]))
+            issues.append(
+                dict(
+                    item(i["code"], i["id"], i["detail"], i.get("lang", "en")),
+                    actionable=i.get("actionable", True),
+                )
+            )
     pairs = lambda batch: [[x["id"], x["text"], v[x["id"]]["en"]] for x in batch]
     flags = {i["slot"]: i for i in emb["flags"]}
     local = state.setdefault("local_checks", {})
@@ -533,9 +538,15 @@ def unresolved(issues, state):
 
 
 def eligible(r, d):
-    if not d or d.get("id") != r["id"] or d.get("source_hash") != r["source_hash"]:
+    if (
+        not isinstance(d, dict)
+        or d.get("id") != r["id"]
+        or d.get("source_hash") != r["source_hash"]
+    ):
         return False
     gate = d.get("quality_gate", {})
+    if not isinstance(gate, dict):
+        return False
     return (
         gate.get("version") == flow.VERSION
         and gate.get("evidence") == EVIDENCE_VERSION
@@ -624,9 +635,24 @@ def extract_metadata(r, p, struct, state, stop):
         n not in samples for ids in result.values() for n in ids
     ):
         raise ValueError("Invalid metadata evidence")
-    return dict(
+    meta = dict(
         result, summary_ja=src[i], summary_en=en[i], queries=[], abstract_slot=i
     )
+    if struct["genre"] not in seg.LITERARY:
+        slots = [i]
+        while (
+            len(slots) < 3
+            and slots[-1] + 1 < len(src)
+            and src[slots[-1]].rstrip().endswith(("、", "，", ","))
+        ):
+            slots.append(slots[-1] + 1)
+        if len(slots) > 1:
+            meta.update(
+                abstract_slots=slots,
+                summary_ja="".join(src[j] for j in slots),
+                summary_en=" ".join(en[j].strip() for j in slots),
+            )
+    return meta
 
 
 def finish(r, p, struct, state, mode, stop):
@@ -744,6 +770,15 @@ def finish(r, p, struct, state, mode, stop):
                 passed=True,
                 digest=seal(d),
             )
+            if (
+                previous
+                and eligible(r, previous)
+                and seal(previous) == seal(d)
+                and "independent" in previous["quality_gate"]
+            ):
+                d["quality_gate"]["independent"] = previous["quality_gate"][
+                    "independent"
+                ]
             ed.atomic(ed.EDITIONS / (nid + ".json"), d)
     report["status"] = "held" if issues else "passed"
     ed.atomic(cp, state)

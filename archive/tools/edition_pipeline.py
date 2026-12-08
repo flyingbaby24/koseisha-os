@@ -46,20 +46,20 @@ def start(nid, force=False):
     r = ed.article(nid)
     policy = common.read_json(ed.POLICY)
     ip, cp, rp = files(nid)
-    structure = seg.plan(r, policy, common.read_json(ip))
+    previous_plan = common.read_json(ip)
+    structure = seg.plan(r, policy, previous_plan)
     terms = ed.glossary(r)
-    key = ed.digest(
-        [
-            r["source_hash"],
-            VERSION,
-            policy["model"],
-            policy["instruction"],
-            terms,
-            structure["genre"],
-        ]
-    )
+    settings = [
+        VERSION,
+        policy["model"],
+        policy["instruction"],
+        terms,
+        structure["genre"],
+    ]
+    key = ed.digest([r["source_hash"], *settings])
     state = common.read_json(cp, {})
     if force or key != state.get("recipe"):
+        old = state
         state = dict(
             id=nid,
             recipe=key,
@@ -70,6 +70,36 @@ def start(nid, force=False):
             reviews={},
             review="machine",
         )
+        if (
+            not force
+            and previous_plan
+            and old.get("source_hash") == previous_plan.get("source_hash")
+            and old.get("recipe") == ed.digest([old["source_hash"], *settings])
+            and previous_plan["rows"][0]["text"] == structure["rows"][0]["text"]
+        ):
+
+            def fingerprints(rows):
+                return {
+                    row["id"]: (
+                        row["section"],
+                        tuple(
+                            (x["id"], x["text"]) for x in rows[max(0, j - 1) : j + 2]
+                        ),
+                    )
+                    for j, row in enumerate(rows)
+                }
+
+            before = fingerprints(previous_plan["rows"])
+            for sid, neighbours in fingerprints(structure["rows"]).items():
+                if before.get(sid) == neighbours and sid in old["values"]:
+                    state["values"][sid] = dict(old["values"][sid])
+                    state["attempts"][sid] = old.get("attempts", {}).get(sid, 0)
+                    if sid in old.get("manual", {}):
+                        state.setdefault("manual", {})[sid] = ed.digest(
+                            state["values"][sid]
+                        )
+            state["reused_from_source"] = old["source_hash"]
+            state["reused_spans"] = len(state["values"])
     else:
         for row in structure["rows"]:
             sid = row["id"]
@@ -174,10 +204,15 @@ def translate(
 
 
 def process(nid, mode, force=False, stop=lambda: False):
+    import edition_certify
+
+    if mode == "certify":
+        return edition_certify.certify(nid, stop)
     if mode == "peer":
         import edition_peer
 
-        return edition_peer.compare(nid, stop)
+        status = edition_peer.compare(nid, stop)
+        return edition_certify.certify(nid, stop) if status == "passed" else status
     r, p, structure, state = start(nid, force)
     if mode != "audit-pilot":
         translate(r, p, structure, state, stop=stop)
@@ -185,7 +220,8 @@ def process(nid, mode, force=False, stop=lambda: False):
         return "translated"
     import edition_quality
 
-    return edition_quality.finish(r, p, structure, state, mode, stop)
+    status = edition_quality.finish(r, p, structure, state, mode, stop)
+    return edition_certify.certify(nid, stop) if status == "passed" else status
 
 
 def run(ids, mode="verify", force=False, stop=lambda: False, log=print):
@@ -262,7 +298,7 @@ def main():
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument(
         "--mode",
-        choices=["verify", "audit-pilot", "translate", "peer"],
+        choices=["verify", "audit-pilot", "translate", "peer", "certify"],
         default="verify",
     )
     parser.add_argument("--force", action="store_true")

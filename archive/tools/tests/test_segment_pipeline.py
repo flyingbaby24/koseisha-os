@@ -7,6 +7,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common
 import editions as ed
+import edition_certify as cert
+from edition_inference import keyed
 import edition_pipeline as pipe
 import edition_peer as peer
 import edition_quality as qa
@@ -191,10 +193,151 @@ class PipelineTests(unittest.TestCase):
         d["en"][0] = "Changed"
         self.assertFalse(qa.eligible(r, d))
 
+    def test_changed_source_reuses_only_unchanged_context_and_drops_review(self):
+        original = article("<p>朝。昼。夕。夜。</p>")
+        updated = article("<p>朝。昼。夕。真夜中。</p>")
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(pipe, "STATE", Path(tmp)),
+            patch.object(ed, "article", side_effect=[original, updated]),
+        ):
+            _, _, plan, first = pipe.start(original["id"])
+            first["values"] = {
+                x["id"]: dict(ja=x["text"], en="prior translation")
+                for x in plan["rows"]
+            }
+            first["decisions"] = {"old": "owner"}
+            first["review"] = "owner"
+            ed.atomic(pipe.files(original["id"])[1], first)
+            _, _, new, state = pipe.start(updated["id"])
+            reused = {x["text"] for x in new["rows"] if x["id"] in state["values"]}
+            self.assertEqual(reused, {"試験", "朝。", "昼。"})
+            self.assertEqual(state["review"], "machine")
+            self.assertNotIn("decisions", state)
+
+    def test_abstract_completes_contrasting_clauses(self):
+        r = article("<p>選ぶのではなく、</p><p>選ばれた。</p>")
+        plan = structure(r)
+        state = dict(
+            values={
+                x["id"]: dict(
+                    ja=x["text"],
+                    en=["Title", "They did not choose,", "they were chosen."][
+                        x["slot"]
+                    ],
+                )
+                for x in plan["rows"]
+            },
+            reviews={},
+        )
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(pipe, "STATE", Path(tmp)),
+            patch.object(
+                ed,
+                "infer",
+                return_value=dict(
+                    abstract=1, topic=[], question=[], points=[], conclusion=[]
+                ),
+            ),
+        ):
+            out = qa.extract_metadata(r, {"model": "local"}, plan, state, lambda: False)
+            self.assertEqual(out["abstract_slots"], [1, 2])
+            self.assertEqual(
+                out["summary_en"], "They did not choose, they were chosen."
+            )
+
     def test_reported_actions_and_specialties_are_not_invented(self):
-        self.assertIn("addition",codes("面白半分で質問した。","I asked with a mischievous grin."))
-        self.assertIn("addition",codes("心療内科を受診した。","I saw a psychiatrist."))
-        self.assertNotIn("addition",codes("面白半分で質問した。","I asked half for fun."))
+        self.assertIn(
+            "source_fact",
+            codes("面白半分で質問した。", "I asked with a mischievous grin."),
+        )
+        self.assertIn(
+            "source_fact", codes("心療内科を受診した。", "I saw a psychiatrist.")
+        )
+        self.assertNotIn(
+            "source_fact", codes("面白半分で質問した。", "I asked half for fun.")
+        )
+
+    def test_shopping_causative_does_not_reverse_agency(self):
+        source = "選ばされたのではなく、自分で選んでいる。"
+        self.assertIn(
+            "source_fact",
+            codes(source, "You aren't being chosen; you're choosing yourself."),
+        )
+        self.assertNotIn(
+            "source_fact",
+            codes(
+                source,
+                "You weren’t steered into choosing it. You chose it for yourself.",
+            ),
+        )
+
+    def test_real_cohort_counter_spellings_and_model_id_leak(self):
+        self.assertTrue(seg.same_quantities("第3フェーズ", "the third phase"))
+        self.assertTrue(
+            seg.same_quantities(
+                "月に1回、唯一無二の存在", "once a month, one of a kind"
+            )
+        )
+        self.assertTrue(seg.same_quantities("1億円", "100 million yen"))
+        self.assertFalse(seg.same_quantities("3件", "four cases"))
+        self.assertFalse(seg.same_quantities("5億円", "5 million yen"))
+        self.assertIn("source_fact", codes("と言われる。", "s7a67a0cc5819d8"))
+
+    def test_release_requires_a_second_model_and_every_current_span(self):
+        r = article("本文")
+        d = dict(
+            id=r["id"],
+            source_hash=r["source_hash"],
+            model="A",
+            review="machine",
+            issues=[],
+            segments=[dict(id="s1", en="text")],
+        )
+        d["quality_gate"] = dict(
+            version=pipe.VERSION,
+            evidence=qa.EVIDENCE_VERSION,
+            passed=True,
+            digest=qa.seal(d),
+        )
+        self.assertFalse(cert.publishable(r, d))
+        proof = dict(version=cert.VERSION, model="A", segments=1, digest=qa.seal(d))
+        d["quality_gate"]["independent"] = proof
+        self.assertFalse(cert.publishable(r, d))
+        proof["model"] = "B"
+        self.assertTrue(cert.publishable(r, d))
+        proof["segments"] = 0
+        self.assertFalse(cert.publishable(r, d))
+        proof["segments"] = 1
+        d["segments"][0]["en"] = "edited"
+        self.assertFalse(cert.publishable(r, d))
+
+    def test_truncated_repair_splits_only_requested_ids(self):
+        request = {
+            "targets": {"a": "one", "b": "two"},
+            "repair_only_these_defects": {"a": "x", "b": "y"},
+            "context": "same",
+        }
+        with patch.object(
+            ed,
+            "infer",
+            side_effect=[
+                ValueError("Model output reached its token limit"),
+                {"a": "A"},
+                {"b": "B"},
+            ],
+        ) as model:
+            self.assertEqual(
+                keyed("local", "fix", request, "targets", ed.TEXT, output=100),
+                {"a": "A", "b": "B"},
+            )
+            for call in model.call_args_list[1:]:
+                part = call.args[2]
+                self.assertEqual(
+                    set(part["targets"]), set(part["repair_only_these_defects"])
+                )
+                self.assertEqual(part["context"], "same")
 
     def test_date_order_amount_format_and_polarity(self):
         self.assertEqual(
