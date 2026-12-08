@@ -53,7 +53,7 @@ function paperEntry(r, lang) {
   const stats = ja
     ? `設計思想${r.commitments}項目 · 設計原則${r.principles}項目 · ADR ${r.adrs}件 · 各版 図${r.figures}点・表${r.tables}点`
     : `${r.commitments} commitments · ${r.principles} principles · ${r.adrs} ADRs · ${r.figures} figures and ${r.tables} tables per edition`;
-  return `<li class="paper-entry" id="${escape(r.id)}">
+  return `<li data-jinn-view="research" data-jinn-content="doi-${escape(r.doi)}" class="paper-entry" id="${escape(r.id)}">
 <p class="record-meta"><time datetime="${r.date}">${r.date}</time> · ${escape(r.repository)} · <strong>${kindOf(r,lang)}</strong> · v${escape(r.version)}</p>
 <h2><a href="${escape(doiLink(r))}">${escape(titleOf(r,lang))}</a></h2>
 <p lang="${ja?'en':'ja'}">${escape(ja?r.title:r.titleJa)}</p>
@@ -86,7 +86,7 @@ export function renderPublications(records, lang) {
     const author = {'@type':'Person', name:record.author};
     if (record.orcid) author.sameAs = 'https://orcid.org/' + record.orcid;
     const source = escape(record.repository);
-    entries.push(`<li><p class="record-meta"><time datetime="${record.date}">${record.date}</time> · ${source} · ${t(enKind,jaKind)}</p>
+    entries.push(`<li data-jinn-view="research" data-jinn-content="doi-${escape(record.doi)}"><p class="record-meta"><time datetime="${record.date}">${record.date}</time> · ${source} · ${t(enKind,jaKind)}</p>
 <h2><a href="${escape(doiUrl)}" lang="en">${escape(record.title)}</a></h2>
 <p>${escape(record.author)} <span class="record-doi">DOI ${escape(record.doi)}</span></p></li>`);
     return {'@type':type,'@id':doiUrl,url:doiUrl,name:record.title,datePublished:record.date,identifier:record.doi,author};

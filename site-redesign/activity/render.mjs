@@ -65,7 +65,7 @@ export function render(catalog, lang) {
     {'@type':'WebSite','@id':base+'#website',url:base,name:'Jinn Project',publisher:organization,inLanguage:['en','ja']},
     {'@type':'CollectionPage','@id':url+'#webpage',url,name:title,description,inLanguage:lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':url+'#p-'+p.id,name:p.name[lang],description:p.description[lang],url:p.url ? new URL(p.url[lang],base).href : url+'#p-'+p.id,creativeWorkStatus:catalog.statuses[p.status][lang],...(forProject(p).length ? {subjectOf:forProject(p).map(r=>paperSchema(r,lang))}:{}),...(p.thumbnail ? {thumbnailUrl:new URL(p.thumbnail,base).href}:{}),...(p.updatedAt ? {dateModified:p.updatedAt}:{})}}))}}
   ]};
-  const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  const head = `<meta name="jinn-path" content="${lang === 'ja' ? '/index-ja.html' : '/'}"><script defer src="assets/jinn-events.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}">
 <meta name="theme-color" content="#0c1011"><meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
