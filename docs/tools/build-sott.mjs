@@ -134,12 +134,12 @@ const L = {
     devA: ["Play Source of Thought", "All Jinn Project links"],
     more: [["Jinn Project", "All work"], ["ThoughtMap", "Research platform"], ["Source of Thought", "Card strategy game"], ["Stratagems Atlas", "Interactive publication"]],
     footTag: "Independent research, open systems and games built to make hidden structures visible.",
-    footNav: ["Jinn Project home", "Source of Thought", "ThoughtMap", "Support", "Legal disclosure"], footLabel: "Footer",
+    footNav: ["Jinn Project home", "Source of Thought", "ThoughtMap", "Support / Tips", "Legal disclosure"], footLabel: "Footer",
     copy: "© 2026 Jinn Project", motto: "Thought / Body / Material / System", top: "Back to top ↑", ext: " (opens in a new tab)",
   },
   ja: {
     lang: "ja", file: "index-ja.html", url: base + "sott/index-ja.html", alt: base + "sott/", locale: "ja_JP", altLocale: "en_US",
-    home: "../index-ja.html", homeTop: "../index-ja.html#projects", tm: "../research/thoughtmap/index-ja.html", sot: "../research/source-of-thought/index-ja.html", atlas: "../research/stratagems/", legal: "../legal/", support: "../support/index-ja.html",
+    home: "../index-ja.html", homeTop: "../index-ja.html#projects", tm: "../research/thoughtmap/index-ja.html", sot: "../research/source-of-thought/index-ja.html", atlas: "../research/stratagems/", legal: "../legal/", support: "../support/",
     title: "Source of Thought Tactics — 思想は、領土になる。 | Jinn Project",
     desc: "Source of Thought Tactics（SoTT）は、Jinn Projectが開発中のネットワーク戦術ゲームです。文学・哲学・科学の作品がユニットとなり、50ノードの盤面を奪い合います。",
     ogAlt: "Source of Thought Tactics — 50ノードのネットワーク盤面で戦う5対5の戦闘。",
@@ -248,7 +248,7 @@ const L = {
     devA: ["Source of Thoughtを遊ぶ", "Jinn Projectのリンク一覧"],
     more: [["Jinn Project", "作品一覧"], ["ThoughtMap", "研究基盤"], ["Source of Thought", "カード戦略ゲーム"], ["Stratagems Atlas", "インタラクティブ出版物"]],
     footTag: "見えない構造を見えるかたちにする、独立した研究・オープンなシステム・ゲーム。",
-    footNav: ["Jinn Project ホーム", "Source of Thought", "ThoughtMap", "サポート", "特定商取引法に基づく表記"], footLabel: "フッター",
+    footNav: ["Jinn Project ホーム", "Source of Thought", "ThoughtMap", "任意の支援（Tips）", "特定商取引法に基づく表記"], footLabel: "フッター",
     copy: "© 2026 Jinn Project", motto: "Thought / Body / Material / System", top: "ページの先頭へ ↑", ext: "（新しいタブで開きます）",
   },
 };
