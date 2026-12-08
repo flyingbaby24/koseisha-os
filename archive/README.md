@@ -32,6 +32,25 @@ noteのエクスポートZIPから、公式サイト内の文章・思想・研�
 下書き・パスワード付き・確認待ちの記事は、ID・題名を含めて `archive/` と `docs/` に一切書き出しません（テストで検証）。
 このリポジトリは公開されているため、非公開の情報は必ず `_archive_private` 側に置かれます。
 
+## ローカル管理画面
+
+Python 3.12以降（Tk付き）とNode.js 22以降を用意し、公式サイトのリポジトリで次を実行します。
+
+```sh
+python archive/tools/manage_import.py
+```
+
+1. **ZIPを選ぶ**で、Git管理外に保存したnoteの完全エクスポートを開きます。既存の除外済み `imports/` も使えます。画面に原本件数、WXRの状態、記事名と差分が表示されます。
+2. 無料で一般公開中で、本文・画像を転載できるとOwnerが確認した行を選び、**選択行を公開対象にする**を押します。一括確認済みなら**候補をすべて選択**を使えます。下書き・鍵付き・既知の制限付き記事は対象外です。選択は今回のZIPにだけ適用され、noteへの個別照会は発生しません。
+3. **差分と公開件数を確認**で掲載・取り下げ・画像差分を確認します。選択から外した記事と完全エクスポートから消えた記事は、この取り込みで取り下げます。詳細はZIPに隣接する `_archive_private/logs/` に保存されます。
+4. **インポート・生成・検証**で内容を確定します。既存のインポーターと公式サイト生成器を実行し、掲載ID、画像ハッシュ、検索・リンク、既存サイトの回帰を検証します。生成・検証失敗時はスナップショットから復元します。Staging配備と本番昇格は別操作です。
+
+## Jinn Analytics
+
+各ページの公開パスを公式サイト共通の `jinn-path` と `assets/jinn-events.js` で計測します。Archiveのテンプレートに独自のCloudflareビーコンは設置しません。共通トラッカーは本番ホストでのみ動作し、検索語は送信しません。
+
+取込後、Jinn-Analyticsのリポジトリで `python scripts/content-catalog.py --archive-only <公式サイトのチェックアウト>` を実行すると、受信側の許可リストとレポート用パスが更新されます。Owner承認後に受信側カタログを反映してから公式サイトを昇格します。
+
 ## 更新手順（新しいZIPを置くだけ）
 
 1. noteのエクスポートZIPを `D:\JinnProject\imports\` に置く（ファイル名は任意。最も新しいZIPを使います）。
@@ -60,7 +79,7 @@ WXRには `status`（publish / draft）しかなく、有料・メンバーシ�
 次のいずれかで確認できたものだけを公開します。確認できない記事は `quarantine/` に隔離され、公開されません。
 
 - **noteへの照会（既定）**: `https://note.com/api/v3/notes/{id}` を1記事ずつ（0.4秒間隔）確認し、公開中・無料・限定なしのものを `verified_on_note` とします。
-  結果は `_archive_private/note_access.json` に保存され、本文が変わらない限り再照会しません。応答の形が想定と違う場合は公開せず隔離します。
+  結果は `_archive_private/note_access.json` に保存され、同じZIPのpreviewとapplyでは確認済みの結果を再利用します。別のZIPでは公開状態を確認し直します。応答の形が想定と違う場合は公開せず隔離します。
 - **オーナーの判断**: `python archive/tools/note_import.py review approve <id>...`（公開する）／`review hold <id>...`（公開しない）／`review clear <id>...`。
 - **一括で公開扱い**: `--assume-public`。有料記事がないと分かっている場合だけ使ってください。`manifest.json` に `assumed_public` と記録されます。
 
@@ -69,7 +88,7 @@ WXRには `status`（publish / draft）しかなく、有料・メンバーシ�
 ### 判断が必要な差分
 
 - **エクスポートから消えた記事**: 自動では削除しません。報告だけ行い、公開を続けます。削除する場合は `--on-missing remove`。
-- **公開→下書き・限定などに変わった記事**: `apply` は何も変更せず終了コード2で止まります。`--on-unpublished withdraw`（取り下げる）か `--on-unpublished keep`（公開を続ける）を指定して再実行します。
+- **公開→下書き・限定などに変わった記事**: `apply` は何も変更せず終了コード2で止まります。`--on-unpublished withdraw`（取り下げる）を指定して再実行します。
 
 ### ロールバック
 
@@ -95,7 +114,6 @@ python archive/tools/note_import.py rollback --snapshot 20261208T020107Z
 
 - `canonical`: `"archive"`（既定。このアーカイブを正とする）または `"note"`（note側を正とし、記事ページのcanonicalをnoteのURLに向け、サイトマップから除外）。
 - `robots`: 記事を検索エンジンに載せない場合は `"noindex,follow"`。
-- `analytics.cloudflare_token`: 既存ページ（兵法三十六計アトラス）と同じCloudflare Web Analytics。空にすると計測しません。
 - `feed_items`、`search.shards`。
 
 ## 記事本文の扱い

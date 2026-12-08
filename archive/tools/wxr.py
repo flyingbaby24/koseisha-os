@@ -36,10 +36,9 @@ def safe_extract(zip_path: pathlib.Path, target: pathlib.Path) -> list[str]:
             if info.file_size > MAX_MEMBER:
                 raise ExportError(f"ZIP member too large: {info.filename!r}")
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if not (dest.exists() and dest.stat().st_size == info.file_size):
-                with archive.open(info) as src, dest.open("wb") as out:
-                    while block := src.read(1 << 20):
-                        out.write(block)
+            with archive.open(info) as src, dest.open("wb") as out:
+                while block := src.read(1 << 20):
+                    out.write(block)
             names.append(name)
     return names
 

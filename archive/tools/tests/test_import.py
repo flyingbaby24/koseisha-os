@@ -6,6 +6,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -151,6 +152,32 @@ class ImporterTest(unittest.TestCase):
         _, out = self.run_import("apply", "--assume-public")
         self.assertIn("unique IDs 4, duplicate IDs 1", out)
         self.assertEqual(json.loads((common.ARTICLES / "naaaaaa1.json").read_text(encoding="utf-8"))["title"], "公開記事 新")
+
+    def test_cached_access_is_scoped_to_the_reviewed_export(self):
+        item = {"id": "naaaaaa1", "post_password": "", "source_hash": "same", "zip_sha256": "next"}
+        cached = {"naaaaaa1": {"result": "public", "source_hash": "same", "zip_sha256": "previous"}}
+        self.assertFalse(note_import.decide_access(item, {}, cached, False)[0])
+        cached["naaaaaa1"]["zip_sha256"] = "next"
+        self.assertTrue(note_import.decide_access(item, {}, cached, False)[0])
+        cached["naaaaaa1"]["result"] = "restricted"
+        self.assertFalse(note_import.decide_access(item, {"naaaaaa1": "approved"}, cached, True)[0])
+
+    def test_incomplete_access_response_stays_private(self):
+        data = {"status": "published", "price": 0, "can_read": True}
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps({"data": data}).encode())):
+            self.assertEqual(note_import.verify_on_note("naaaaaa1")["result"], "unknown")
+
+    def test_owner_selection_is_limited_to_current_input(self):
+        # Exercise the same planning path used by the offline GUI.
+        path = self.export("a.zip", self.base())
+        private = common.private_dir(self.imports)
+        export = note_import.load_export(path, private)
+        choices = {"naaaaaa1": "approved", "nbbbbbb2": "hold"}
+        plan = note_import.build_plan(export, private, False, False, "withdraw", "remove", choices)
+        self.assertEqual([i["id"] for i in plan["public"]], ["naaaaaa1"])
+        self.assertFalse((private / "review.json").exists())
+        other = note_import.build_plan(export, private, False, False, "withdraw", "remove")
+        self.assertFalse(other["public"])
 
     def test_zip_slip_is_refused(self):
         path = self.imports / "evil.zip"

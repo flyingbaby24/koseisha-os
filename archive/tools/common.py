@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import contextlib
 import json
 import os
 import pathlib
@@ -75,3 +76,20 @@ def private_dir(imports: pathlib.Path) -> pathlib.Path:
     if OUT.resolve() in resolved.parents or resolved == OUT.resolve() or (REPO / "docs").resolve() in resolved.parents:
         raise SystemExit("The private directory must not live inside docs/.")
     return path
+
+
+@contextlib.contextmanager
+def import_lock():
+    """The OS releases this lock even when an importer is interrupted."""
+    with (REPO / ".archive-import.lock").open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise SystemExit("Another Knowledge Archive import is in progress.") from error
+        yield

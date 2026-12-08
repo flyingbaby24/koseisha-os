@@ -35,7 +35,7 @@ MOJIBAKE = re.compile(r"\ufffd|[\u0080-\u009f]|Ã[\u0080-\u00bf]|ã[\u0080-\u00b
 
 
 def now_stamp() -> str:
-    return dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 
 
 def find_zip(imports: pathlib.Path, explicit: str | None) -> pathlib.Path:
@@ -70,19 +70,18 @@ def verify_on_note(note_id: str, timeout: float = 20.0) -> dict:
         return {"result": "unknown", "reason": "unexpected_response", "checked_at": checked}
     facts = {key: data.get(key) for key in ("status", "price", "is_limited", "can_read", "is_membership_connected", "disable_comment", "type") if key in data}
     reasons = []
+    if (not isinstance(data.get("status"), str) or type(data.get("price")) is not int
+            or any(type(data.get(key)) is not bool for key in ("is_limited", "can_read", "is_membership_connected"))):
+        return {"result": "unknown", "reason": "incomplete_access_metadata", "facts": facts, "checked_at": checked}
     if data.get("status") not in ("published",):
         reasons.append(f"status={data.get('status')}")
-    if "price" not in data:
-        reasons.append("price_unknown")
-    elif data.get("price"):
+    if data["price"]:
         reasons.append(f"price={data.get('price')}")
     for flag in ("is_limited", "is_membership_connected", "is_trial"):
         if data.get(flag):
             reasons.append(flag)
     if data.get("can_read") is False:
         reasons.append("cannot_read")
-    if reasons == ["price_unknown"] or (reasons and all(r.startswith("status=None") for r in reasons)):
-        return {"result": "unknown", "reason": ",".join(reasons), "facts": facts, "checked_at": checked}
     return {"result": "restricted" if reasons else "public", "reason": ",".join(reasons), "facts": facts, "checked_at": checked}
 
 
@@ -93,14 +92,14 @@ def decide_access(item: dict, review: dict, access_cache: dict, assume_public: b
         return False, "held_by_owner"
     if item["post_password"]:
         return False, "password_protected"
-    if decision == "approved":
-        return True, "approved_by_owner"
     cached = access_cache.get(item["id"])
     if cached and cached.get("source_hash") == item["source_hash"]:
-        if cached["result"] == "public":
-            return True, "verified_on_note"
         if cached["result"] == "restricted":
             return False, "restricted_on_note:" + cached.get("reason", "")
+        if cached["result"] == "public" and cached.get("zip_sha256") == item["zip_sha256"] and decision != "approved":
+            return True, "verified_on_note"
+    if decision == "approved":
+        return True, "approved_by_owner"
     if assume_public:
         return True, "assumed_public"
     return False, "unverified"
@@ -117,22 +116,25 @@ def load_export(zip_path: pathlib.Path, private: pathlib.Path) -> dict:
         raise SystemExit("The ZIP has no XML export at its top level.")
     cfg = common.config()
     parsed = wxr.parse_export(xml_paths, cfg["timezone_offset_hours"])
-    assets_dir = raw_dir / "assets"
-    assets = {p.name: p for p in assets_dir.iterdir() if p.is_file()} if assets_dir.is_dir() else {}
+    assets = {name[7:]: raw_dir / name for name in names if name.startswith("assets/") and name.count("/") == 1}
     return {"zip": zip_path, "zip_sha256": zip_sha, "raw_dir": raw_dir, "parsed": parsed, "assets": assets}
 
 
-def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify: bool, on_unpublished: str, on_missing: str) -> dict:
+def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify: bool, on_unpublished: str, on_missing: str,
+               owner_choices: dict | None = None) -> dict:
     parsed = export["parsed"]
     all_items = parsed["items"]
     items, duplicates = wxr.dedupe(all_items)
     review = common.read_json(private / "review.json", {})
+    if owner_choices:
+        review.update(owner_choices)
     access_cache = common.read_json(private / "note_access.json", {})
     manifest = common.read_json(common.CONTENT / "manifest.json", {"schema": SCHEMA, "articles": {}})
     known = manifest.get("articles", {})
 
     for item in items:
         item["source_hash"] = common.sha256_bytes((item["title"] + "\n" + item["raw_html"]).encode("utf-8"))
+        item["zip_sha256"] = export["zip_sha256"]
 
     candidates = [i for i in items if i["status"] == "publish" and i["post_type"] == "post" and wxr.ID_PATTERN.match(i["id"])]
     candidate_ids = {i["id"] for i in candidates}
@@ -140,8 +142,9 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
 
     verify_log = {"checked": 0, "skipped": 0, "failed": 0}
     if verify:
-        pending = [i for i in candidates if review.get(i["id"]) not in ("approved", "hold")
-                   and access_cache.get(i["id"], {}).get("source_hash") != i["source_hash"]]
+        pending = [i for i in candidates if not i["post_password"] and review.get(i["id"]) not in ("approved", "hold")
+                   and (access_cache.get(i["id"], {}).get("zip_sha256") != export["zip_sha256"]
+                        or access_cache.get(i["id"], {}).get("result") not in ("public", "restricted"))]
         for index, item in enumerate(pending):
             result = verify_on_note(item["id"])
             if result["result"] == "unknown" and index == 0 and result["reason"].startswith("error:"):
@@ -149,6 +152,7 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
                 print(f"note.com is not reachable ({result['reason']}); skipping verification.", file=sys.stderr)
                 break
             result["source_hash"] = item["source_hash"]
+            result["zip_sha256"] = export["zip_sha256"]
             access_cache[item["id"]] = result
             verify_log["checked"] += 1
             if index % 25 == 24:
@@ -213,11 +217,17 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
 
     remove = set()
     blocking = []
+    if duplicates:
+        states = {}
+        for row in all_items:
+            states.setdefault(row["id"], set()).add((row["status"], row["post_type"], bool(row["post_password"])))
+        if any(len(values) > 1 for values in states.values()):
+            blocking.append("Duplicate records disagree about the publication state. Check the export before applying.")
     if unpublished:
         if on_unpublished == "withdraw":
             remove |= set(unpublished)
-        elif on_unpublished != "keep":
-            blocking.append(f"{len(unpublished)} published article(s) are no longer public in the export. Re-run with --on-unpublished withdraw or --on-unpublished keep.")
+        else:
+            blocking.append(f"{len(unpublished)} published article(s) are no longer public in the export. Re-run with --on-unpublished withdraw.")
     if missing and on_missing == "remove":
         remove |= set(missing)
 
@@ -324,7 +334,10 @@ def write_private_records(plan: dict, private: pathlib.Path, stamp: str, mode: s
         if target.exists():
             shutil.rmtree(target)
         for item in group:
-            common.write_json(target / f"{item['id']}.json", {k: v for k, v in item.items() if k != "clean"})
+            key = item["id"]
+            if not wxr.ID_PATTERN.fullmatch(key):
+                key = "invalid-" + common.sha256_bytes(key.encode("utf-8"))
+            common.write_json(target / f"{key}.json", {k: v for k, v in item.items() if k != "clean"})
     return report
 
 
@@ -396,7 +409,7 @@ def apply(plan: dict, private: pathlib.Path, stamp: str) -> None:
 
 
 def rollback(private: pathlib.Path, name: str | None) -> str:
-    snapshots = sorted(p for p in (private / "snapshots").glob("*") if (p / "meta.json").exists()) if (private / "snapshots").exists() else []
+    snapshots = sorted(p for p in (private / "snapshots").glob("*") if (p / "meta.json").exists() and not p.name.endswith("-rolled-back"))
     if not snapshots:
         raise SystemExit("No snapshot to roll back to.")
     folder = private / "snapshots" / name if name else snapshots[-1]
@@ -430,12 +443,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="with apply: report only (same as preview)")
     parser.add_argument("--no-verify", action="store_true", help="do not ask note.com whether each article is free and public")
     parser.add_argument("--assume-public", action="store_true", help="publish status=publish articles even when access could not be verified")
-    parser.add_argument("--on-unpublished", choices=["ask", "withdraw", "keep"], default="ask")
+    parser.add_argument("--on-unpublished", choices=["ask", "withdraw"], default="ask")
     parser.add_argument("--on-missing", choices=["keep", "remove"], default="keep")
     parser.add_argument("--snapshot", help="with rollback: snapshot name (default: latest)")
     parser.add_argument("--no-build", action="store_true")
     options = parser.parse_args(argv)
 
+    with common.import_lock():
+        return run(options, parser)
+
+
+def run(options: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     imports = common.imports_dir(options.imports_dir)
     private = common.private_dir(imports)
 

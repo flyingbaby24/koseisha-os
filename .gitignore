@@ -4,3 +4,7 @@ __pycache__/
 # note exports: original ZIPs, raw XML, drafts and import logs stay out of Git
 /imports/
 _archive_private/
+
+# Keep local imports and originals out of the archive branch.
+*.zip
+/.archive-import.lock

@@ -61,10 +61,6 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
     image = image or CFG["site_base"] + "assets/img/og-jinn-project.jpg"
     nav = "".join(f'<a href="{a}{href}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
         ("search/", T("検索", "Search")), ("topics/", T("テーマ", "Topics")), ("timeline/", T("年表", "Timeline")), ("map/", T("概念地図", "Atlas"))))
-    beacon = ""
-    token = CFG.get("analytics", {}).get("cloudflare_token")
-    if token:
-        beacon = f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"{E(token)}"}}'></script>\n"""
     tags = "".join(f'<script src="{a}assets/{name}" defer></script>\n' for name in ("archive.js",) + scripts)
     emit(rel, f"""<!doctype html>
 <html lang="ja"><head>
@@ -89,7 +85,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
 <p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}feed.xml">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a></p></div></footer>
-{tags}{beacon}</body></html>
+{tags}</body></html>
 """)
 
 

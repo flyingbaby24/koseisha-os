@@ -18,9 +18,6 @@
   "shards": 128,
   "text_chunk": 16
  },
- "analytics": {
-  "cloudflare_token": "7da53f8ef3544cf0967279ebd140ff89"
- },
  "imports_dir_default_windows": "D:\\JinnProject\\imports",
  "private_dir_name": "_archive_private",
  "access_policy": "verify"

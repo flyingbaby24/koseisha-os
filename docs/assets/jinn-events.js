@@ -1,0 +1,319 @@
+/* Jinn Analytics. Only public catalog IDs and bounded, aggregate interactions are collected. */
+(() => {
+  "use strict";
+  const endpoint = "https://jinn-analytics-events.pages.dev/v1/events";
+  const hosts = [
+    "www.jinn-project.com",
+    "portfolio.jinn-project.com",
+    "rights.jinn-project.com",
+    "store.jinn-project.com",
+  ];
+  if (
+    !hosts.includes(location.hostname) ||
+    navigator.globalPrivacyControl ||
+    navigator.doNotTrack === "1" ||
+    !crypto.randomUUID
+  )
+    return;
+  const host = location.hostname,
+    path =
+      document.querySelector('meta[name="jinn-path"]')?.content || "/[other]";
+  const uid = () => crypto.randomUUID(),
+    now = () => Math.floor(Date.now() / 1000);
+  function channel(raw) {
+    try {
+      const h = new URL(raw).hostname.toLowerCase();
+      if (h === host) return "サイト内";
+      if (hosts.includes(h)) return "サイト間移動";
+      if (
+        /(^|\.)(google\.[a-z.]+|bing\.com|yahoo\.[a-z.]+|duckduckgo\.com|baidu\.com)$/.test(
+          h,
+        )
+      )
+        return "検索エンジン";
+      if (
+        /(^|\.)(x\.com|t\.co|twitter\.com|instagram\.com|facebook\.com|youtube\.com|bsky\.app|reddit\.com)$/.test(
+          h,
+        )
+      )
+        return "SNS";
+      if (
+        /(^|\.)(chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com)$/.test(
+          h,
+        )
+      )
+        return "AIサービス";
+      return "外部サイト";
+    } catch {
+      return "参照元不明";
+    }
+  }
+  function safeRef(raw) {
+    try {
+      const u = new URL(raw),
+        h = u.hostname
+          .toLowerCase()
+          .replace(/^www\.(?!jinn-project\.com$)/, "");
+      if (h === host && host !== "store.jinn-project.com") {
+        try {
+          const prev = JSON.parse(
+            sessionStorage.getItem("jinn.previous") || "null",
+          );
+          if (
+            prev &&
+            now() - prev.at < 1200 &&
+            [u.pathname, u.pathname.replace(/index\.html$/, "")].includes(
+              prev.path,
+            )
+          )
+            return h + prev.path;
+        } catch {}
+      }
+      if (hosts.includes(h)) return h;
+      if (
+        [
+          "google.com",
+          "google.co.jp",
+          "bing.com",
+          "search.yahoo.co.jp",
+          "duckduckgo.com",
+          "baidu.com",
+          "x.com",
+          "t.co",
+          "twitter.com",
+          "instagram.com",
+          "facebook.com",
+          "youtube.com",
+          "bsky.app",
+          "reddit.com",
+          "chatgpt.com",
+          "perplexity.ai",
+          "claude.ai",
+          "gemini.google.com",
+          "zenodo.org",
+          "doi.org",
+          "github.com",
+        ].includes(h)
+      )
+        return h;
+    } catch {}
+    return channel(raw);
+  }
+  const referrer = safeRef(document.referrer);
+  if (path !== "/[other]" && host !== "store.jinn-project.com")
+    try {
+      sessionStorage.setItem(
+        "jinn.previous",
+        JSON.stringify({ path, at: now() }),
+      );
+    } catch {}
+  function send(kind, content = "", seconds = 0, id = uid()) {
+    const shop = host === "store.jinn-project.com";
+    const route = location.pathname.replace(/\/$/, "") || "/";
+    if (
+      shop &&
+      !["/", "/products/insole", "/products/zero-flat-insole"].includes(route)
+    )
+      return;
+    const body = JSON.stringify({
+      kind,
+      content,
+      path: shop ? route : path,
+      seconds,
+      id,
+      time: now(),
+      referrer,
+    });
+    fetch(endpoint, {
+      method: "POST",
+      body,
+      headers: { "Content-Type": "text/plain" },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+    }).catch(() => {});
+  }
+  function session() {
+    if (
+      host === "store.jinn-project.com" &&
+      !["/", "/products/insole", "/products/zero-flat-insole"].includes(
+        location.pathname.replace(/\/$/, "") || "/",
+      )
+    )
+      return;
+    try {
+      const key = "jinn.session.v1",
+        n = now();
+      let s = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (!s || n - s.start >= 1800 || n - s.last >= 1200) {
+        s = { start: n, last: n, id: uid() };
+        send("session", "", 0, s.id);
+      }
+      s.last = n;
+      sessionStorage.setItem(key, JSON.stringify(s));
+    } catch {}
+  }
+  function current() {
+    return document.querySelector('meta[name="jinn-content"]')?.content || "";
+  }
+  session();
+  send("page_view", current());
+  let shopRoute = location.pathname;
+  addEventListener("jinn-store-route", () => {
+    if (location.pathname !== shopRoute) {
+      shopRoute = location.pathname;
+      session();
+      send("page_view");
+    }
+  });
+  if (host.startsWith("rights.")) send("rights");
+  if (path.includes("/exhibition")) send("exhibition");
+  let activeAt = performance.now(),
+    lastInput = now();
+  for (const type of ["pointerdown", "keydown", "scroll"])
+    addEventListener(
+      type,
+      () => {
+        lastInput = now();
+      },
+      { passive: true },
+    );
+  function active() {
+    const t = performance.now(),
+      s = Math.floor((t - activeAt) / 1000);
+    activeAt = t;
+    if (!document.hidden && now() - lastInput < 60 && s > 0) {
+      session();
+      send("active", current(), Math.min(30, s));
+    }
+  }
+  setInterval(active, 30000);
+  document.addEventListener("visibilitychange", () => {
+    activeAt = performance.now();
+  });
+  let lastSearch = 0;
+  function search() {
+    if (now() - lastSearch >= 3) {
+      lastSearch = now();
+      send("search");
+    }
+  }
+  document.addEventListener("submit", (e) => {
+    if (e.target.querySelector('input[type="search"],[name="q"]')) search();
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.matches('input[type="search"],#search')) search();
+  });
+  document.addEventListener(
+    "click",
+    (e) => {
+      const b = e.target.closest?.("[data-id]");
+      if (b?.dataset.id && b.dataset.action === "play")
+        send("select", b.dataset.id);
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      let u;
+      try {
+        u = new URL(a.href);
+      } catch {
+        return;
+      }
+      if (!/^https?:$/.test(u.protocol)) return;
+      const id =
+        a.closest("[data-jinn-content]")?.dataset.jinnContent || current();
+      const kind =
+        a.hasAttribute("download") || /\.(pdf|zip|epub)$/i.test(u.pathname)
+          ? "download"
+          : u.hostname === "doi.org"
+            ? "doi"
+            : /(^|\.)zenodo\.org$/.test(u.hostname)
+              ? "research_external"
+              : hosts.includes(u.hostname) && u.hostname !== host
+                ? "site_transfer"
+                : u.hostname === host
+                  ? "internal_click"
+                  : "external_click";
+      send(kind, id);
+    },
+    { capture: true },
+  );
+  const media = new WeakMap();
+  function flush(m) {
+    const st = media.get(m);
+    if (!st?.on) return;
+    const n = performance.now(),
+      s = Math.floor((n - st.at) / 1000);
+    if (s > 0) {
+      send(st.type + "_time", st.id, Math.min(s, 60));
+      st.at = n;
+    }
+  }
+  document.addEventListener(
+    "playing",
+    (e) => {
+      const m = e.target;
+      if (!m.matches?.("audio,video")) return;
+      const id = m.dataset.jinnContent || current();
+      if (!id) return;
+      let st = media.get(m);
+      if (!st || st.id !== id || st.done) {
+        st = { id, type: m.tagName === "AUDIO" ? "music" : "video" };
+        media.set(m, st);
+        send(st.type + "_start", id);
+      }
+      st.on = true;
+      st.at = performance.now();
+    },
+    true,
+  );
+  for (const type of ["pause", "waiting", "seeking", "ended"]) {
+    document.addEventListener(
+      type,
+      (e) => {
+        const m = e.target,
+          st = media.get(m);
+        if (!st) return;
+        flush(m);
+        st.on = false;
+        if (type === "ended" && !st.done) {
+          send(st.type + "_complete", st.id);
+          st.done = true;
+        }
+      },
+      true,
+    );
+  }
+  setInterval(
+    () => document.querySelectorAll("audio,video").forEach(flush),
+    15000,
+  );
+  let observed = new WeakSet();
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting || observed.has(e.target)) continue;
+      observed.add(e.target);
+      const d = e.target.dataset;
+      send(d.jinnView, d.jinnContent || "");
+      observer.unobserve(e.target);
+    }
+  });
+  function watch() {
+    for (const n of document.querySelectorAll("[data-jinn-view]"))
+      if (!observed.has(n)) observer.observe(n);
+  }
+  watch();
+  new MutationObserver(watch).observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
+  addEventListener("jinn-content-view", (e) => {
+    const d = e.detail;
+    if (
+      d &&
+      ["select", "exhibition", "lyrics", "research", "page_view"].includes(
+        d.kind,
+      )
+    )
+      send(d.kind, d.id || "");
+  });
+})();
