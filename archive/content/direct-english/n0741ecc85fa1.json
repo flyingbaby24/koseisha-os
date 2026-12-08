@@ -1,0 +1,375 @@
+{
+ "source_hash": "1c0b920e97b26f901cba26d1babf407cd05272d1f52f98d35a877210fba92791",
+ "recipe": "389e972f5317bc0fa68a0b7f1ef5c1da6eda753165581960e020e5736a3c2a80",
+ "model": "qwen3.6:35b-a3b",
+ "reviewer": "gemma4:12b-it-qat",
+ "units": {
+  "1e92c66deadc3cf2-1": {
+   "en": "If You Can Put Out Enough Work for People to Get Tired of It, Try Doing It First",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "飽きられるほど出せるなら、まず出してみろ",
+    "target_quote": "If You Can Put Out Enough Work for People to Get Tired of It, Try Doing It First",
+    "reason": "命令形でまずやってみろと迫る原題。飽きる主体は受け手。",
+    "reviewer": "Codex"
+   }
+  },
+  "f3859f2f7daa8a04-1": {
+   "en": "⟦0⟧If you post every day, people will get tired of your work.⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「毎日投稿すると飽きられる。」",
+    "target_quote": "“If you post every day, people will get tired of your work.”",
+    "reason": "引用内の主張は作者自身の退屈ではなく受け手の飽き。",
+    "reviewer": "Codex"
+   }
+  },
+  "546079078df540f1-1": {
+   "en": "It's an opinion I've been seeing a lot lately.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "最近よく見る意見だ。",
+    "target_quote": "It's an opinion I've been seeing a lot lately.",
+    "reason": "最近よく見る意見としての時点・頻度。",
+    "reviewer": "Codex"
+   }
+  },
+  "3f7d34786b07d95f-1": {
+   "en": "Sure, people will get bored if you show them the same sort of thing over and over.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "確かに、同じようなものを大量に見せられれば、人は飽きるだろう。",
+    "target_quote": "Sure, people will get bored if you show them the same sort of thing over and over.",
+    "reason": "確かに、同種の作品を大量に見せられる受け手という視点を維持。",
+    "reviewer": "Codex"
+   }
+  },
+  "480758b9ddbb06c5-1": {
+   "en": "But before that, there's one question I have.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "でも、その前に一つ疑問がある。",
+    "target_quote": "But before that, there's one question I have.",
+    "reason": "先に一つ疑問がある。",
+    "reviewer": "Codex"
+   }
+  },
+  "7790e8455fff9064-1": {
+   "en": "⟦0⟧Can you really produce that much?⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "本当にそこまで出せるのか？",
+    "target_quote": "Can you really produce that much?",
+    "reason": "本当にそれほど出せるかという問いと強調。",
+    "reviewer": "Codex"
+   }
+  },
+  "d62029f797ae0dd7-1": {
+   "en": "⟦0⟧ work a day.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "毎日1作品。",
+    "target_quote": "1 work a day.",
+    "reason": "数字の1と断片のリズムを保持。",
+    "reviewer": "Codex"
+   }
+  },
+  "262a33864361898d-1": {
+   "en": "It sounds easy.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "簡単そうに聞こえる。",
+    "target_quote": "It sounds easy.",
+    "reason": "簡単そうに聞こえるという評価。",
+    "reviewer": "Codex"
+   }
+  },
+  "def5f7258ba93484-1": {
+   "en": "But if you continue for ⟦0⟧ year, it's ⟦1⟧ works.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "しかし1年間続ければ365作品。",
+    "target_quote": "But if you continue for 1 year, it's 365 works.",
+    "reason": "1年間と365作品の対応。",
+    "reviewer": "Codex"
+   }
+  },
+  "31293192683cc1a2-1": {
+   "en": "If you continue for ⟦0⟧ years, it's ⟦1⟧ works.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "10年間続ければ3650作品だ。",
+    "target_quote": "If you continue for 10 years, it's 3650 works.",
+    "reason": "10年と3650作品の対応。",
+    "reviewer": "Codex"
+   }
+  },
+  "5762f729d35f6f60-1": {
+   "en": "How many people can keep coming up with ⟦0⟧ ideas, perspectives, questions, and ways of expressing them?",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "3650個の発想、視点、問い、表現を生み出し続けられる人が、一体どれだけいるのだろう。",
+    "target_quote": "How many people can keep coming up with 3650 ideas, perspectives, questions, and ways of expressing them?",
+    "reason": "四つの列挙項目と3650を保持、Questionsの不自然な大文字を修正。",
+    "reviewer": "Codex"
+   }
+  },
+  "facdf8e7c0d481e1-1": {
+   "en": "Easy because it’s ⟦0⟧?",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "AIだから楽？",
+    "target_quote": "Easy because it’s AI?",
+    "reason": "短い問いかけとAIの表記を保持。",
+    "reviewer": "Codex"
+   }
+  },
+  "ff5cc45199e81ce0-1": {
+   "en": "It’s true that creative tools have become easier to use.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "制作ツールが便利になったことは事実だ。",
+    "target_quote": "It’s true that creative tools have become easier to use.",
+    "reason": "制作ツールが便利になったという事実の確認。",
+    "reviewer": "Codex"
+   }
+  },
+  "d1edd942408a4649-1": {
+   "en": "But what the tools can work out for you is how to express something, not ⟦0⟧what to create⟦1⟧.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "しかし、ツールが考えてくれるのは表現方法であって、「何を創るか」ではない。",
+    "target_quote": "But what the tools can work out for you is how to express something, not “what to create”.",
+    "reason": "方法と創作対象を区別し、「何を創るか」だけを引用。",
+    "reviewer": "Codex"
+   }
+  },
+  "9376b1ae8852c178-1": {
+   "en": "Creation begins with finding a theme.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "創作とは、テーマを見つけることから始まる。",
+    "target_quote": "Creation begins with finding a theme.",
+    "reason": "テーマを見つけることから始まる順序。",
+    "reviewer": "Codex"
+   }
+  },
+  "53e4667fa1f309dd-1": {
+   "en": "Love, cheering someone on, heartbreak.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "恋愛、応援、失恋。",
+    "target_quote": "Love, cheering someone on, heartbreak.",
+    "reason": "「応援」を恋愛、失恋と並ぶ創作テーマとして訳す。",
+    "reviewer": "Codex"
+   }
+  },
+  "5295191ab5b9ffdb-1": {
+   "en": "If those are your only themes, sooner or later you’ll run out.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "それだけなら、いずれ尽きる。",
+    "target_quote": "If those are your only themes, sooner or later you’ll run out.",
+    "reason": "列挙したテーマだけならいずれ尽きるという限定。",
+    "reviewer": "Codex"
+   }
+  },
+  "68456ed232f0cf28-1": {
+   "en": "Society, history, culture, science, philosophy, nature, everyday life, language, watching people…",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "社会、歴史、文化、科学、哲学、自然、日常、言葉、人間観察……。",
+    "target_quote": "Society, history, culture, science, philosophy, nature, everyday life, language, watching people…",
+    "reason": "原文の九項目と余韻を維持。",
+    "reviewer": "Codex"
+   }
+  },
+  "fb985ab07a59b8f5-1": {
+   "en": "Isn’t finding a fresh angle in all of that, day after day, what creation really is?",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "そこから毎日新しい切り口を見つけ続けることこそ、本当の創作ではないだろうか。",
+    "target_quote": "Isn’t finding a fresh angle in all of that, day after day, what creation really is?",
+    "reason": "「そこから」の指示先は直前の主題群で、結びは問い。",
+    "reviewer": "Codex"
+   }
+  },
+  "8efb5dcc1fe61b3f-1": {
+   "en": "So here’s what I think.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "だから私は思う。",
+    "target_quote": "So here’s what I think.",
+    "reason": "次の提起へ続く本人の声。",
+    "reviewer": "Codex"
+   }
+  },
+  "a816dc05f3f68d82-1": {
+   "en": "I wonder if the worry that ⟦0⟧people will get tired of my work⟦1⟧ is one only people who can produce that much work get to have.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「飽きられる」という心配は、飽きられるほど生み出せる人だけが持てる悩みなのではないか。",
+    "target_quote": "I wonder if the worry that “people will get tired of my work” is one only people who can produce that much work get to have.",
+    "reason": "「だけ」と反語の極性を修復し、誰の悩みであるかを明示。",
+    "reviewer": "Codex"
+   }
+  },
+  "719bbb773425384f-1": {
+   "en": "Most people get bored with what they’re doing before anyone else gets bored with it.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "多くの人は飽きられる前に、自分が飽きる。",
+    "target_quote": "Most people get bored with what they’re doing before anyone else gets bored with it.",
+    "reason": "「自分が飽きる」の自分は主語。目的語として訳さない。",
+    "reviewer": "Codex"
+   }
+  },
+  "8486166b0d61844a-1": {
+   "en": "They run out of material.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "ネタが尽きる。",
+    "target_quote": "They run out of material.",
+    "reason": "ネタが尽きる。",
+    "reviewer": "Codex"
+   }
+  },
+  "e934fadb06109d84-1": {
+   "en": "They stop thinking.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "考えることをやめる。",
+    "target_quote": "They stop thinking.",
+    "reason": "考えることをやめる。",
+    "reviewer": "Codex"
+   }
+  },
+  "2eed9081bb7b9dfb-1": {
+   "en": "So what I think is valuable",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "だから価値があるのは、",
+    "target_quote": "So what I think is valuable",
+    "reason": "24〜26を一つの対比として読み、最後の「思う」を同じ文の主節に置く。",
+    "reviewer": "Codex"
+   }
+  },
+  "081efa15692d5813-1": {
+   "en": "isn’t ⟦0⟧work that people never tire of⟦1⟧,",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "飽きられない作品ではなく、",
+    "target_quote": "isn’t work that people never tire of,",
+    "reason": "強調範囲を否定される作品そのものに合わせる。",
+    "reviewer": "Codex"
+   }
+  },
+  "a973e9fc46b32904-1": {
+   "en": "but ⟦0⟧the creativity to keep making work until people could tire of it⟦1⟧.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "飽きられるほど創り続けられる創造力なのだと思う。",
+    "target_quote": "but the creativity to keep making work until people could tire of it.",
+    "reason": "肯定側で強調されるのは創り続けられる創造力。",
+    "reviewer": "Codex"
+   }
+  },
+  "31a52f78560003b6-1": {
+   "en": "If you think ⟦0⟧people will get tired of my work if I post every day⟦1⟧,",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "もし「毎日投稿すると飽きられる」と思うなら、",
+    "target_quote": "If you think “people will get tired of my work if I post every day”,",
+    "reason": "仮定の引用を維持し二重引用を解消。",
+    "reviewer": "Codex"
+   }
+  },
+  "4bf4a662c5e9ed61-1": {
+   "en": "I have one answer.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "私の答えは一つだ。",
+    "target_quote": "I have one answer.",
+    "reason": "答えが一つであることを自然な英語に。",
+    "reviewer": "Codex"
+   }
+  },
+  "1feadf94d16e0e41-1": {
+   "en": "⟦0⟧⟦1⟧If you can put out enough work for people to get tired of it, try doing it first.⟦2⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「飽きられるほど出せるものなら、まず出してみろ。」",
+    "target_quote": "“If you can put out enough work for people to get tired of it, try doing it first.”",
+    "reason": "原題に戻る直接引用。原文の改行をまたぐstrongの開始位置も保持。",
+    "reviewer": "Codex"
+   }
+  },
+  "3d677703ab6a5a6f-1": {
+   "en": "And",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "そして、",
+    "target_quote": "And",
+    "reason": "直後の太字の結びにつながる接続詞。",
+    "reviewer": "Codex"
+   }
+  },
+  "8734c1ec5c364a97-1": {
+   "en": "⟦0⟧if you can see the value in producing enough work for people to tire of it, instead of fearing that they will, you’ll be freer to create.⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "飽きられることを恐れるよりも、飽きられるほど生み出せることに価値を見出した方が、創作はもっと自由になる。",
+    "target_quote": "if you can see the value in producing enough work for people to tire of it, instead of fearing that they will, you’ll be freer to create.",
+    "reason": "比較対象は恐れることと価値を見出すこと。自由になるのは創作。",
+    "reviewer": "Codex"
+   }
+  }
+ },
+ "whole": {
+  "verdict": "faithful",
+  "windows": [
+   {
+    "verdict": "faithful",
+    "reason": "32区間の原文・英訳を通読。投稿への批判を引用する導入、量の具体例、創作テーマ、受け手と作り手の飽きの対比、命令形、最後の価値判断を照合した。"
+   }
+  ]
+ },
+ "editorial": {
+  "reviewer": "Codex",
+  "conclusion": "32区間の原文・英訳を通読。投稿への批判を引用する導入、量の具体例、創作テーマ、受け手と作り手の飽きの対比、命令形、最後の価値判断を照合した。",
+  "unit_digest": "fd1f0e662e8c0818edf6e7ed6e91545eced94a223cd3728f641c401c749e24bc"
+ },
+ "digest": "7bc75ac9527e47b61aa9afdfd160fd9cc9da223ca74466669dcd8a9345eb8530"
+}

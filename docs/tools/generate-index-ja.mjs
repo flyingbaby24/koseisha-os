@@ -26,6 +26,8 @@ for (const file of pages) {
   const original = fs.readFileSync(target,'utf8');
   const html = file.includes('/') ? sitePage(file,original) : original;
   if (html !== original) fs.writeFileSync(target,html);
+  // The formatted view shares its original article's canonical URL and alternates.
+  if (/^archive\/articles\/n[0-9a-f]+\/formatted\/index\.html$/.test(file)) continue;
   if (file.includes('post-template') || /name="robots"[^>]*noindex/.test(html)) continue;
   const {url, alternates} = routes(file,html);
   if (!url.startsWith('https://www.jinn-project.com/')) continue; // canonical points off-site (e.g. an archive article whose primary copy is on note)

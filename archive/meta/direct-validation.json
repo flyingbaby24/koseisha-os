@@ -1,0 +1,11 @@
+{
+ "recipe": "original-semantic-blocks-v1",
+ "translator": "qwen3.6:35b-a3b",
+ "reviewer": "gemma4:12b-it-qat",
+ "independent_holdout": false,
+ "defects": 12,
+ "detected": 3,
+ "controls": 16,
+ "false_major": 0,
+ "reference": "31 purposively sampled historical flags; 3 inconclusive; no independent random holdout"
+}

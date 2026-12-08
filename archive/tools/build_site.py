@@ -21,6 +21,7 @@ from email.utils import format_datetime
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import edition_pages
+import edition_tracks
 import common  # noqa: E402
 from analyze import analyze, norm  # noqa: E402
 from sanitize import MEDIA_SCHEME, html_to_text  # noqa: E402
@@ -245,6 +246,9 @@ def main(argv: list[str] | None = None) -> int:
         record = common.read_json(common.ARTICLES / f"{note_id}.json")
         if record is None:
             raise SystemExit(f"manifest lists {note_id} but its article file is missing")
+        approved = manifest["articles"][note_id]
+        if record["id"] != note_id or any(record.get(k) != approved.get(k) for k in ("source_hash","access_basis")):
+            raise SystemExit(f"public manifest mismatch for {note_id}")
         record["text"] = html_to_text(record["html"])
         articles.append(record)
     articles.sort(key=lambda r: (r["published"], r["id"]))
@@ -270,6 +274,10 @@ def main(argv: list[str] | None = None) -> int:
         } for r in articles}}, compact=False)
 
     selected_editions = edition_pages.load(articles)
+    policy = common.read_json(edition_pages.editions.POLICY, {"literary":[]})
+    extracts = common.read_json(edition_tracks.SELECTION, {})
+    progress = {}
+    pending_english = common.read_json(common.META / "edition-english-state.json", {})
 
     # ---------- articles
     for position, r in enumerate(articles):
@@ -358,8 +366,15 @@ def main(argv: list[str] | None = None) -> int:
 {f'<p class="ka-chips"><span class="ka-label">{T("概念", "Concepts")}</span>{chips(c_list, a, "map")}</p>' if c_list else ""}</section>
 {related}{works}{prev_next}</aside>"""
         extra_head = ""
+        prior = pending_english.get(nid, {})
+        english = selected_editions[nid]["review"] if nid in selected_editions else (
+            prior["status"] if prior.get("hash") == r["source_hash"] else "pending")
+        progress[nid], track_links, extract = edition_tracks.render_article(
+            sys.modules[__name__], r, analysis, taxonomy, english, policy, extracts, nid in selected_editions)
+        body = body.replace("</header>", track_links + "</header>", 1)
+        body = body.replace('<aside class="ka-after">', '<aside class="ka-after">' + extract, 1)
         if nid in selected_editions:
-            body = body.replace("</header>", edition_pages.versions(nid, a) + "</header>", 1)
+            body = body.replace("</header>", edition_pages.versions(nid, a, False) + "</header>", 1)
             extra_head = edition_pages.alternates(nid, base_url())
             ld["workTranslation"] = {"@type": "Article", "@id": base_url() + f"en/articles/{nid}/", "inLanguage": "en"}
         page(f"articles/{nid}/index.html", f'{r["title"]} · Jinn Project Knowledge Archive', excerpt(r["text"]) or r["title"], body,
@@ -367,6 +382,7 @@ def main(argv: list[str] | None = None) -> int:
              head=extra_head + f'<meta property="article:published_time" content="{E(r["published_local"])}"><meta property="article:modified_time" content="{E(r["modified_local"])}">\n')
 
     # ---------- topics
+    emit_json("data/edition-progress.json", progress)
     topic_members = {tid: [r for r in newest if any(t["id"] == tid for t in analysis["topics"][r["id"]])] for tid in topics}
     unclassified = [r for r in newest if not analysis["topics"][r["id"]]]
     cards = "".join(f'<li><a href="{t["id"]}/"><strong>{T(E(t["ja"]), E(t["en"]))}</strong><span class="ka-meta">{len(topic_members[t["id"]])} {T("記事", "articles")}</span></a></li>' for t in taxonomy["topics"])

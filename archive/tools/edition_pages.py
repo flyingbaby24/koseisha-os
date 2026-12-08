@@ -7,6 +7,8 @@ from email.utils import format_datetime
 from urllib.parse import quote
 import common
 import editions
+import edition_tracks as tracks
+import edition_direct as direct
 from edition_certify import publishable
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -19,21 +21,67 @@ REVIEW = {
 
 def load(records):
     selected = {}
+    receipts = common.read_json(common.META / "edition-english-receipts.json", {})
     for r in records:
         try:
+            candidate = direct.published(r)
+            if candidate:
+                selected[r["id"]] = {
+                    "direct": candidate,
+                    "en": [candidate["title"]]
+                    + [x["en"] for x in candidate["segments"][1:]],
+                    "metadata": {"summary_en": ""},
+                    "review": candidate["state"],
+                }
+                continue
             d = common.read_json(editions.EDITIONS / (r["id"] + ".json"))
-            if publishable(r, d) and not editions.checks(r, d):
+            if (
+                d
+                and d.get("source_hash") == r["source_hash"]
+                and receipts.get(r["id"]) == english_digest(d)
+            ):
+                selected[r["id"]] = d
+            elif publishable(r, d) and not editions.checks(r, d):
                 selected[r["id"]] = d
         except (ValueError, KeyError, TypeError, IndexError):
             logging.warning("Skipping invalid derived edition %s", r["id"])
     return selected
 
 
-def versions(nid, root):
+def english_digest(d):
+    # The published English body, attribution, approval and parallel source are bound independently.
+    return editions.digest(
+        [
+            d["id"],
+            d["source_hash"],
+            d["en"],
+            d["model"],
+            d["review"],
+            d["literary"],
+            d["notes"],
+            d["glossary"],
+            d["metadata"]["summary_en"],
+            {
+                k: d["metadata"][k]
+                for k in ("topic", "question", "points", "conclusion")
+            },
+            [(s["id"], s["source"], s["en"]) for s in d["segments"]],
+            d["quality_gate"]["independent"],
+            d["quality_gate"].get("editorial_reviewer"),
+        ]
+    )
+
+
+def versions(nid, root, polished=True):
+    edit = (
+        f'<a class="ka-chip" lang="ja" href="{root}articles/{nid}/edited/">日本語整理版</a>'
+        if polished
+        else ""
+    )
     return (
         f'<nav class="ka-chips ka-versions" aria-label="Article editions">'
         f'<a class="ka-chip" lang="ja" href="{root}articles/{nid}/">日本語原文</a>'
-        f'<a class="ka-chip" lang="ja" href="{root}articles/{nid}/edited/">日本語整理版</a>'
+        f"{edit}"
         f'<a class="ka-chip" lang="en" href="{root}en/articles/{nid}/">English Translation</a>'
         f'<a class="ka-chip" href="{root}en/articles/{nid}/#parallel">日英対照 / Parallel text</a></nav>'
     )
@@ -69,7 +117,6 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
         for e in graph["edges"]
         if all(
             by_id.get(e[k], {}).get("source_hash") == e[k + "_hash"]
-            and e[k] in selected
             for k in ("source", "target")
         )
     ]
@@ -97,11 +144,47 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
         meta = d["metadata"]
         url = base + f"articles/{nid}/"
         english.append(dict(r, title=d["en"][0], text="\n".join(d["en"][1:])))
+        if "direct" in d:
+            entry = d["direct"]
+            paired = "".join(
+                f'<div id="{E(s["id"])}"><p lang="ja">{E(s["source"])}</p><p lang="en">{E(s["en"])}</p></div>'
+                for s in entry["segments"]
+            )
+            body = entry["markup"].replace(
+                'src="archive-media:', 'src="../../../media/'
+            )
+            description = entry["title"]
+            note = (
+                "Source compared by AI editor · author review pending"
+                if d["review"] == "quality"
+                else REVIEW[d["review"]][1]
+            )
+            _, polished = tracks.checked_polish(r)
+            b.page(
+                f"en/articles/{nid}/index.html",
+                entry["title"],
+                description,
+                f'<article class="ka-article"><header><h1>{E(entry["title"])}</h1><p>AI-assisted translation · {E(note)}</p></header>{versions(nid, "../../../", polished is not None)}<div class="ka-body" id="article-body">{body}</div><details id="parallel"><summary>日英対照 / Parallel text</summary><div class="ka-parallel">{paired}</div></details></article>',
+                lang="en",
+                og_type="article",
+                head=alternates(nid, base),
+                ld={
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "headline": entry["title"],
+                    "inLanguage": "en",
+                    "translationOfWork": {"@id": url},
+                },
+            )
+            continue
         for lang, rel in (
             ("en", f"en/articles/{nid}/"),
             ("ja", f"articles/{nid}/edited/"),
         ):
             is_en = lang == "en"
+            _, ja = tracks.checked_polish(r)
+            if not is_en and (ja is None or ja != d.get("ja")):
+                continue
             title = d[lang][0]
             desc = meta["summary_" + lang]
             intro = (
@@ -149,7 +232,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             terms = " · ".join(E(v if is_en else k) for k, v in d["glossary"].items())
             public = f'''<article class="ka-article"><header><p class="ka-meta">{intro} · {noted}</p><h1>{E(title)}</h1>
 <p>{E(b.CFG["author"]["name"])} · <time datetime="{E(r["published"])}">{r["published"][:10]}</time></p></header>
-{versions(nid, "../../../")}<section><h2>{"Abstract" if is_en else "要旨"}</h2><p>{E(desc)}</p></section>
+{versions(nid, "../../../", ja is not None)}<section><h2>{"Abstract" if is_en else "要旨"}</h2><p>{E(desc)}</p></section>
 <div id="article-body" class="ka-body" lang="{lang}">{editions.body(r, d[lang], "../../../", lang, literary=d["literary"])}</div>{notes}
 <details><summary>{"Reading notes" if is_en else "論旨を読む"}</summary>{outline}<p>{terms}</p></details>{compare}
 <p><a href="../../../en/glossary/">概念辞典 / Concept dictionary</a> · <a href="../../../en/guide/">思想系列 / Reading guide</a> · <a href="{E(r["source_url"])}">note</a></p></article>'''
@@ -238,7 +321,11 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             nid = e[side]
             slot = e[side + "_slot"]
             passage = editions.segments(by_id[nid])[2][slot]
-            guide += f'<blockquote lang="ja">{E(passage)}</blockquote><a href="../../articles/{nid}/#:~:text={quote(passage[:65], safe="")}">原文箇所</a> · <a href="../articles/{nid}/">{E(selected[nid]["en"][0])}</a>'
+            guide += f'<blockquote lang="ja">{E(passage)}</blockquote><a href="../../articles/{nid}/#:~:text={quote(passage[:65], safe="")}">原文箇所</a>'
+            if nid in selected:
+                guide += (
+                    f' · <a href="../articles/{nid}/">{E(selected[nid]["en"][0])}</a>'
+                )
         guide += "</section>"
     collection("guide/", "Reading guide", guide)
     policy = common.read_json(common.CONTENT / "edition-glossary.json", {})

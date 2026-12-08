@@ -1,0 +1,509 @@
+"""Direct original-to-English generation and evidence-bound segment review."""
+
+import argparse
+import re
+from collections import Counter
+
+import common
+import editions as ed
+import edition_source as src
+import edition_segments as seg
+
+PRIVATE = ed.CACHE / "direct"
+RELEASE = common.CONTENT / "direct-english"
+RECIPE = "original-semantic-blocks-v1"
+MODEL = "qwen3.6:35b-a3b"
+REVIEWER = "gemma4:12b-it-qat"
+GOOD = {"semantic", "owner"}
+VERDICTS = ["faithful", "minor", "major", "uncertain"]
+REVIEW_SCHEMA = ed.shape(
+    dict(
+        verdict={"type": "string", "enum": VERDICTS},
+        source_quote=ed.TEXT,
+        target_quote=ed.TEXT,
+        reason=ed.TEXT,
+    )
+)
+
+
+def visible(markup):
+    return "".join(v for k, v, _ in src.SourceHTML(markup).tokens if k == "text")
+
+
+def prepare(r):
+    kind = seg.genre(r, common.read_json(ed.POLICY))
+    terms = ed.glossary(r)
+    # Atlas topic labels are contextual hints. A common noun such as 問い is not
+    # obliged to take the capitalized plural form used in a navigation label.
+    names = common.read_json(common.META / "edition-names.json", {})
+    fixed = {name: forms[0] for name, forms in names.items() if name in terms and forms}
+    rows, stream = src.units(r, kind, fixed)
+    recipe = ed.digest([RECIPE, MODEL, REVIEWER, kind, terms, fixed])
+    return kind, rows, stream, recipe
+
+
+def accept_shape(row, en):
+    markup = src.restore(row, en)
+    text = visible(markup)
+    if (
+        not text.strip()
+        or seg.JP.search(text)
+        or re.search(r"(?<!\w)s[0-9a-f]{14}(?!\w)", text)
+    ):
+        raise ValueError("Empty, untranslated text or internal segment ID")
+    if Counter(re.findall(r"\d+", row["source"])) != Counter(re.findall(r"\d+", text)):
+        raise ValueError("Numeric inventory changed")
+    return text
+
+
+def groups(rows, limit=6, chars=1300):
+    group = []
+    size = 0
+    for row in rows:
+        if group and (len(group) >= limit or size + len(row["source"]) > chars):
+            yield group
+            group = []
+            size = 0
+        group.append(row)
+        size += len(row["source"])
+    if group:
+        yield group
+
+
+def evidence_ok(verdict, source, target):
+    return (
+        verdict.get("verdict") in VERDICTS
+        and bool(verdict.get("source_quote"))
+        and verdict["source_quote"] in source
+        and bool(verdict.get("target_quote"))
+        and verdict["target_quote"] in target
+    )
+
+
+def status(path):
+    data = common.read_json(path, {})
+    return Counter(v["state"] for v in data.get("units", {}).values())
+
+
+def release(r, rows, stream, state):
+    if (
+        state.get("source_hash") != r["source_hash"]
+        or state.get("whole", {}).get("verdict") != "faithful"
+        or not state["whole"].get("windows")
+    ):
+        return None
+    if set(state["units"]) != {x["id"] for x in rows}:
+        return None
+    candidates = {}
+    for row in rows:
+        unit = state["units"][row["id"]]
+        text = accept_shape(row, unit["en"])
+        if (
+            unit.get("state") not in GOOD
+            or unit.get("review", {}).get("verdict") not in {"faithful", "minor"}
+            or not evidence_ok(unit["review"], row["source"], text)
+        ):
+            return None
+        candidates[row["id"]] = src.restore(row, unit["en"])
+    title = visible(candidates[rows[0]["id"]])
+    body = "".join(v if k == "html" else candidates[v] for k, v in stream[1:])
+    review = (
+        "owner"
+        if all(x["state"] == "owner" for x in state["units"].values())
+        else ("quality" if state.get("editorial") else "machine")
+    )
+    return dict(
+        title=title,
+        markup=body,
+        segments=[
+            dict(id=x["id"], source=x["source"], en=visible(candidates[x["id"]]))
+            for x in rows
+        ],
+        state=review,
+    )
+
+
+def qualified():
+    scores = common.read_json(common.META / "direct-validation.json", {})
+    # This calibrated route can be updated after a new labelled comparison.
+    # Treat abstentions on known defects as missed. Use a separately sampled corpus.
+    return (
+        scores.get("recipe") == RECIPE
+        and scores.get("translator") == MODEL
+        and scores.get("reviewer") == REVIEWER
+        and scores.get("independent_holdout") is True
+        and scores.get("defects", 0) >= 10
+        and scores.get("controls", 0) >= 10
+        and scores["detected"] / scores["defects"] >= 0.9
+        and scores["false_major"] / scores["controls"] <= 0.1
+    )
+
+
+def reviewed(data):
+    proof = data.get("editorial", {})
+    return bool(
+        proof.get("reviewer")
+        and proof.get("conclusion")
+        and proof.get("unit_digest") == ed.digest(data["units"])
+    )
+
+
+def save_release(nid, state):
+    public = dict(state)
+    public["units"] = {
+        sid: {k: u[k] for k in ("en", "state", "review")}
+        for sid, u in state["units"].items()
+    }
+    if reviewed(state):
+        public["editorial"] = dict(
+            state["editorial"], unit_digest=ed.digest(public["units"])
+        )
+    public["digest"] = ed.digest(public)
+    ed.atomic(RELEASE / (nid + ".json"), public)
+
+
+def editorial(nid, reviewer, decisions, conclusion):
+    """Import an independent source comparison bound to each exact proposed translation."""
+    r = ed.article(nid)
+    kind, rows, stream, recipe = prepare(r)
+    path = PRIVATE / (nid + ".json")
+    state = common.read_json(path)
+    if (
+        state["recipe"] != recipe
+        or state["source_hash"] != r["source_hash"]
+        or not reviewer
+        or not conclusion.strip()
+    ):
+        raise ValueError("Editorial source mismatch")
+    if set(decisions) != {x["id"] for x in rows}:
+        raise ValueError("Incomplete article comparison")
+    for row in rows:
+        u = state["units"][row["id"]]
+        d = decisions[row["id"]]
+        if (
+            d["source"] != row["source"]
+            or u.get("en") != d["previous"]
+            or not d["reason"].strip()
+        ):
+            raise ValueError("Editorial evidence mismatch")
+        text = accept_shape(row, d["en"])
+        if d["en"] != d["previous"]:
+            u.setdefault("history", []).append("fixed")
+        if u.get("review"):
+            u["model_review"] = u["review"]
+        u.update(
+            en=d["en"],
+            state="semantic",
+            issue="",
+            review=dict(
+                verdict="faithful",
+                source_quote=row["source"],
+                target_quote=text,
+                reason=d["reason"],
+                reviewer=reviewer,
+            ),
+        )
+    state["whole"] = dict(
+        verdict="faithful", windows=[dict(verdict="faithful", reason=conclusion)]
+    )
+    state["editorial"] = dict(
+        reviewer=reviewer, conclusion=conclusion, unit_digest=ed.digest(state["units"])
+    )
+    if not release(r, rows, stream, state):
+        raise ValueError("Editorial release failed")
+    ed.atomic(path, state)
+    save_release(nid, state)
+
+
+def published(r):
+    data = common.read_json(RELEASE / (r["id"] + ".json"))
+    if not data or data.get("source_hash") != r["source_hash"]:
+        return None
+    _, rows, stream, recipe = prepare(r)
+    if (
+        data.get("recipe") != recipe
+        or data.get("reviewer") != REVIEWER
+        or data.get("model") != MODEL
+        or data.get("digest")
+        != ed.digest({k: v for k, v in data.items() if k != "digest"})
+    ):
+        return None
+    if not (
+        reviewed(data)
+        or qualified()
+        or all(u.get("state") == "owner" for u in data["units"].values())
+    ):
+        return None
+    return release(r, rows, stream, data)
+
+
+def run(nid, stop=lambda: False, retry=False):
+    r = ed.article(nid)
+    kind, rows, stream, recipe = prepare(r)
+    path = PRIVATE / (nid + ".json")
+    state = common.read_json(path, {})
+    if state.get("recipe") != recipe or state.get("source_hash") != r["source_hash"]:
+        state = dict(
+            source_hash=r["source_hash"],
+            recipe=recipe,
+            model=MODEL,
+            reviewer=REVIEWER,
+            units={x["id"]: dict(state="pending") for x in rows},
+        )
+    units = state["units"]
+
+    def save():
+        ed.atomic(path, state)
+
+    def halted():
+        if stop():
+            raise InterruptedError("中断しました")
+
+    def context(group):
+        ids = {x["id"] for x in group}
+        indices = {
+            j
+            for i, x in enumerate(rows)
+            if x["id"] in ids
+            for j in (i - 1, i + 1)
+            if 0 <= j < len(rows)
+        }
+        return dict(
+            title=r["title"],
+            genre=kind,
+            policy=seg.GENRES[kind],
+            outline=[h["text"] for h in r.get("headings", [])][:25],
+            neighbours=[rows[j]["source"][:500] for j in sorted(indices)],
+            glossary=ed.glossary(r),
+        )
+
+    for group in groups(
+        [
+            x
+            for x in rows
+            if units[x["id"]]["state"] == "pending"
+            or (retry and units[x["id"]]["state"] == "review")
+        ]
+    ):
+        halted()
+        req = {
+            x["id"]: dict(
+                original=x["source"],
+                template=x["protected"],
+                markers=[
+                    v["value"] if not v["html"] else "original inline boundary"
+                    for v in x["locks"]
+                ],
+                repair=units[x["id"]].get("issue", ""),
+            )
+            for x in group
+        }
+        error = "missing response"
+        try:
+            out = ed.infer(
+                MODEL,
+                "Translate the original Japanese directly into English. Return just the English text for each key. Use the template placeholders exactly once for the corresponding original words or inline boundaries, in natural English order. Do not repeat their expansions or invent nouns. Neighbours are context only. Preserve force and quoted speech.",
+                dict(**context(group), passages=req),
+                ed.shape({k: ed.TEXT for k in req}),
+                context=8192,
+                output=2500,
+            )
+        except (ValueError, OSError, KeyError) as ex:
+            out = {}
+            error = str(ex)
+        for x in group:
+            sid = x["id"]
+            u = units[sid]
+            previous = u.get("en")
+            if sid not in out:
+                u.update(state="review", issue=error)
+                continue
+            aligned = src.align(x, out[sid])
+            u.update(en=aligned, state="fixed" if previous else "translated")
+            u.setdefault("history", []).append(u["state"])
+            try:
+                accept_shape(x, aligned)
+                u.update(state="structure", issue="")
+            except ValueError as ex:
+                u.update(state="review", issue=str(ex))
+            u["history"].append(u["state"])
+        state.pop("whole", None)
+        save()
+    for group in groups([x for x in rows if units[x["id"]]["state"] == "structure"]):
+        halted()
+        frame = {
+            x["id"]: dict(
+                source=x["source"], translation=accept_shape(x, units[x["id"]]["en"])
+            )
+            for x in group
+        }
+        try:
+            out = ed.infer(
+                REVIEWER,
+                "Compare each complete semantic unit with its original. Treat word choice and grammatical reordering as minor or faithful. A changed claim, attribution, negation, omitted condition or repeated line is major. Mark unresolved ambiguity uncertain. Quote exact substrings of the designated source and target.",
+                dict(**context(group), pairs=frame),
+                ed.shape({k: REVIEW_SCHEMA for k in frame}),
+                context=8192,
+                output=2300,
+            )
+        except (ValueError, OSError, KeyError):
+            out = {}
+        for sid, pair in frame.items():
+            verdict = out.get(sid, {})
+            good = evidence_ok(
+                verdict, pair["source"], pair["translation"]
+            ) and verdict["verdict"] in {"faithful", "minor"}
+            units[sid].update(
+                state="semantic" if good else "review",
+                review=verdict,
+                issue=""
+                if good
+                else verdict.get("reason", "Missing grounded comparison"),
+            )
+            units[sid].setdefault("history", []).append(units[sid]["state"])
+        save()
+    if all(u["state"] in GOOD for u in units.values()) and "whole" not in state:
+        # Contiguous bounded windows preserve coverage for large articles, with a shared passage at seams.
+        decisions = []
+        previous = []
+        for group in groups(rows, limit=10, chars=1600):
+            halted()
+            frame = [
+                dict(source=x["source"], en=accept_shape(x, units[x["id"]]["en"]))
+                for x in previous + group
+            ]
+            previous = group[-1:]
+            v = ed.infer(
+                REVIEWER,
+                "Check the ordered article passages together for drift between lines, speaker changes, duplicated or borrowed meaning, lost qualifications and argument continuity. Minor surface variation is faithful. If uncertain, give uncertain. Give a reason.",
+                dict(title=r["title"], genre=kind, passages=frame),
+                ed.shape(
+                    dict(
+                        verdict={
+                            "type": "string",
+                            "enum": ["faithful", "major", "uncertain"],
+                        },
+                        reason=ed.TEXT,
+                    )
+                ),
+                context=8192,
+                output=500,
+            )
+            decisions.append(v)
+        if len(decisions) > 1 and all(d["verdict"] == "faithful" for d in decisions):
+            outline = [
+                dict(
+                    first=g[0]["source"],
+                    last=g[-1]["source"],
+                    first_en=accept_shape(g[0], units[g[0]["id"]]["en"]),
+                    last_en=accept_shape(g[-1], units[g[-1]["id"]]["en"]),
+                    review=d["reason"],
+                )
+                for g, d in zip(groups(rows, limit=10, chars=1600), decisions)
+            ]
+            # If the cross-window account cannot fit, leave it for independent review.
+            if sum(len(str(x)) for x in outline) > 8500:
+                decisions.append(
+                    dict(
+                        verdict="uncertain",
+                        reason="Article-level review requires a longer context",
+                    )
+                )
+            else:
+                decisions.append(
+                    ed.infer(
+                        REVIEWER,
+                        "Compare the movement of the argument across the ordered windows, including opening, changes of stance and conclusion. Mark uncertain when the evidence is insufficient.",
+                        dict(title=r["title"], windows=outline),
+                        ed.shape(
+                            dict(
+                                verdict={
+                                    "type": "string",
+                                    "enum": ["faithful", "major", "uncertain"],
+                                },
+                                reason=ed.TEXT,
+                            )
+                        ),
+                        context=8192,
+                        output=500,
+                    )
+                )
+        state["whole"] = dict(
+            verdict="faithful"
+            if all(d["verdict"] == "faithful" for d in decisions)
+            else "uncertain",
+            windows=decisions,
+        )
+        save()
+    if release(r, rows, stream, state):
+        if (
+            reviewed(state)
+            or qualified()
+            or all(u["state"] == "owner" for u in units.values())
+        ):
+            save_release(nid, state)
+        return "semantic"
+    return "review"
+
+
+def batch(ids, stop=lambda: False, retry=False):
+    results = {}
+    for nid in ids:
+        if stop():
+            break
+        try:
+            results[nid] = run(nid, stop, retry)
+        except InterruptedError:
+            break
+        except (ValueError, KeyError, OSError, TypeError) as ex:
+            results[nid] = "review"
+            ed.atomic(PRIVATE / (nid + ".error.json"), dict(error=str(ex)))
+        if results[nid] in {"review", "semantic"}:
+            path = common.META / "edition-english-state.json"
+            index = common.read_json(path, {})
+            index[nid] = dict(
+                hash=ed.article(nid)["source_hash"],
+                status="review" if results[nid] == "review" else "semantic",
+            )
+            ed.atomic(path, index)
+        print(nid, results[nid], flush=True)
+    return results
+
+
+def correct(nid, sid, candidate, expected, owner=False):
+    r = ed.article(nid)
+    _, rows, _, recipe = prepare(r)
+    row = next(x for x in rows if x["id"] == sid)
+    path = PRIVATE / (nid + ".json")
+    state = common.read_json(path)
+    if (
+        state["source_hash"] != r["source_hash"]
+        or state["recipe"] != recipe
+        or ed.digest(state["units"][sid]) != expected
+    ):
+        raise ValueError("原本または候補が更新されました。開き直してください")
+    accept_shape(row, candidate)
+    u = state["units"][sid]
+    if owner:
+        if candidate != u.get("en") or u["state"] != "semantic":
+            raise ValueError("表示中の意味検証済みの訳が対象です")
+        u["state"] = "owner"
+    else:
+        u.update(en=candidate, state="structure", issue="")
+        u.pop("review", None)
+        u.setdefault("history", []).append("fixed")
+    state.pop("whole", None)
+    u.setdefault("history", []).append(u["state"])
+    ed.atomic(path, state)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ids", nargs="+")
+    parser.add_argument("--retry", action="store_true")
+    args = parser.parse_args()
+    from edition_gui import ensure_ollama
+
+    ensure_ollama()
+    with common.import_lock():
+        batch(args.ids, retry=args.retry)

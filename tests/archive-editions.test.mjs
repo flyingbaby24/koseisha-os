@@ -7,13 +7,15 @@ const out = path.resolve('docs/archive');
 const read = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8');
 const content = path.resolve('archive/content');
 const manifest = JSON.parse(read(content, 'manifest.json')).articles;
-const ids = fs.existsSync(path.join(content, 'editions'))
+const legacyIds = fs.existsSync(path.join(content, 'editions'))
   ? fs.readdirSync(path.join(content, 'editions')).map(file => path.basename(file, '.json')).sort() : [];
+const progress = JSON.parse(read(out,'data/edition-progress.json'));
+const ids = Object.keys(progress).filter(id=>['quality','machine','owner'].includes(progress[id].stages.english)).sort();
 
 test('derivative URLs resolve only to matching published sources and identify their version', () => {
   const folders = fs.existsSync(path.join(out, 'en/articles')) ? fs.readdirSync(path.join(out,'en/articles')).sort() : [];
   assert.deepEqual(folders, ids);
-  for (const id of ids) {
+  for (const id of legacyIds) {
     const d = JSON.parse(read(content, 'editions/'+id+'.json'));
     assert.equal(d.source_hash, manifest[id].source_hash, id);
     assert.equal(d.quality_gate.passed,true);
@@ -41,13 +43,22 @@ test('derivative URLs resolve only to matching published sources and identify th
   }
 });
 
-test('originals without qualifying derivatives stay accessible without alternate edition links', () => {
+test('each independent edition follows its published status and formatted views preserve the original canonical', () => {
   const published = new Set(ids);
   for (const id of Object.keys(manifest)) {
     const original = read(out,'articles/'+id+'/index.html');
+    const state=progress[id].stages;
+    assert.equal(progress[id].hash,manifest[id].source_hash);
+    assert.deepEqual(Object.keys(state).sort(),['concepts','english','layout','polish','relations','summary']);
+    if(state.layout==='structure'){
+      const layout=read(out,'articles/'+id+'/formatted/index.html');
+      assert.match(layout,/aria-label="目次"/);
+      assert.ok(layout.includes('rel="canonical" href="https://www.jinn-project.com/archive/articles/'+id+'/"'));
+      assert.match(original,/href="formatted\/"/);
+    }
+    assert.equal(fs.existsSync(path.join(out,'articles',id,'edited','index.html')),['machine','quality','owner'].includes(state.polish),id);
     if (published.has(id)) continue;
     assert.ok(!original.includes('/en/articles/'+id+'/'),id);
-    assert.ok(!fs.existsSync(path.join(out,'articles',id,'edited','index.html')),id);
     assert.ok(!fs.existsSync(path.join(out,'en','articles',id,'index.html')),id);
   }
 });

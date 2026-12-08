@@ -1,0 +1,364 @@
+{
+ "source_hash": "dd5639b33d2a45e3d53b74e03f4df5f17f625d9abc7d0e1a1aa8b531205e8c15",
+ "recipe": "bdee2cd35835254e16e8e5d98e39aeb15673b41bcd33f01527bd9f5d77cdfc79",
+ "model": "qwen3.6:35b-a3b",
+ "reviewer": "gemma4:12b-it-qat",
+ "units": {
+  "7072739ae41134f7-1": {
+   "en": "Live Music Culture and ⟦0⟧-Style Algorithmic Chart Culture Play on Fundamentally the Same Field",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "ライブ文化とTikTok的アルゴリズムチャート文化は、本質的に同じ土俵にいる",
+    "target_quote": "Live Music Culture and TikTok-Style Algorithmic Chart Culture Play on Fundamentally the Same Field",
+    "reason": "同じ土俵とTikTok的という限定",
+    "reviewer": "Codex"
+   }
+  },
+  "245bde0c97de4a87-1": {
+   "en": "I’ve been thinking about this a lot lately.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "最近よく思う。",
+    "target_quote": "I’ve been thinking about this a lot lately.",
+    "reason": "作者の最近の所感",
+    "reviewer": "Codex"
+   }
+  },
+  "cd02bdcebcaffb3b-1": {
+   "en": "Some people present live music culture as an alternative to ⟦0⟧-style algorithmic chart culture.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "ライブ文化を、TikTok的なアルゴリズムチャート文化への対抗軸として語る人がいる。",
+    "target_quote": "Some people present live music culture as an alternative to TikTok-style algorithmic chart culture.",
+    "reason": "人々が提示する対立の位置づけ",
+    "reviewer": "Codex"
+   }
+  },
+  "b0a669b83eff3fe1-1": {
+   "en": "⟦0⟧It’s not about the numbers.⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「数字ではない」",
+    "target_quote": "“It’s not about the numbers.”",
+    "reason": "引用の否定",
+    "reviewer": "Codex"
+   }
+  },
+  "cd1ca82ef1645796-1": {
+   "en": "⟦0⟧The live experience is the real thing.⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「生の体験こそ本物」",
+    "target_quote": "“The live experience is the real thing.”",
+    "reason": "経験の真正さを主張する引用",
+    "reviewer": "Codex"
+   }
+  },
+  "051fbcd312f67112-1": {
+   "en": "⟦0⟧The energy in the room is what music is all about.⟦1⟧",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "「現場の熱気が音楽の本質」",
+    "target_quote": "“The energy in the room is what music is all about.”",
+    "reason": "会場の熱気への言及",
+    "reviewer": "Codex"
+   }
+  },
+  "53c9cf2d36b05005-1": {
+   "en": "That’s the kind of thing people say.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "そういう言説だ。",
+    "target_quote": "That’s the kind of thing people say.",
+    "reason": "先行する言説のまとめ",
+    "reviewer": "Codex"
+   }
+  },
+  "5bd1b14d24a9503c-1": {
+   "en": "But if you think about it, do the two really stand in opposition?",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "けれど、よく考えると本当に対抗軸になっているのだろうか。",
+    "target_quote": "But if you think about it, do the two really stand in opposition?",
+    "reason": "対抗軸かという問い",
+    "reviewer": "Codex"
+   }
+  },
+  "402dbe8bcfd763fb-1": {
+   "en": "To me, the two seem to be playing on much the same field.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "私はむしろ、この二つは本質的にかなり近い土俵にいるように見える。",
+    "target_quote": "To me, the two seem to be playing on much the same field.",
+    "reason": "作者への帰属と推量",
+    "reviewer": "Codex"
+   }
+  },
+  "5081eedc985bbc50-1": {
+   "en": "What ⟦0⟧-style chart culture values is the intensity of the moment.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "TikTok的チャート文化が重視するのは、瞬間の熱量だ。",
+    "target_quote": "What TikTok-style chart culture values is the intensity of the moment.",
+    "reason": "瞬間の熱量という対象",
+    "reviewer": "Codex"
+   }
+  },
+  "b1edf6ccc476609d-1": {
+   "en": "How many plays a song gets right out of the gate.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "初速の再生数。",
+    "target_quote": "How many plays a song gets right out of the gate.",
+    "reason": "初速の再生数",
+    "reviewer": "Codex"
+   }
+  },
+  "2d9b07060f720d22-1": {
+   "en": "Buzz.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "バズ。",
+    "target_quote": "Buzz.",
+    "reason": "短い列挙のバズ",
+    "reviewer": "Codex"
+   }
+  },
+  "2dc8d0d072c7971d-1": {
+   "en": "How many people react at once.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "同時に反応する人数。",
+    "target_quote": "How many people react at once.",
+    "reason": "人数と同時性",
+    "reviewer": "Codex"
+   }
+  },
+  "caad51154776ce88-1": {
+   "en": "How much you can shift the mood in that instant.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "その瞬間にどれだけ空気を動かせるか。",
+    "target_quote": "How much you can shift the mood in that instant.",
+    "reason": "その場の空気という比喩",
+    "reviewer": "Codex"
+   }
+  },
+  "6c7a83ffca55e8b3-1": {
+   "en": "Live music culture, too, places value on the energy of the moment.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "一方でライブ文化もまた、その場の熱量を価値にしている。",
+    "target_quote": "Live music culture, too, places value on the energy of the moment.",
+    "reason": "ライブ側の価値との比較",
+    "reviewer": "Codex"
+   }
+  },
+  "2652e02804a64a05-1": {
+   "en": "The feeling of being one crowd.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "会場の一体感。",
+    "target_quote": "The feeling of being one crowd.",
+    "reason": "会場の一体感",
+    "reviewer": "Codex"
+   }
+  },
+  "a164fffb6e4150a5-1": {
+   "en": "Hands going up at the same time.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "同じタイミングで手を上げること。",
+    "target_quote": "Hands going up at the same time.",
+    "reason": "動作の同時性",
+    "reviewer": "Codex"
+   }
+  },
+  "4019d26e03680424-1": {
+   "en": "Bodies swaying to the same beat.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "同じビートで身体が揺れること。",
+    "target_quote": "Bodies swaying to the same beat.",
+    "reason": "同じビートと身体",
+    "reviewer": "Codex"
+   }
+  },
+  "e416f28d32ed15d5-1": {
+   "en": "The medium is different. What’s happening is much the same.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "媒体が違うだけで、やっていることはかなり近い。",
+    "target_quote": "The medium is different. What’s happening is much the same.",
+    "reason": "媒体と動作の区別",
+    "reviewer": "Codex"
+   }
+  },
+  "006eb94cdc181580-1": {
+   "en": "In one case people synchronize in digital space, in the other in physical space.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "片方はデジタル空間で同期し、もう片方は物理空間で同期している。",
+    "target_quote": "In one case people synchronize in digital space, in the other in physical space.",
+    "reason": "物理・デジタル空間での同期",
+    "reviewer": "Codex"
+   }
+  },
+  "5e21c209adbc24b1-1": {
+   "en": "In other words, both compete on ⟦0⟧the intensity people share in a moment⟦1⟧.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "つまりどちらも「瞬間の共有熱量」で勝負している。",
+    "target_quote": "In other words, both compete on “the intensity people share in a moment”.",
+    "reason": "引用内の共有熱量",
+    "reviewer": "Codex"
+   }
+  },
+  "e74c1ac44bbb3b77-1": {
+   "en": "Seen that way, might live music culture simply be another field with the same structure, instead of an alternative to algorithmic culture?",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "この意味で、ライブ文化はアルゴリズム文化の対抗軸ではなく、同型の別フィールドにすぎないのではないか。",
+    "target_quote": "Seen that way, might live music culture simply be another field with the same structure, instead of an alternative to algorithmic culture?",
+    "reason": "断定になっていた修辞疑問を修復",
+    "reviewer": "Codex"
+   }
+  },
+  "73f499b8d4c5d3f3-1": {
+   "en": "Try to stand out here and you still end up competing on the same terms.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "ここでユニークさを出そうとしても、結局は同じ評価軸の中で競合しているだけだ。",
+    "target_quote": "Try to stand out here and you still end up competing on the same terms.",
+    "reason": "同じ評価軸内での競合",
+    "reviewer": "Codex"
+   }
+  },
+  "8899eb89d9eb1cfc-1": {
+   "en": "The only difference is whether you measure the intensity in numbers or by the feeling in the room.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "熱量を数で測るか、空気で測るかの違いしかない。",
+    "target_quote": "The only difference is whether you measure the intensity in numbers or by the feeling in the room.",
+    "reason": "数と空気による測定",
+    "reviewer": "Codex"
+   }
+  },
+  "5621c28132a0e489-1": {
+   "en": "And as long as the two share that field, they’ll ultimately converge on the side that’s easier to make visible and easier to spread.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "そして同じ土俵にいる以上、最終的にはより可視化されやすく、より拡散しやすい側に統合されていく。",
+    "target_quote": "And as long as the two share that field, they’ll ultimately converge on the side that’s easier to make visible and easier to spread.",
+    "reason": "二つの比較条件と統合の方向",
+    "reviewer": "Codex"
+   }
+  },
+  "85a57319b08edf4e-1": {
+   "en": "In other words, the algorithm swallows it up.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "つまりアルゴリズムに飲み込まれる。",
+    "target_quote": "In other words, the algorithm swallows it up.",
+    "reason": "飲み込まれる比喩",
+    "reviewer": "Codex"
+   }
+  },
+  "b1a1a7d6f96d4f2d-1": {
+   "en": "To create a genuinely different measure of value, you have to make something that lasts beyond the moment of shared intensity.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "本当に別の価値軸を作るなら、瞬間の共有熱量ではなく、時間を越えて残るものを作らなければならない。",
+    "target_quote": "To create a genuinely different measure of value, you have to make something that lasts beyond the moment of shared intensity.",
+    "reason": "時間を越えて残る条件",
+    "reviewer": "Codex"
+   }
+  },
+  "c3902f8e5040d23d-1": {
+   "en": "Lyrics you keep coming back to.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "何度も戻ってくる歌詞。",
+    "target_quote": "Lyrics you keep coming back to.",
+    "reason": "戻ってくる読者と歌詞",
+    "reviewer": "Codex"
+   }
+  },
+  "675e6b65f330c2a5-1": {
+   "en": "Music that fills one person’s heart.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "一人の心を埋める音楽。",
+    "target_quote": "Music that fills one person’s heart.",
+    "reason": "一人という範囲",
+    "reviewer": "Codex"
+   }
+  },
+  "7c36c04c0f0ba68a-1": {
+   "en": "Something that settles there, beyond what numbers can measure.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "数では測れない沈殿。",
+    "target_quote": "Something that settles there, beyond what numbers can measure.",
+    "reason": "沈殿の比喩と数で測れない点",
+    "reviewer": "Codex"
+   }
+  },
+  "465b43b5a1d8763a-1": {
+   "en": "I wonder if that’s where a third measure of value lies, distinct from both live music culture and chart culture.",
+   "state": "semantic",
+   "review": {
+    "verdict": "faithful",
+    "source_quote": "そこにこそ、ライブ文化ともチャート文化とも違う第三の軸があるのではないかと思う。",
+    "target_quote": "I wonder if that’s where a third measure of value lies, distinct from both live music culture and chart culture.",
+    "reason": "第三の軸という本人の仮説",
+    "reviewer": "Codex"
+   }
+  }
+ },
+ "whole": {
+  "verdict": "faithful",
+  "windows": [
+   {
+    "verdict": "faithful",
+    "reason": "引用されたライブ擁護の声と著者の疑問を区別。同期・瞬間の熱量・二つの計測手段・時間を越える第三の価値軸の順に31区間を照合した。"
+   }
+  ]
+ },
+ "editorial": {
+  "reviewer": "Codex",
+  "conclusion": "引用されたライブ擁護の声と著者の疑問を区別。同期・瞬間の熱量・二つの計測手段・時間を越える第三の価値軸の順に31区間を照合した。",
+  "unit_digest": "465d6e2c055c5afe2e5afa63300e49d58c4b78339533b8e6c4c837f5974a14a8"
+ },
+ "digest": "153ff98215a4c106c0cd306f510b84488f1d68447993c349e36ee6bbb5347e09"
+}

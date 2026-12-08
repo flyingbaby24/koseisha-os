@@ -16,6 +16,8 @@ from urllib.request import urlopen
 import common
 import editions
 import edition_pipeline as pipeline
+import edition_direct as direct
+import edition_tracks as tracks
 from edition_certify import publishable
 from edition_quality import LABELS
 
@@ -73,10 +75,10 @@ class EditionManager:
                 lambda: self.rows.selection_set(common.read_json(pipeline.COHORT)),
             ),
             ("全件を選択", lambda: self.rows.selection_set(self.rows.get_children())),
-            ("差分生成・再開", self.run),
-            ("選択を再生成", lambda: self.run(True)),
+            ("直訳を生成・再開", self.direct_batch),
+            ("直訳の要確認区間を再生成", lambda: self.direct_batch(True)),
             ("中断", self.stop.set),
-            ("全体展開の判定", self.cohort),
+            ("旧方式の50件評価", self.cohort),
             ("モデル・指示", self.policy),
             ("関係解析", self.relate),
             ("静的サイト生成", self.build),
@@ -93,6 +95,19 @@ class EditionManager:
             self.rows.heading(col, text=label)
             self.rows.column(col, width=width)
         self.rows.pack(fill="both", expand=True)
+        stages = ttk.Frame(self.top)
+        stages.pack(fill="x")
+        for label, command in [
+            ("日本語推敲", self.polish_batch),
+            ("推敲差分", self.polish_review),
+        ]:
+            ttk.Button(stages, text=label, command=command).pack(side="left")
+        for label, command in [
+            ("工程別進捗", self.track_progress),
+            ("要旨の抽出箇所を更新", self.extracts),
+            ("直訳区間の対照・修正", self.direct_editor),
+        ]:
+            ttk.Button(stages, text=label, command=command).pack(side="left")
         bar = ttk.Frame(self.top)
         bar.pack(fill="x")
         for label, cmd in [
@@ -100,7 +115,7 @@ class EditionManager:
             ("確認待ち", self.queue),
             ("要旨・論点・訳注", self.metadata),
             ("用語候補・辞典", self.terms),
-            ("機械検証・指摘再翻訳", self.run),
+            ("旧方式の候補を再検証", self.run),
             ("品質確認済み", lambda: self.review("quality")),
             ("Owner承認", lambda: self.review("owner")),
         ]:
@@ -109,8 +124,178 @@ class EditionManager:
         self.log.pack(fill="both")
         self.refresh()
 
+    def track_progress(self):
+        data = common.read_json(common.OUT / "data" / "edition-progress.json", {})
+        win = tk.Toplevel(self.top)
+        win.title("記事別の工程と確認状態")
+        cols = ("id", *tracks.LABELS)
+        tree = ttk.Treeview(win, columns=cols, show="headings", height=20)
+        for key in cols:
+            tree.heading(key, text=tracks.LABELS.get(key, "記事ID"))
+            tree.column(key, width=125)
+        tree.pack(fill="both", expand=True)
+        for nid in self.rows.selection() or self.rows.get_children():
+            record = data.get(nid, {})
+            states = (
+                record.get("stages", {})
+                if record.get("hash") == self.data[nid]["source_hash"]
+                else {}
+            )
+            values = [tracks.STATES.get(states.get(k), "未処理") for k in tracks.LABELS]
+            live = direct.status(direct.PRIVATE / (nid + ".json"))
+            if live:
+                values[2] += " · " + " / ".join(
+                    tracks.STATES[s] + str(n) for s, n in live.items()
+                )
+            tree.insert("", "end", values=(nid, *values))
+
+    def polish_batch(self):
+        ids = list(self.rows.selection())
+        if not ids:
+            return
+
+        def run():
+            ensure_ollama()
+            count = 0
+            held = []
+            with common.import_lock():
+                for nid in ids:
+                    if self.stop.is_set():
+                        break
+                    try:
+                        tracks.polish_article(nid, self.stop.is_set)
+                        count += 1
+                    except InterruptedError:
+                        break
+                    except (ValueError, OSError, KeyError) as ex:
+                        held.append(f"{nid}: {ex}")
+            return f"日本語推敲 {count}件　" + "\n".join(held)
+
+        self.submit(run)
+
+    def polish_review(self):
+        ids = self.rows.selection()
+        if len(ids) != 1:
+            return
+        nid = ids[0]
+        data = common.read_json(
+            editions.CACHE / "copyedit-review" / (nid + ".json"), {}
+        )
+        if not data.get("changes"):
+            return self.message("確認対象の推敲差分はありません")
+        win = tk.Toplevel(self.top)
+        win.title("日本語推敲の差分")
+        body = tk.Text(win, wrap="word", width=90)
+        body.pack(fill="both", expand=True)
+        for x in data["changes"]:
+            body.insert(
+                "end", f"{x['slot']}　原文　{x['original']}\n推敲　{x['candidate']}\n\n"
+            )
+        body.configure(state="disabled")
+
+        def approve():
+            try:
+                with common.import_lock():
+                    tracks.approve_polish(nid, editions.digest(data))
+            except (ValueError, SystemExit) as ex:
+                return self.message(str(ex))
+            self.message("日本語推敲のOwner確認を記録しました")
+            win.destroy()
+
+        ttk.Button(
+            win, text="Ownerとして表示した推敲差分を承認する", command=approve
+        ).pack()
+
+    def direct_batch(self, retry=False):
+        ids = list(self.rows.selection())
+        if not ids:
+            return
+
+        def run():
+            ensure_ollama()
+            with common.import_lock():
+                result = direct.batch(ids, self.stop.is_set, retry)
+            return f"原文直訳 {len(result)}件。静的サイト生成で配信候補を更新します。"
+
+        self.submit(run)
+
+    def direct_editor(self):
+        ids = self.rows.selection()
+        if len(ids) != 1:
+            return
+        nid = ids[0]
+        path = direct.PRIVATE / (nid + ".json")
+        state = common.read_json(path, {})
+        r = editions.article(nid)
+        if state.get("source_hash") != r["source_hash"]:
+            return self.message("現在の原本の直訳候補がありません")
+        _, rows, _, _ = direct.prepare(r)
+        win = tk.Toplevel(self.top)
+        win.title(r["title"] + " · 原文直訳")
+        box = tk.Listbox(win, width=105, height=12, exportselection=False)
+        box.pack(fill="both", expand=True)
+        fields = tk.Text(win, height=7, wrap="word")
+        fields.pack(fill="x")
+        target = tk.Text(win, height=4, wrap="word")
+        target.pack(fill="x")
+
+        def refresh():
+            nonlocal state
+            state = common.read_json(path)
+            box.delete(0, "end")
+            for x in rows:
+                u = state["units"][x["id"]]
+                box.insert("end", tracks.STATES[u["state"]] + "　" + x["source"][:70])
+
+        def show(event=None):
+            if not box.curselection():
+                return
+            x = rows[box.curselection()[0]]
+            u = state["units"][x["id"]]
+            fields.delete("1.0", "end")
+            fields.insert(
+                "1.0",
+                x["source"]
+                + "\n"
+                + x["protected"]
+                + "\n"
+                + str(u.get("issue") or u.get("review", {}).get("reason", "")),
+            )
+            target.delete("1.0", "end")
+            target.insert("1.0", u.get("en", ""))
+
+        def save(owner=False):
+            if not box.curselection():
+                return
+            index = box.curselection()[0]
+            sid = rows[index]["id"]
+            try:
+                with common.import_lock():
+                    direct.correct(
+                        nid,
+                        sid,
+                        target.get("1.0", "end-1c"),
+                        editions.digest(state["units"][sid]),
+                        owner,
+                    )
+            except (ValueError, SystemExit) as e:
+                return messagebox.showerror("保存", str(e), parent=win)
+            refresh()
+            box.selection_set(index)
+            show()
+
+        box.bind("<<ListboxSelect>>", show)
+        ttk.Button(win, text="修正を保存して再検証対象にする", command=save).pack(
+            side="left"
+        )
+        ttk.Button(
+            win, text="Ownerとしてこの区間を確認", command=lambda: save(True)
+        ).pack(side="left")
+        refresh()
+
     def refresh(self):
         self.data = editions.manifest()
+        dashboard = common.read_json(common.OUT / "data" / "edition-progress.json", {})
         for nid in self.data:
             r = common.read_json(common.ARTICLES / (nid + ".json"))
             d = common.read_json(editions.EDITIONS / (nid + ".json"))
@@ -128,6 +313,17 @@ class EditionManager:
                 else d["review"] + f" · 指摘 {len(d['issues'])}"
             )
             values = (nid, state, r["title"])
+            published = dashboard.get(nid, {})
+            if published.get("hash") == r["source_hash"]:
+                stages = published["stages"]
+                values = (
+                    nid,
+                    "体裁 "
+                    + tracks.STATES[stages["layout"]]
+                    + " / 英 "
+                    + tracks.STATES[stages["english"]],
+                    r["title"],
+                )
             if self.rows.exists(nid):
                 self.rows.item(nid, values=values)
             else:
@@ -736,7 +932,15 @@ class EditionManager:
         data = common.read_json(editions.POLICY)
         win = tk.Toplevel(self.top)
         win.title("モデル・共通プロンプト")
-        ttk.Label(win, text="整理・英訳モデル").pack()
+        calibration = common.read_json(common.META / "direct-validation.json", {})
+        ttk.Label(
+            win, text=f"原文直訳　{direct.MODEL}　　独立検証　{direct.REVIEWER}"
+        ).pack()
+        ttk.Label(
+            win,
+            text=f"重大な問題の検出　{calibration.get('detected', '–')}/{calibration.get('defects', '–')}　　自動配信　{'有効' if direct.qualified() else '個別照合が必要'}",
+        ).pack()
+        ttk.Label(win, text="日本語推敲・旧方式の生成モデル").pack()
         model = ttk.Entry(win, width=60)
         model.pack()
         model.insert(0, data["model"])
@@ -828,6 +1032,20 @@ class EditionManager:
             return "静的サイトを生成しました"
 
         self.submit(go)
+
+    def extracts(self):
+        ids = list(self.rows.selection())
+        if not ids:
+            return
+        python = os.environ.get(
+            "JINN_EMBED_PYTHON", "D:/AI/JinnHarness/backend/.venv/Scripts/python.exe"
+        )
+
+        def refresh():
+            args = [python, str(common.ARCHIVE / "tools" / "edition_tracks.py"), *ids]
+            return self.run_helper(args)
+
+        self.submit(refresh)
 
     def close(self):
         if self.future and not self.future.done():
