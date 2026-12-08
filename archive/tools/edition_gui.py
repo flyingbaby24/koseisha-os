@@ -376,6 +376,18 @@ class EditionManager:
                         t.strip() for t in pair.values()
                     ):
                         raise ValueError("空の区間です")
+                    previous = state["values"].get(sid)
+                    if pair != previous:
+                        state.setdefault("manual_history", {}).setdefault(
+                            sid, []
+                        ).append(
+                            dict(
+                                before=previous,
+                                after=pair,
+                                source_hash=state["source_hash"],
+                                at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                            )
+                        )
                     state["values"][sid] = pair
                     state.setdefault("manual", {})[sid] = editions.digest(pair)
                     state["attempts"][sid] = 2

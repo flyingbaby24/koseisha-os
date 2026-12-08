@@ -643,7 +643,10 @@ def extract_metadata(r, p, struct, state, stop):
         while (
             len(slots) < 3
             and slots[-1] + 1 < len(src)
-            and src[slots[-1]].rstrip().endswith(("、", "，", ","))
+            and (
+                src[slots[-1]].rstrip().endswith(("、", "，", ",", "なので", "であり"))
+                or en[slots[-1]].rstrip().endswith(",")
+            )
         ):
             slots.append(slots[-1] + 1)
         if len(slots) > 1:

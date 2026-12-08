@@ -1,0 +1,299 @@
+{
+ "id": "n1ac49c7a71ed",
+ "source_hash": "f190b38ade7a6b3c834a2fe0b91312026c38f194639da07830682b23c3f42a93",
+ "model": "qwen3.5:9b",
+ "recipe": "f095778e7a5510cb1377bd39e404ac4c25aa27327a2fe23900a21aabd091ebfd",
+ "genre": "lyrics",
+ "literary": true,
+ "ja": [
+  "One Slot Only, Baby -Jinn Project-",
+  "One slot only, baby—",
+  "But the timeline goes crazy!",
+  "かわいい chaos, でも truth は heavy、",
+  "蛇口フルオープン society〜♪",
+  "昔は hundred → one,",
+  "Now it’s million → none.",
+  "Algorithm shuffle, baby,",
+  "価値は coin toss みたいに gone!",
+  "“Too much content! AI bad!”",
+  "でも upload 制限しないじゃん？",
+  "速度の犯人は",
+  "ネット側だよ、知らんの？♡",
+  "Baby, one slot only world,",
+  "but SNS is bottomless swirl!",
+  "選択圧 evaporate,",
+  "価値は feed 内で disintegrate!",
+  "AI は加速器、",
+  "蛇口は human trigger♡",
+  "Kawaii Electro Swing sing loud：",
+  "“止めたきゃ first the valve!”"
+ ],
+ "en": [
+  "One Slot Only, Baby -Jinn Project-",
+  "One slot only, baby—",
+  "But the timeline goes crazy!",
+  "Cute chaos, but truth is heavy,",
+  "Tap-wide-open society〜♪",
+  "Back then, hundred → one,",
+  "Now it’s million → none.",
+  "Algorithm shuffle, baby,",
+  "Value, like a coin toss—gone!",
+  "“Too much content! AI bad!”",
+  "But there’s no upload limit, is there?",
+  "The culprit behind the speed",
+  "is on the network side, don’t you know?♡",
+  "Baby, one slot only world,",
+  "but SNS is bottomless swirl!",
+  "Selection pressure evaporate,",
+  "Value in the feed—disintegrate!",
+  "AI’s the accelerator,",
+  "the tap’s a human trigger♡",
+  "Kawaii Electro Swing sing loud：",
+  "“Wanna stop it? First the valve!”"
+ ],
+ "metadata": {
+  "topic": [],
+  "question": [],
+  "points": [],
+  "conclusion": [],
+  "summary_ja": "One slot only, baby—",
+  "summary_en": "One slot only, baby—",
+  "queries": [],
+  "abstract_slot": 1,
+  "abstract_slots": [
+   1
+  ]
+ },
+ "glossary": {
+  "AI": "AI",
+  "SNS": "Social Media"
+ },
+ "notes": [],
+ "review": "quality",
+ "issues": [],
+ "term_candidates": [],
+ "segments": [
+  {
+   "id": "s01cefdf7077043",
+   "slot": 0,
+   "role": "title",
+   "paragraph": "p-s01cefdf7077043",
+   "sentence": "t-s01cefdf7077043",
+   "line": "l-s01cefdf7077043",
+   "source": "One Slot Only, Baby -Jinn Project-",
+   "en": "One Slot Only, Baby -Jinn Project-"
+  },
+  {
+   "id": "sec9bce6579302c",
+   "slot": 1,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sec9bce6579302c",
+   "line": "l-sec9bce6579302c",
+   "source": "One slot only, baby—",
+   "en": "One slot only, baby—"
+  },
+  {
+   "id": "s537bb8c9938c25",
+   "slot": 2,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s537bb8c9938c25",
+   "line": "l-s537bb8c9938c25",
+   "source": "But the timeline goes crazy!",
+   "en": "But the timeline goes crazy!"
+  },
+  {
+   "id": "sbd433a65c552df",
+   "slot": 3,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sbd433a65c552df",
+   "line": "l-sbd433a65c552df",
+   "source": "かわいい chaos, でも truth は heavy、",
+   "en": "Cute chaos, but truth is heavy,"
+  },
+  {
+   "id": "s14bf3d5a1b1656",
+   "slot": 4,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s14bf3d5a1b1656",
+   "line": "l-s14bf3d5a1b1656",
+   "source": "蛇口フルオープン society〜♪",
+   "en": "Tap-wide-open society〜♪"
+  },
+  {
+   "id": "s285a4f57af76ef",
+   "slot": 5,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s285a4f57af76ef",
+   "line": "l-s285a4f57af76ef",
+   "source": "昔は hundred → one,",
+   "en": "Back then, hundred → one,"
+  },
+  {
+   "id": "sce65fb9d1ad737",
+   "slot": 6,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sce65fb9d1ad737",
+   "line": "l-sce65fb9d1ad737",
+   "source": "Now it’s million → none.",
+   "en": "Now it’s million → none."
+  },
+  {
+   "id": "sca12bf3aa1d936",
+   "slot": 7,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sca12bf3aa1d936",
+   "line": "l-sca12bf3aa1d936",
+   "source": "Algorithm shuffle, baby,",
+   "en": "Algorithm shuffle, baby,"
+  },
+  {
+   "id": "scf04ab71fdcc94",
+   "slot": 8,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-scf04ab71fdcc94",
+   "line": "l-scf04ab71fdcc94",
+   "source": "価値は coin toss みたいに gone!",
+   "en": "Value, like a coin toss—gone!"
+  },
+  {
+   "id": "se1ab2e89e2ffb8",
+   "slot": 9,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-se1ab2e89e2ffb8",
+   "line": "l-se1ab2e89e2ffb8",
+   "source": "“Too much content! AI bad!”",
+   "en": "“Too much content! AI bad!”"
+  },
+  {
+   "id": "s2750f4bf747281",
+   "slot": 10,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s2750f4bf747281",
+   "line": "l-s2750f4bf747281",
+   "source": "でも upload 制限しないじゃん？",
+   "en": "But there’s no upload limit, is there?"
+  },
+  {
+   "id": "sa3cb6bd4457b8a",
+   "slot": 11,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sa3cb6bd4457b8a",
+   "line": "l-sa3cb6bd4457b8a",
+   "source": "速度の犯人は",
+   "en": "The culprit behind the speed"
+  },
+  {
+   "id": "s9ddce356aa3972",
+   "slot": 12,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s9ddce356aa3972",
+   "line": "l-s9ddce356aa3972",
+   "source": "ネット側だよ、知らんの？♡",
+   "en": "is on the network side, don’t you know?♡"
+  },
+  {
+   "id": "s420de08bf6c71c",
+   "slot": 13,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s420de08bf6c71c",
+   "line": "l-s420de08bf6c71c",
+   "source": "Baby, one slot only world,",
+   "en": "Baby, one slot only world,"
+  },
+  {
+   "id": "s3ea742682fea58",
+   "slot": 14,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s3ea742682fea58",
+   "line": "l-s3ea742682fea58",
+   "source": "but SNS is bottomless swirl!",
+   "en": "but SNS is bottomless swirl!"
+  },
+  {
+   "id": "s74c44ac568305d",
+   "slot": 15,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s74c44ac568305d",
+   "line": "l-s74c44ac568305d",
+   "source": "選択圧 evaporate,",
+   "en": "Selection pressure evaporate,"
+  },
+  {
+   "id": "sdb1e1c031c896f",
+   "slot": 16,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sdb1e1c031c896f",
+   "line": "l-sdb1e1c031c896f",
+   "source": "価値は feed 内で disintegrate!",
+   "en": "Value in the feed—disintegrate!"
+  },
+  {
+   "id": "sfb3af3d4e508f6",
+   "slot": 17,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-sfb3af3d4e508f6",
+   "line": "l-sfb3af3d4e508f6",
+   "source": "AI は加速器、",
+   "en": "AI’s the accelerator,"
+  },
+  {
+   "id": "s43fcfc241cc7bb",
+   "slot": 18,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s43fcfc241cc7bb",
+   "line": "l-s43fcfc241cc7bb",
+   "source": "蛇口は human trigger♡",
+   "en": "the tap’s a human trigger♡"
+  },
+  {
+   "id": "s81afaed58ceab8",
+   "slot": 19,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s81afaed58ceab8",
+   "line": "l-s81afaed58ceab8",
+   "source": "Kawaii Electro Swing sing loud：",
+   "en": "Kawaii Electro Swing sing loud："
+  },
+  {
+   "id": "s7aaff7bf688b1a",
+   "slot": 20,
+   "role": "line",
+   "paragraph": "p-sec9bce6579302c",
+   "sentence": "t-s7aaff7bf688b1a",
+   "line": "l-s7aaff7bf688b1a",
+   "source": "“止めたきゃ first the valve!”",
+   "en": "“Wanna stop it? First the valve!”"
+  }
+ ],
+ "quality_gate": {
+  "version": "segments-3.1",
+  "evidence": "paired-evidence-2",
+  "passed": true,
+  "digest": "298b773da020fef496a4812d1ca2d0b3d171086c9e5207c100ab911256ea6ae3",
+  "independent": {
+   "version": "independent-full-text-1",
+   "model": "gemma4:12b-it-qat",
+   "segments": 21,
+   "digest": "298b773da020fef496a4812d1ca2d0b3d171086c9e5207c100ab911256ea6ae3"
+  }
+ }
+}

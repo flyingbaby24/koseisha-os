@@ -1,0 +1,100 @@
+{
+ "id": "n72db0214d75b",
+ "source_hash": "23b857b78668931dd910bbf8cb43655be8d54f8055cb597a15d72fa627f67e14",
+ "model": "qwen3.5:9b",
+ "recipe": "aef590f336daf19c83b32da006daaea3d3821b436a8bc8e38b754ca6fb1fd0c5",
+ "genre": "notice",
+ "literary": false,
+ "ja": [
+  "記事投稿を始めて一年が経過しました",
+  "Chat GPTを使って自身の考えた物事を唯々書き続けて一年が経過しました。",
+  "特に興味を引くような記事も、有益な情報を享受するような記事もなく、ただ自身が感じた違和感を言葉にして書き続けたNoteですが、思いのほか沢山の方に読んでいただいているようなので感謝致します。",
+  "引き続き、自身の違和感を言葉に変えて投稿していきたいと思います。"
+ ],
+ "en": [
+  "A Year Since I Started Posting Articles",
+  "It’s been a year since I started using Chat GPT to write down whatever was on my mind.",
+  "Nothing I’ve posted here has been particularly attention-grabbing or given readers useful information. I’ve just kept writing on Note, putting my own sense of dissonance into words. It seems more people than I expected have been reading, and I’m grateful.",
+  "I’d like to keep posting and putting my own sense of dissonance into words."
+ ],
+ "metadata": {
+  "topic": [
+   1
+  ],
+  "question": [],
+  "points": [
+   2,
+   3
+  ],
+  "conclusion": [],
+  "summary_ja": "Chat GPTを使って自身の考えた物事を唯々書き続けて一年が経過しました。",
+  "summary_en": "It’s been a year since I started using Chat GPT to write down whatever was on my mind.",
+  "queries": [],
+  "abstract_slot": 1,
+  "abstract_slots": [
+   1
+  ]
+ },
+ "glossary": {
+  "違和感": "Sense of Dissonance",
+  "情報": "Information"
+ },
+ "notes": [],
+ "review": "quality",
+ "issues": [],
+ "term_candidates": [],
+ "segments": [
+  {
+   "id": "sbc9edf60e8a5d0",
+   "slot": 0,
+   "role": "title",
+   "paragraph": "p-sbc9edf60e8a5d0",
+   "sentence": "t-sbc9edf60e8a5d0",
+   "line": "l-sbc9edf60e8a5d0",
+   "source": "記事投稿を始めて一年が経過しました",
+   "en": "A Year Since I Started Posting Articles"
+  },
+  {
+   "id": "s49b86d8c093d1f",
+   "slot": 1,
+   "role": "sentence",
+   "paragraph": "p-s49b86d8c093d1f",
+   "sentence": "t-s49b86d8c093d1f",
+   "line": "l-s49b86d8c093d1f",
+   "source": "Chat GPTを使って自身の考えた物事を唯々書き続けて一年が経過しました。",
+   "en": "It’s been a year since I started using Chat GPT to write down whatever was on my mind."
+  },
+  {
+   "id": "s213e8c3b9f80ea",
+   "slot": 2,
+   "role": "sentence",
+   "paragraph": "p-s213e8c3b9f80ea",
+   "sentence": "t-s213e8c3b9f80ea",
+   "line": "l-s213e8c3b9f80ea",
+   "source": "特に興味を引くような記事も、有益な情報を享受するような記事もなく、ただ自身が感じた違和感を言葉にして書き続けたNoteですが、思いのほか沢山の方に読んでいただいているようなので感謝致します。",
+   "en": "Nothing I’ve posted here has been particularly attention-grabbing or given readers useful information. I’ve just kept writing on Note, putting my own sense of dissonance into words. It seems more people than I expected have been reading, and I’m grateful."
+  },
+  {
+   "id": "s899b78b5239371",
+   "slot": 3,
+   "role": "sentence",
+   "paragraph": "p-s899b78b5239371",
+   "sentence": "t-s899b78b5239371",
+   "line": "l-s899b78b5239371",
+   "source": "引き続き、自身の違和感を言葉に変えて投稿していきたいと思います。",
+   "en": "I’d like to keep posting and putting my own sense of dissonance into words."
+  }
+ ],
+ "quality_gate": {
+  "version": "segments-3.1",
+  "evidence": "paired-evidence-2",
+  "passed": true,
+  "digest": "18a3d4560e3604049a5d79167726bcab73962126212c36d784066d4a96e6b6f3",
+  "independent": {
+   "version": "independent-full-text-1",
+   "model": "gemma4:12b-it-qat",
+   "segments": 4,
+   "digest": "18a3d4560e3604049a5d79167726bcab73962126212c36d784066d4a96e6b6f3"
+  }
+ }
+}

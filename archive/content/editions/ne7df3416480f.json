@@ -1,0 +1,147 @@
+{
+ "id": "ne7df3416480f",
+ "source_hash": "f729b1d98f9df7b88ea4bbe1f473f423390fe6a7112bc85172f2098f5127aa57",
+ "model": "qwen3.5:9b",
+ "recipe": "95df014b9f2655b19b21209ed227fea9974485ad8efd15c05824d017f4500d9f",
+ "genre": "notice",
+ "literary": false,
+ "ja": [
+  "プロフィール",
+  "特に何も変哲のない人生を歩み、ADHDともASDとも診断されずに生きてきました。",
+  "子育てを行うことで、現在の働き方に無理があると感じ心療内科を受診し、そこで適応障害と診断を受け現在会社を休職中。",
+  "今までDaliや簡単な文章作成等でしか使ってなかったChatGPTを面白半分で自分の普段思っていたことを問いかけていたら特異な使い方と判明。",
+  "その特異な記録をまとめたnoteとなります。",
+  "追記",
+  "その後、仕事は退職。",
+  "現在は、ChatGPTとの対話を通じて整理された思考ログをnoteにまとめつつ、Patreonで小規模な製品開発・検証を行っています。"
+ ],
+ "en": [
+  "Profile",
+  "I’ve led a fairly unremarkable life and have never been diagnosed with either ADHD or ASD.",
+  "While raising my children, I felt that the way I was working was too much for me. I went to a psychosomatic medicine clinic, where I was diagnosed with adjustment disorder. I’m currently on leave from work.",
+  "Until then I’d only used ChatGPT for things like Dali or writing short pieces of text. When, half for fun, I started asking it about things I often thought about, it turned out I was using it in an unusual way.",
+  "This note brings those unusual records together.",
+  "Addendum",
+  "I subsequently left that job.",
+  "I now collect on note the thought logs I’ve organized through conversations with ChatGPT, and I do small-scale product development and testing on Patreon."
+ ],
+ "metadata": {
+  "topic": [
+   4
+  ],
+  "question": [],
+  "points": [
+   3,
+   7
+  ],
+  "conclusion": [],
+  "summary_ja": "その特異な記録をまとめたnoteとなります。",
+  "summary_en": "This note brings those unusual records together.",
+  "queries": [],
+  "abstract_slot": 4,
+  "abstract_slots": [
+   4
+  ]
+ },
+ "glossary": {
+  "問い": "Questions"
+ },
+ "notes": [],
+ "review": "quality",
+ "issues": [],
+ "term_candidates": [],
+ "segments": [
+  {
+   "id": "s0ddb45b697f230",
+   "slot": 0,
+   "role": "title",
+   "paragraph": "p-s0ddb45b697f230",
+   "sentence": "t-s0ddb45b697f230",
+   "line": "l-s0ddb45b697f230",
+   "source": "プロフィール",
+   "en": "Profile"
+  },
+  {
+   "id": "s9652baea668854",
+   "slot": 1,
+   "role": "sentence",
+   "paragraph": "p-s9652baea668854",
+   "sentence": "t-s9652baea668854",
+   "line": "l-s9652baea668854",
+   "source": "特に何も変哲のない人生を歩み、ADHDともASDとも診断されずに生きてきました。",
+   "en": "I’ve led a fairly unremarkable life and have never been diagnosed with either ADHD or ASD."
+  },
+  {
+   "id": "sdc2a91aa1f5b01",
+   "slot": 2,
+   "role": "sentence",
+   "paragraph": "p-sdc2a91aa1f5b01",
+   "sentence": "t-sdc2a91aa1f5b01",
+   "line": "l-sdc2a91aa1f5b01",
+   "source": "子育てを行うことで、現在の働き方に無理があると感じ心療内科を受診し、そこで適応障害と診断を受け現在会社を休職中。",
+   "en": "While raising my children, I felt that the way I was working was too much for me. I went to a psychosomatic medicine clinic, where I was diagnosed with adjustment disorder. I’m currently on leave from work."
+  },
+  {
+   "id": "seedecec5b9e090",
+   "slot": 3,
+   "role": "sentence",
+   "paragraph": "p-seedecec5b9e090",
+   "sentence": "t-seedecec5b9e090",
+   "line": "l-seedecec5b9e090",
+   "source": "今までDaliや簡単な文章作成等でしか使ってなかったChatGPTを面白半分で自分の普段思っていたことを問いかけていたら特異な使い方と判明。",
+   "en": "Until then I’d only used ChatGPT for things like Dali or writing short pieces of text. When, half for fun, I started asking it about things I often thought about, it turned out I was using it in an unusual way."
+  },
+  {
+   "id": "s63051ae22bb1ce",
+   "slot": 4,
+   "role": "sentence",
+   "paragraph": "p-s63051ae22bb1ce",
+   "sentence": "t-s63051ae22bb1ce",
+   "line": "l-s63051ae22bb1ce",
+   "source": "その特異な記録をまとめたnoteとなります。",
+   "en": "This note brings those unusual records together."
+  },
+  {
+   "id": "s1842a44162b092",
+   "slot": 5,
+   "role": "heading",
+   "paragraph": "p-s1842a44162b092",
+   "sentence": "t-s1842a44162b092",
+   "line": "l-s1842a44162b092",
+   "source": "追記",
+   "en": "Addendum"
+  },
+  {
+   "id": "sa00793e72e1f2b",
+   "slot": 6,
+   "role": "sentence",
+   "paragraph": "p-sa00793e72e1f2b",
+   "sentence": "t-sa00793e72e1f2b",
+   "line": "l-sa00793e72e1f2b",
+   "source": "その後、仕事は退職。",
+   "en": "I subsequently left that job."
+  },
+  {
+   "id": "se5ce6285f17b5b",
+   "slot": 7,
+   "role": "sentence",
+   "paragraph": "p-sa00793e72e1f2b",
+   "sentence": "t-se5ce6285f17b5b",
+   "line": "l-se5ce6285f17b5b",
+   "source": "現在は、ChatGPTとの対話を通じて整理された思考ログをnoteにまとめつつ、Patreonで小規模な製品開発・検証を行っています。",
+   "en": "I now collect on note the thought logs I’ve organized through conversations with ChatGPT, and I do small-scale product development and testing on Patreon."
+  }
+ ],
+ "quality_gate": {
+  "version": "segments-3.1",
+  "evidence": "paired-evidence-2",
+  "passed": true,
+  "digest": "5010ff53bf6c81ab7df3dad530dbd333073c360a4d6bf1106789357ee8926346",
+  "independent": {
+   "version": "independent-full-text-1",
+   "model": "gemma4:12b-it-qat",
+   "segments": 8,
+   "digest": "5010ff53bf6c81ab7df3dad530dbd333073c360a4d6bf1106789357ee8926346"
+  }
+ }
+}
