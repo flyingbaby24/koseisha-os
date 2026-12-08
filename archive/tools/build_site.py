@@ -502,6 +502,7 @@ def main(argv: list[str] | None = None) -> int:
         atlas_edges += [{"source": "article:" + r["id"], "target": "paper:" + l["id"], "type": "paper_" + l["basis"], "evidence": l.get("reason") or l.get("concepts")} for l in analysis["papers"][r["id"]]]
         atlas_edges += [{"source": "article:" + r["id"], "target": "song:" + l["id"], "type": "song_" + l["basis"], "evidence": l.get("reason") or l["title"]} for l in analysis["songs"][r["id"]]]
     emit_json("data/atlas.json", {"version": 1, "generator": "archive/tools/build_site.py", "topics": [{"id": t["id"], "ja": t["ja"], "en": t["en"]} for t in taxonomy["topics"]], "nodes": atlas_nodes, "edges": atlas_edges})
+    relation_edges = edition_pages.publish_relations(sys.modules[__name__], articles)
 
     # ---------- search
     stats = build_search(articles, analysis, taxonomy)
@@ -540,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
 <li><a href="https://rights.jinn-project.com/" rel="noopener noreferrer"><strong>Jinn Rights</strong><span class="ka-meta">{T("権利と許諾の基盤", "Rights and licensing")}</span></a></li></ul></section>"""
     if selected_editions:
         home = home.replace("</h1>", '</h1><p><a class="ka-chip" href="en/">日本語整理版・英訳 / English editions</a></p>', 1)
-        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org)
+        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org, relation_edges)
     page("index.html", "Knowledge Archive — 文章・思想・研究のアーカイブ · Jinn Project", "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。テーマ、年表、概念地図、日本語・英語の全文検索に対応。", home,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "@id": base_url(), "url": base_url(), "name": "Jinn Project Knowledge Archive", "description": "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。", "inLanguage": "ja", "publisher": org, "isPartOf": {"@id": site + "#website"}})
 

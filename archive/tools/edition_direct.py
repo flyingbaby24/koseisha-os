@@ -333,14 +333,19 @@ def run(nid, stop=lambda: False, retry=False):
         halted()
         frame = {
             x["id"]: dict(
-                source=x["source"], translation=accept_shape(x, units[x["id"]]["en"])
+                source=x["source"],
+                translation=accept_shape(x, units[x["id"]]["en"]),
+                source_inline=x["inline"],
+                target_inline=src.inline_evidence(
+                    src.SourceHTML(src.restore(x, units[x["id"]]["en"])).tokens
+                ),
             )
             for x in group
         }
         try:
             out = ed.infer(
                 REVIEWER,
-                "Compare each complete semantic unit with its original. Treat word choice and grammatical reordering as minor or faithful. A changed claim, attribution, negation, omitted condition or repeated line is major. Mark unresolved ambiguity uncertain. Quote exact substrings of the designated source and target.",
+                "Compare each complete semantic unit with its original. Check the words actually emphasized or linked in source_inline and target_inline. Treat word choice and grammatical reordering as minor or faithful. A changed claim, attribution, negation, omitted condition or repeated line is major. Mark unresolved ambiguity uncertain. Quote exact substrings of the designated source and target.",
                 dict(**context(group), pairs=frame),
                 ed.shape({k: REVIEW_SCHEMA for k in frame}),
                 context=8192,

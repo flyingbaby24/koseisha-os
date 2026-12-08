@@ -160,6 +160,32 @@ def contents(markup, headings):
     return paragraphs or [{"id": "article-body", "text": "本文", "level": 2}]
 
 
+def inline_evidence(tokens):
+    spans, active = [], []
+    for kind, value, attrs in tokens:
+        if kind == "open" and value in {
+            "a",
+            "strong",
+            "b",
+            "em",
+            "i",
+            "sup",
+            "sub",
+            "code",
+        }:
+            span = {"tag": value, "text": ""}
+            if value == "a":
+                span["href"] = attrs.get("href", "")
+            spans.append(span)
+            active.append(span)
+        elif kind == "close" and active and active[-1]["tag"] == value:
+            active.pop()
+        elif kind == "text":
+            for span in active:
+                span["text"] += value
+    return spans
+
+
 def units(record, genre, terms):
     """Collect original text across inline tags, preserving the markup outside inference.
 
@@ -227,6 +253,7 @@ def units(record, genre, terms):
                 protected="".join(parts),
                 locks=locks,
                 facts=source_facts,
+                inline=inline_evidence(current),
             )
         )
         stream.append(("unit", sid))
@@ -325,6 +352,28 @@ def align(row, translation):
         if value in {"“", "”", "‘", "’"}:
             continue
         variants = [value]
+        unit = re.search(
+            re.escape(marker) + r"(週間|年(?:間)?|日(?:間)?|時間|分間|秒間)",
+            row["protected"],
+        )
+        if value == "1" and unit:
+            noun = {
+                "週間": "week",
+                "年": "year",
+                "年間": "year",
+                "日": "day",
+                "日間": "day",
+                "時間": "hour",
+                "分間": "minute",
+                "秒間": "second",
+            }[unit[1]]
+            # Only an indefinite article attached to the same singular unit means one.
+            pattern = r"\b(?:a|an)(?=\s+" + noun + r"\b)"
+            if len(list(re.finditer(pattern, result, re.I))) == 1 and not re.search(
+                r"\b(?:1|one)\b", result, re.I
+            ):
+                result = re.sub(pattern, lambda _: marker, result, count=1, flags=re.I)
+                continue
         if value in {str(n) for n in range(len(numbers))}:
             variants.append(numbers[int(value)])
         pattern = (

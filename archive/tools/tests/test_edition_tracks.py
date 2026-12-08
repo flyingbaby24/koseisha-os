@@ -1,6 +1,7 @@
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -8,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import edition_source as source
 import edition_tracks as tracks
 import edition_direct as direct
+import edition_pages as pages
 import editions
 
 
@@ -23,6 +25,52 @@ def record(markup):
 
 
 class IndependentProducts(unittest.TestCase):
+    def test_week_and_emphasis_have_independent_evidence(self):
+        r = record("<p><strong>1週間</strong>だけ</p>")
+        row = source.units(r, "short", {})[0][1]
+        en = source.align(row, "⟦0⟧a week⟦2⟧ only")
+        self.assertEqual(direct.accept_shape(row, en), "1 week only")
+        self.assertEqual(row["inline"][0]["text"], "1週間")
+        misplaced = "⟦1⟧ week ⟦0⟧only⟦2⟧"
+        actual = source.inline_evidence(
+            source.SourceHTML(source.restore(row, misplaced)).tokens
+        )
+        self.assertEqual(actual[0]["text"], "only")
+
+    def test_relations_can_publish_without_any_english_editions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            graph = {
+                "edges": [
+                    dict(
+                        source="a",
+                        target="b",
+                        source_hash="one",
+                        target_hash="two",
+                        source_slot=2,
+                        target_slot=4,
+                        type="supplements",
+                        reason="Two source passages",
+                        review="quality",
+                    )
+                ]
+            }
+            editions.atomic(root / "edition-relations.json", graph)
+            editions.atomic(root / "data" / "atlas.json", {"edges": []})
+            output = {}
+            with (
+                patch.object(pages.common, "CONTENT", root),
+                patch.object(pages.common, "OUT", root),
+            ):
+                edges = pages.publish_relations(
+                    SimpleNamespace(emit_json=output.__setitem__),
+                    [dict(id="a", source_hash="one"), dict(id="b", source_hash="two")],
+                )
+            self.assertEqual(edges, graph["edges"])
+            self.assertEqual(
+                output["data/atlas.json"]["edges"][0]["target"], "article:b"
+            )
+
     def test_inline_nodes_make_one_translation_unit(self):
         r = record("<p>もし<strong>判断</strong>できなければ、動かせない。</p>")
         rows, stream = source.units(r, "philosophy", {})

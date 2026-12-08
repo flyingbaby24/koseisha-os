@@ -98,19 +98,8 @@ def alternates(nid, base):
     )
 
 
-def render(b, records, selected, taxonomy, analysis, search_body, org):
-    base = b.base_url()
+def publish_relations(b, records):
     by_id = {r["id"]: r for r in records}
-    english = []
-    newest = [r for r in reversed(records) if r["id"] in selected]
-    links = lambda rows, prefix: (
-        '<ul class="ka-list">'
-        + "".join(
-            f'<li><a href="{prefix}articles/{r["id"]}/">{E(selected[r["id"]]["en"][0])}</a> <time>{r["published"][:10]}</time></li>'
-            for r in rows
-        )
-        + "</ul>"
-    )
     graph = common.read_json(common.CONTENT / "edition-relations.json", {"edges": []})
     edges = [
         e
@@ -138,6 +127,26 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             }
         )
     b.emit_json("data/atlas.json", atlas)
+    b.emit_json("data/edition-relations.json", dict(graph, edges=edges))
+    return edges
+
+
+def render(b, records, selected, taxonomy, analysis, search_body, org, edges):
+    base = b.base_url()
+    by_id = {r["id"]: r for r in records}
+    english = []
+    newest = [r for r in reversed(records) if r["id"] in selected]
+
+    def links(rows, prefix):
+        return (
+            '<ul class="ka-list">'
+            + "".join(
+                f'<li><a href="{prefix}articles/{r["id"]}/">{E(selected[r["id"]]["en"][0])}</a> <time>{r["published"][:10]}</time></li>'
+                for r in rows
+            )
+            + "</ul>"
+        )
+
     for r in newest:
         nid = r["id"]
         d = selected[nid]
@@ -182,8 +191,10 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
             ("ja", f"articles/{nid}/edited/"),
         ):
             is_en = lang == "en"
-            _, ja = tracks.checked_polish(r)
-            if not is_en and (ja is None or ja != d.get("ja")):
+            ja_review, ja = tracks.checked_polish(r)
+            if not is_en and (
+                ja is None or ja != d.get("ja") or ja_review != d["review"]
+            ):
                 continue
             title = d[lang][0]
             desc = meta["summary_" + lang]
@@ -396,7 +407,6 @@ def render(b, records, selected, taxonomy, analysis, search_body, org):
         dictionary += f'<section id="{cid}"><h2>{E(entry["en"])} <small lang="ja">{E(c["ja"])}</small></h2><p>{gloss}</p>{cite}<p>{E(entry["classification"])} · {"owner confirmed" if entry["owner_confirmed"] else "author review pending"}</p><p>Translation: {E(entry["policy"])}</p><p>First indexed: <a href="../../articles/{first["id"]}/">{first["published"][:10]} · {E(first["title"])}</a></p>{resources}</section>'
     collection("glossary/", "Concept dictionary", dictionary)
     b.emit_json("data/bilingual-glossary.json", terms)
-    b.emit_json("data/edition-relations.json", dict(graph, edges=edges))
     items = ""
     for r in newest[: b.CFG["feed_items"]]:
         d = selected[r["id"]]
