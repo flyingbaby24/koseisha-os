@@ -131,7 +131,9 @@ def publish_relations(b, records):
     return edges
 
 
-def render(b, records, selected, taxonomy, analysis, search_body, org, edges):
+def render(b, records, selected, taxonomy, analysis, search_body, org, edges, progress):
+    import edition_abstracts as abstracts
+
     base = b.base_url()
     by_id = {r["id"]: r for r in records}
     english = []
@@ -293,12 +295,73 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges):
             },
         )
 
+    summaries = []
+    edited = []
+    summary_links = []
+    for r in reversed(records):
+        nid = r["id"]
+        _, polish = tracks.checked_polish(r)
+        if polish:
+            edited.append(dict(r, title=polish[0], text="\n".join(polish[1:])))
+        receipt = abstracts.published(r, progress)
+        if not receipt:
+            continue
+        en = receipt["candidate"]
+        original = base + f"articles/{nid}/"
+        rel = f"summaries/{nid}/"
+        summaries.append(dict(r, title=en["title"], text="\n".join(en["passages"])))
+        label = (
+            "English abstract"
+            if nid in selected
+            else "English abstract only · Full text in Japanese"
+        )
+        summary_links.append(
+            f'<li><a href="{rel}">{E(en["title"])}</a><span class="ka-meta">{label}</span></li>'
+        )
+        excerpts = "".join(
+            f'<blockquote>{E(line)}</blockquote><a href="{original}#extract-{E(anchor)}">Japanese source excerpt</a>'
+            for line, anchor in zip(
+                en["passages"], abstracts.inputs(r, progress)["anchors"]
+            )
+        )
+        note = (
+            "Author reviewed"
+            if receipt["review"] == "owner"
+            else "Source compared by AI editor · author review pending"
+        )
+        full = (
+            f' · <a href="../../articles/{nid}/">Full English translation</a>'
+            if nid in selected
+            else ""
+        )
+        b.page(
+            "en/" + rel + "index.html",
+            en["title"],
+            en["passages"][0],
+            f'<article><header><p>{label}</p><h1>{E(en["title"])}</h1><p>AI-assisted translation of selected excerpts · {note}</p></header><div id="article-body">{excerpts}</div><p><a href="{original}">Japanese original</a>{full}</p></article>',
+            lang="en",
+            og_type="article",
+            ld={
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                "inLanguage": "en",
+                "isBasedOn": {"@id": original},
+                "name": en["title"],
+            },
+        )
+    b.build_search(edited, analysis, taxonomy, prefix="edited-index/")
+    b.build_search(summaries, analysis, taxonomy, prefix="en/abstract-index/")
     menu = '<nav class="ka-chips"><a class="ka-chip" href="search/">Full-text search</a><a class="ka-chip" href="guide/">Reading guide</a><a class="ka-chip" href="glossary/">Concept dictionary</a><a class="ka-chip" href="feed.xml">English RSS</a></nav>'
     collection(
         "",
         "English translations",
         f"<h1>English translations</h1><p>{len(newest)} translated works · AI-assisted editions. Review status appears on each article.</p>{menu}"
-        + links(newest, ""),
+        + links(newest, "")
+        + (
+            f'<h2>English abstracts</h2><ul class="ka-list">{"".join(summary_links)}</ul>'
+            if summary_links
+            else ""
+        ),
     )
     b.build_search(english, analysis, taxonomy, prefix="en/")
     b.page(
@@ -420,6 +483,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges):
     paths = ["", "search/", "guide/", "glossary/"] + [
         "articles/" + r["id"] + "/" for r in newest
     ]
+    paths.extend("summaries/" + r["id"] + "/" for r in summaries)
     b.emit(
         "en/sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

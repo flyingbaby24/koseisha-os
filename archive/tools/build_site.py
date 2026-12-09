@@ -512,6 +512,7 @@ def main(argv: list[str] | None = None) -> int:
 <form class="ka-search" role="search" action="./" method="get"><label class="sr-only" for="q">{T("検索語", "Search terms")}</label>
 <input id="q" name="q" type="search" autocomplete="off" placeholder="構成者　capitalism　資本主義 AI" required>
 <button class="ka-btn" type="submit">{T("検索", "Search")}</button>
+<label>{T("記事版", "Edition")} <select id="f-edition" name="edition"><option value="original" data-ja="日本語原文" data-en="Japanese original">日本語原文</option><option value="formatted" data-ja="日本語体裁整理版" data-en="Japanese formatted text">日本語体裁整理版</option><option value="edited" data-ja="日本語推敲版" data-en="Japanese edited text">日本語推敲版</option><option value="english" data-ja="英語全文" data-en="Full English translation">英語全文</option><option value="abstract" data-ja="英語要旨" data-en="English abstract">英語要旨</option></select></label>
 <label>{T("テーマ", "Topic")} <select id="f-topic" name="topic"><option value="" data-ja="すべて" data-en="All">すべて</option>{topic_options}</select></label>
 <label>{T("年", "Year")} <select id="f-year" name="year"><option value="" data-ja="すべて" data-en="All">すべて</option>{year_options}</select></label></form>
 <p class="ka-note">{T("題名・本文・テーマ・概念を日本語と英語で全文検索します。空白で区切ると AND 検索。結果は公開日の新しい順で、人気による並べ替えはありません。", "Full-text search over titles, text, topics and concepts in Japanese and English. Separate words with spaces for AND. Results are newest first; nothing is ordered by popularity.")}</p>
@@ -541,7 +542,7 @@ def main(argv: list[str] | None = None) -> int:
 <li><a href="https://rights.jinn-project.com/" rel="noopener noreferrer"><strong>Jinn Rights</strong><span class="ka-meta">{T("権利と許諾の基盤", "Rights and licensing")}</span></a></li></ul></section>"""
     if selected_editions:
         home = home.replace("</h1>", '</h1><p><a class="ka-chip" href="en/">日本語整理版・英訳 / English editions</a></p>', 1)
-        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org, relation_edges)
+        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org, relation_edges, progress)
     page("index.html", "Knowledge Archive — 文章・思想・研究のアーカイブ · Jinn Project", "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。テーマ、年表、概念地図、日本語・英語の全文検索に対応。", home,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "@id": base_url(), "url": base_url(), "name": "Jinn Project Knowledge Archive", "description": "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。", "inLanguage": "ja", "publisher": org, "isPartOf": {"@id": site + "#website"}})
 

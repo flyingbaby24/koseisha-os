@@ -237,7 +237,16 @@ def published(r):
     return release(r, rows, stream, data)
 
 
-def run(nid, stop=lambda: False, retry=False):
+def article_lock(nid):
+    return common.import_lock(PRIVATE / (nid + ".lock"))
+
+
+def run(nid, stop=lambda: False, retry=False, *, candidate_only=True):
+    with article_lock(nid):
+        return _run(nid, stop, retry, candidate_only)
+
+
+def _run(nid, stop, retry, candidate_only):
     r = ed.article(nid)
     kind, rows, stream, recipe = prepare(r)
     path = PRIVATE / (nid + ".json")
@@ -282,7 +291,10 @@ def run(nid, stop=lambda: False, retry=False):
             x
             for x in rows
             if units[x["id"]]["state"] == "pending"
-            or (retry and units[x["id"]]["state"] == "review")
+            or (
+                (retry is True or (isinstance(retry, set) and x["id"] in retry))
+                and units[x["id"]]["state"] == "review"
+            )
         ]
     ):
         halted()
@@ -318,6 +330,8 @@ def run(nid, stop=lambda: False, retry=False):
             if sid not in out:
                 u.update(state="review", issue=error)
                 continue
+            u.pop("disposition", None)
+            u.pop("review", None)
             aligned = src.align(x, out[sid])
             u.update(en=aligned, state="fixed" if previous else "translated")
             u.setdefault("history", []).append(u["state"])
@@ -446,9 +460,83 @@ def run(nid, stop=lambda: False, retry=False):
             or qualified()
             or all(u["state"] == "owner" for u in units.values())
         ):
-            save_release(nid, state)
+            if not candidate_only:
+                save_release(nid, state)
         return "semantic"
     return "review"
+
+
+DISPOSITIONS = {
+    "mistranslation": "確認済み誤訳",
+    "structure": "構造破損",
+    "omission": "翻訳漏れ",
+    "acceptable": "許容表現差",
+    "false_positive": "検証の誤検出",
+    "uncertain": "判断不能",
+}
+
+
+def triage(unit):
+    if unit.get("disposition") in DISPOSITIONS:
+        return unit["disposition"]
+    if not unit.get("en"):
+        return "omission" if unit["state"] == "review" else "pending"
+    if unit["state"] == "review":
+        return "uncertain" if "review" in unit else "structure"
+    return (
+        "acceptable"
+        if unit.get("review", {}).get("verdict") == "minor"
+        else unit["state"]
+    )
+
+
+def classify(nid, sid, expected, category, reason):
+    if category not in DISPOSITIONS or not reason.strip():
+        raise ValueError("区分と原文対照の根拠を入力してください")
+    with article_lock(nid):
+        r = ed.article(nid)
+        _, rows, _, recipe = prepare(r)
+        path = PRIVATE / (nid + ".json")
+        state = common.read_json(path)
+        u = state["units"][sid]
+        if (
+            state["recipe"] != recipe
+            or state["source_hash"] != r["source_hash"]
+            or ed.digest(u) != expected
+        ):
+            raise ValueError("原文または候補が更新されています")
+        if category in {"acceptable", "false_positive"}:
+            return _correct(nid, sid, u["en"], expected, True, category, reason)
+        u.update(state="review", disposition=category, issue=reason)
+        state.pop("whole", None)
+        ed.atomic(path, state)
+
+
+def approve_article(nid, expected, note):
+    with article_lock(nid):
+        r = ed.article(nid)
+        _, rows, stream, recipe = prepare(r)
+        path = PRIVATE / (nid + ".json")
+        state = common.read_json(path, {})
+        if (
+            not note.strip()
+            or ed.digest(state) != expected
+            or state.get("recipe") != recipe
+        ):
+            raise ValueError("原文と現在の候補を開き直してください")
+        if not all(u.get("state") in GOOD for u in state["units"].values()):
+            raise ValueError("未解決区間を先に原文と照合してください")
+        state["whole"] = dict(
+            verdict="faithful",
+            windows=[dict(verdict="faithful", reason=note, reviewer="Owner")],
+        )
+        state["editorial"] = dict(
+            reviewer="Owner", conclusion=note, unit_digest=ed.digest(state["units"])
+        )
+        if not release(r, rows, stream, state):
+            raise ValueError("区間証跡と原文の検証に失敗しました")
+        ed.atomic(path, state)
+        save_release(nid, state)
 
 
 def batch(ids, stop=lambda: False, retry=False):
@@ -464,7 +552,7 @@ def batch(ids, stop=lambda: False, retry=False):
             results[nid] = "review"
             ed.atomic(PRIVATE / (nid + ".error.json"), dict(error=str(ex)))
         if results[nid] in {"review", "semantic"}:
-            path = common.META / "edition-english-state.json"
+            path = PRIVATE / "batch-status.json"
             index = common.read_json(path, {})
             index[nid] = dict(
                 hash=ed.article(nid)["source_hash"],
@@ -475,7 +563,12 @@ def batch(ids, stop=lambda: False, retry=False):
     return results
 
 
-def correct(nid, sid, candidate, expected, owner=False):
+def correct(nid, sid, candidate, expected, owner=False, disposition="", reason=""):
+    with article_lock(nid):
+        return _correct(nid, sid, candidate, expected, owner, disposition, reason)
+
+
+def _correct(nid, sid, candidate, expected, owner, disposition, reason):
     r = ed.article(nid)
     _, rows, _, recipe = prepare(r)
     row = next(x for x in rows if x["id"] == sid)
@@ -490,10 +583,29 @@ def correct(nid, sid, candidate, expected, owner=False):
     accept_shape(row, candidate)
     u = state["units"][sid]
     if owner:
-        if candidate != u.get("en") or u["state"] != "semantic":
+        if (
+            candidate == u.get("en")
+            and reason.strip()
+            and disposition in {"acceptable", "false_positive"}
+            and u["state"] in {"review", "semantic", "owner", "structure"}
+        ):
+            u["model_review"] = u.get("review", {})
+            u.update(
+                disposition=disposition,
+                review=dict(
+                    verdict="faithful",
+                    source_quote=row["source"],
+                    target_quote=accept_shape(row, candidate),
+                    reason=reason,
+                    reviewer="Owner",
+                ),
+                issue="",
+            )
+        elif candidate != u.get("en") or u["state"] != "semantic":
             raise ValueError("表示中の意味検証済みの訳が対象です")
         u["state"] = "owner"
     else:
+        u.pop("disposition", None)
         u.update(en=candidate, state="structure", issue="")
         u.pop("review", None)
         u.setdefault("history", []).append("fixed")

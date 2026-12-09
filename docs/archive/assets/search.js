@@ -2,7 +2,19 @@
 // docs.json (titles and dates) -> only the index shards the query needs -> the
 // article pages of the results being shown, to confirm the phrase and cut a snippet.
 (() => {
-  const base = new URL('../', location.href);
+  const root = new URL('../', document.currentScript.src);
+  const editionSelect = document.getElementById('f-edition');
+  const routes = {
+    original: ['', 'articles/', ''], formatted: ['', 'articles/', 'formatted/'],
+    edited: ['edited-index/', 'articles/', 'edited/'], english: ['en/', 'en/articles/', ''],
+    abstract: ['en/abstract-index/', 'en/summaries/', '']
+  };
+  const requested = new URLSearchParams(location.search).get('edition');
+  const edition = Object.hasOwn(routes, requested) ? requested : (location.pathname.includes('/en/search/') ? 'english' : 'original');
+  editionSelect.value = edition;
+  const [index, prefix, suffix] = routes[edition];
+  const base = new URL(index, root);
+  const articleURL = id => new URL(prefix + id + '/' + suffix, root);
   const form = document.querySelector('.ka-search');
   const input = document.getElementById('q');
   const topicSelect = document.getElementById('f-topic');
@@ -70,7 +82,7 @@
 
   function articleText(id) {
     if (!textCache.has(id)) {
-      textCache.set(id, fetch(new URL(`articles/${id}/`, base)).then(r => r.text()).then(html => {
+      textCache.set(id, fetch(articleURL(id)).then(r => r.text()).then(html => {
         const body = new DOMParser().parseFromString(html, 'text/html').getElementById('article-body');
         body.querySelectorAll('p,h1,h2,h3,h4,li,br,blockquote,figcaption').forEach(el => el.append('\n'));
         return body.textContent.replace(/\s*\n\s*/g, '\n').trim();
@@ -137,7 +149,7 @@
         const d = String(date); const iso = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`;
         const names = topicIdx.map(t => esc(say(meta.topics[t][1], meta.topics[t][2]))).join(' · ');
         const li = document.createElement('li');
-        li.innerHTML = `<a href="${new URL(`articles/${id}/`, base)}">${esc(title)}</a><span class="ka-meta"><time datetime="${iso}">${iso}</time>${names ? ' · ' + names : ''}${byLabel.length ? ' · ' + say('テーマ・概念に一致', 'matched by topic or concept') : ''}</span>${tokens.length ? `<p>${snippet(texts[i], tokens)}</p>` : ''}`;
+        li.innerHTML = `<a href="${articleURL(id)}">${esc(title)}</a><span class="ka-meta"><time datetime="${iso}">${iso}</time>${names ? ' · ' + names : ''}${byLabel.length ? ' · ' + say('テーマ・概念に一致', 'matched by topic or concept') : ''}</span>${tokens.length ? `<p>${snippet(texts[i], tokens)}</p>` : ''}`;
         list.append(li); added++; search.shown++;
       });
     }
@@ -151,15 +163,17 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     const params = new URLSearchParams();
+    params.set('edition', editionSelect.value);
     if (input.value.trim()) params.set('q', input.value.trim());
     if (topicSelect.value) params.set('topic', topicSelect.value);
     if (yearSelect.value) params.set('year', yearSelect.value);
     const lang = new URLSearchParams(location.search).get('lang');
     if (lang) params.set('lang', lang);
+    if (editionSelect.value !== edition) { location.search = params.toString(); return; }
     history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
     search(false);
   });
-  [topicSelect, yearSelect].forEach(el => el.addEventListener('change', () => form.requestSubmit()));
+  [editionSelect, topicSelect, yearSelect].forEach(el => el.addEventListener('change', () => form.requestSubmit()));
   more.addEventListener('click', () => search(true));
   input.removeAttribute('required');
   const params = new URLSearchParams(location.search);

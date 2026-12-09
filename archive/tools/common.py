@@ -79,9 +79,11 @@ def private_dir(imports: pathlib.Path) -> pathlib.Path:
 
 
 @contextlib.contextmanager
-def import_lock():
+def import_lock(lock_path=None):
     """The OS releases this lock even when an importer is interrupted."""
-    with (REPO / ".archive-import.lock").open("a+b") as lock:
+    path = lock_path or REPO / ".archive-import.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as lock:
         try:
             if os.name == "nt":
                 import msvcrt

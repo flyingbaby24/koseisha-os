@@ -1,0 +1,125 @@
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import edition_abstracts as ab
+import edition_direct as direct
+import edition_queue as queue
+import editions as ed
+
+
+class CandidateTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name)
+        self.r = dict(
+            id="n123456", source_hash="hash", title="題", html="<p>数は2。</p>"
+        )
+        self.progress = {
+            "n123456": dict(
+                hash="hash", genre="research", summary=[dict(id="a", text="数は2。")]
+            )
+        }
+        for ctx in (
+            patch.object(ab, "PRIVATE", self.root / "private"),
+            patch.object(ab, "PUBLIC", self.root / "public"),
+            patch.object(ed, "article", return_value=self.r),
+        ):
+            ctx.start()
+            self.addCleanup(ctx.stop)
+
+    def test_generation_and_model_verification_never_publish(self):
+        candidate = dict(title="Title", passages=["The number is 2."])
+        verdict = dict(
+            verdict="faithful",
+            source_quote="数は2",
+            target_quote="number is 2",
+            reason="numerical agreement",
+        )
+        with patch.object(
+            ed, "infer", side_effect=[{"n123456": candidate}, {"n123456": verdict}]
+        ):
+            ab.generate([self.r], self.progress)
+            ab.validate([self.r], self.progress)
+        state = ab.read(self.r, self.progress)
+        self.assertEqual(state["status"], "machine")
+        self.assertIsNone(ab.published(self.r, self.progress))
+        ab.approve(
+            self.r,
+            self.progress,
+            candidate,
+            "Codex",
+            "Compared the two source passages",
+            ed.digest(state),
+        )
+        self.assertEqual(ab.published(self.r, self.progress)["review"], "quality")
+        altered = {
+            "n123456": dict(
+                hash="hash", genre="research", summary=[dict(id="b", text="数は3。")]
+            )
+        }
+        self.assertIsNone(ab.published(self.r, altered))
+        self.assertEqual(ab.read(self.r, altered)["status"], "pending")
+
+    def test_edit_rejects_stale_snapshot_and_missing_excerpt(self):
+        state = ab.read(self.r, self.progress)
+        with self.assertRaises(ValueError):
+            ab.edit(
+                self.r,
+                self.progress,
+                dict(title="Title", passages=[]),
+                ed.digest(state),
+            )
+        with self.assertRaises(ValueError):
+            ab.edit(
+                self.r,
+                self.progress,
+                dict(title="Title", passages=["The number is 2."]),
+                "old",
+            )
+
+    def test_model_finding_is_provisional(self):
+        self.assertEqual(
+            direct.triage(
+                dict(state="review", en="not true", review=dict(verdict="major"))
+            ),
+            "uncertain",
+        )
+        self.assertEqual(
+            direct.triage(dict(state="review", issue="missing response")), "omission"
+        )
+        self.assertEqual(
+            direct.triage(dict(state="owner", disposition="false_positive")),
+            "false_positive",
+        )
+
+    def test_generation_counts_review_candidates_and_estimates_from_completed_work(
+        self,
+    ):
+        jobs = {
+            "a": dict(
+                full="candidate",
+                full_chars=100,
+                full_seconds=20,
+                full_review="review",
+                abstract="published",
+                abstract_chars=2,
+            ),
+            "b": dict(
+                full="partial", full_chars=50, abstract="pending", abstract_chars=3
+            ),
+        }
+        m = queue.summary(dict(jobs=jobs))
+        self.assertEqual(
+            (
+                m["full"]["remaining"],
+                m["full"]["review"],
+                m["full"]["chars_per_second"],
+            ),
+            (1, 1, 5),
+        )
+        self.assertIsNone(m["abstract"]["eta_hours"])

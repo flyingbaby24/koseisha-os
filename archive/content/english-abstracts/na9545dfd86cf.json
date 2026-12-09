@@ -1,0 +1,16 @@
+{
+ "id": "na9545dfd86cf",
+ "hash": "7d33afa10b13a326e73f339da428201eb6b62a28293b8a30a52c454983f18829",
+ "signature": "0f42e3ad5ae119cf2bfbe6dd6d4019c34d500e85111664ae38a829658a9c9880",
+ "candidate": {
+  "title": "Do Not Plug the Holes. Strengthen Verification.",
+  "passages": [
+   "Therefore, trust relying solely on secrets may become increasingly unstable in the future.",
+   "Perhaps a world where anyone can verify that history will become the new foundation of trust in the AI era."
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "命令形の題、秘密だけへの依存、将来の可能性、誰でも検証できる履歴という主語と仮説の強さを両抜粋で対照。",
+ "digest": "13b7049ae79a808c2b938141569cf1ed2c3830892862a8559e122df9b1bf7450"
+}

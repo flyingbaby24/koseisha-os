@@ -18,6 +18,8 @@ import editions
 import edition_pipeline as pipeline
 import edition_direct as direct
 import edition_tracks as tracks
+import edition_queue as worker
+import edition_abstracts as abstracts
 from edition_certify import publishable
 from edition_quality import LABELS
 
@@ -120,9 +122,141 @@ class EditionManager:
             ("Owner承認", lambda: self.review("owner")),
         ]:
             ttk.Button(bar, text=label, command=cmd).pack(side="left")
+        workers = ttk.Frame(self.top)
+        workers.pack(fill="x")
+        for label, cmd in [
+            ("全件候補生成・再開", self.start_queue),
+            ("バックグラウンド中断", worker.pause),
+            ("英語要旨の対照・承認", self.abstract_editor),
+            ("全文の公開承認", self.approve_full),
+        ]:
+            ttk.Button(workers, text=label, command=cmd).pack(side="left")
+        self.measure = ttk.Label(self.top, justify="left")
+        self.measure.pack(anchor="w")
+        self.monitor()
         self.log = tk.Text(self.top, height=9, wrap="word")
         self.log.pack(fill="both")
         self.refresh()
+
+    def start_queue(self):
+        pid = worker.launch()
+        self.message(f"非公開候補キューを起動しました（要求PID {pid}）")
+
+    def monitor(self):
+        state = worker.read()
+        parts = []
+        for key, label in (("full", "全文"), ("abstract", "英語要旨")):
+            m = state.get("metrics", {}).get(key)
+            if m:
+                speed = m["chars_per_second"]
+                eta = m["eta_hours"]
+                parts.append(
+                    f"{label}　残り {m['remaining']}/{m['total']}件　"
+                    + (
+                        f"{speed}原文字/秒　推定 {eta}時間"
+                        if speed
+                        else "速度・所要時間を計測中"
+                    )
+                )
+        if state.get("vram"):
+            parts.append("GPU全体 " + "/".join(map(str, state["vram"])) + " MiB")
+        self.measure.configure(
+            text="　".join(parts)
+            + "　"
+            + str(state.get("status", "未起動"))
+            + "　"
+            + str(state.get("active") or "")
+        )
+        self.top.after(5000, self.monitor)
+
+    def approve_full(self):
+        ids = self.rows.selection()
+        if len(ids) != 1:
+            return
+        nid = ids[0]
+        state = common.read_json(direct.PRIVATE / (nid + ".json"), {})
+        if not state:
+            return self.message("全文候補がありません")
+        note = simpledialog.askstring(
+            "全文の公開承認",
+            "日英対照後、記事全体の文脈を確認した根拠を記入してください",
+            parent=self.top,
+        )
+        if note:
+            try:
+                with common.import_lock():
+                    direct.approve_article(nid, editions.digest(state), note)
+                self.message(
+                    nid + " の全文公開を承認しました。静的サイト生成で反映します。"
+                )
+            except (ValueError, SystemExit) as e:
+                self.message(str(e))
+
+    def abstract_editor(self):
+        ids = self.rows.selection()
+        if len(ids) != 1:
+            return
+        nid = ids[0]
+        r = editions.article(nid)
+        progress = common.read_json(worker.BUILD, {})
+        try:
+            state = abstracts.read(r, progress)
+        except ValueError as e:
+            return self.message(str(e))
+        if not state.get("candidate"):
+            return self.message("英語要旨候補は未生成です")
+        win = tk.Toplevel(self.top)
+        win.title("英語要旨を原文と対照 · " + nid)
+        texts = []
+        for a, b in zip(
+            [r["title"], *state["source"]["passages"]],
+            [state["candidate"]["title"], *state["candidate"]["passages"]],
+        ):
+            ttk.Label(win, text=a, wraplength=790).pack(anchor="w")
+            box = tk.Text(win, height=3, width=95, wrap="word")
+            box.insert("1.0", b)
+            box.pack()
+            texts.append(box)
+        ttk.Label(
+            win,
+            text=str(state.get("flags", [])) + " " + str(state.get("review", {})),
+            wraplength=790,
+        ).pack()
+
+        def save(publish=False):
+            values = [t.get("1.0", "end-1c") for t in texts]
+            candidate = dict(title=values[0], passages=values[1:])
+            note = (
+                simpledialog.askstring(
+                    "原文照合", "確認の根拠を記入してください", parent=win
+                )
+                if publish
+                else ""
+            )
+            if publish and not note:
+                return
+            try:
+                with common.import_lock():
+                    if publish:
+                        abstracts.approve(
+                            r,
+                            progress,
+                            candidate,
+                            "Owner",
+                            note,
+                            editions.digest(state),
+                            owner=True,
+                        )
+                    else:
+                        abstracts.edit(r, progress, candidate, editions.digest(state))
+                win.destroy()
+            except (ValueError, SystemExit) as e:
+                messagebox.showerror("保存", str(e), parent=win)
+
+        ttk.Button(win, text="非公開で修正を保存", command=save).pack(side="left")
+        ttk.Button(win, text="Ownerとして公開承認", command=lambda: save(True)).pack(
+            side="left"
+        )
 
     def track_progress(self):
         data = common.read_json(common.OUT / "data" / "edition-progress.json", {})
@@ -243,14 +377,19 @@ class EditionManager:
             nonlocal state
             state = common.read_json(path)
             box.delete(0, "end")
-            for x in rows:
+            for x in displayed:
                 u = state["units"][x["id"]]
-                box.insert("end", tracks.STATES[u["state"]] + "　" + x["source"][:70])
+                box.insert(
+                    "end",
+                    direct.DISPOSITIONS.get(direct.triage(u), tracks.STATES[u["state"]])
+                    + "　"
+                    + x["source"][:70],
+                )
 
         def show(event=None):
             if not box.curselection():
                 return
-            x = rows[box.curselection()[0]]
+            x = displayed[box.curselection()[0]]
             u = state["units"][x["id"]]
             fields.delete("1.0", "end")
             fields.insert(
@@ -268,7 +407,7 @@ class EditionManager:
             if not box.curselection():
                 return
             index = box.curselection()[0]
-            sid = rows[index]["id"]
+            sid = displayed[index]["id"]
             try:
                 with common.import_lock():
                     direct.correct(
@@ -284,6 +423,52 @@ class EditionManager:
             box.selection_set(index)
             show()
 
+        priority = {"mistranslation": 0, "structure": 0, "omission": 0, "uncertain": 1}
+        displayed = sorted(
+            rows, key=lambda x: priority.get(direct.triage(state["units"][x["id"]]), 2)
+        )
+        category = ttk.Combobox(
+            win, state="readonly", values=list(direct.DISPOSITIONS.values())
+        )
+        category.set(direct.DISPOSITIONS["uncertain"])
+        category.pack()
+
+        def classify():
+            if not box.curselection():
+                return
+            sid = displayed[box.curselection()[0]]["id"]
+            reason = simpledialog.askstring(
+                "原文と訳文の照合", "根拠と該当箇所を記入してください", parent=win
+            )
+            if not reason:
+                return
+            try:
+                code = next(
+                    k for k, v in direct.DISPOSITIONS.items() if v == category.get()
+                )
+                direct.classify(
+                    nid, sid, editions.digest(state["units"][sid]), code, reason
+                )
+                refresh()
+            except (ValueError, SystemExit) as e:
+                messagebox.showerror("照合", str(e), parent=win)
+
+        ttk.Button(win, text="区間の判定を保存", command=classify).pack(side="left")
+
+        def regenerate():
+            if not box.curselection():
+                return
+            sid = displayed[box.curselection()[0]]["id"]
+
+            def go():
+                ensure_ollama()
+                return direct.run(nid, self.stop.is_set, {sid})
+
+            self.submit(go)
+
+        ttk.Button(win, text="選択した問題区間を再生成", command=regenerate).pack(
+            side="left"
+        )
         box.bind("<<ListboxSelect>>", show)
         ttk.Button(win, text="修正を保存して再検証対象にする", command=save).pack(
             side="left"
