@@ -22,12 +22,12 @@ def read():
     return common.read_json(STATE, {})
 
 
-def launch():
+def launch(stream="both"):
     ROOT.mkdir(parents=True, exist_ok=True)
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     with (ROOT / "worker.log").open("ab") as log:
         return subprocess.Popen(
-            [sys.executable, str(Path(__file__).resolve())],
+            [sys.executable, str(Path(__file__).resolve()), "--stream", stream],
             cwd=common.REPO,
             stdout=log,
             stderr=log,
@@ -91,13 +91,38 @@ def scan(state, progress):
         j = dict(previous.get(nid, {}))
         if j.get("hash") != entry["source_hash"] or j.get("pipeline") != direct.RECIPE:
             j = dict(hash=entry["source_hash"], pipeline=direct.RECIPE, full="pending")
-        j["full_chars"] = max(1, len(r["text"]) + len(r["title"]))
+        j["full_chars"] = max(1, len(direct.visible(r["html"])) + len(r["title"]))
         # The build invalidates public paths on source changes.
         current = progress.get(nid, {}).get("hash") == j["hash"]
         if current and (common.OUT / "en/articles" / nid / "index.html").is_file():
             j["full"] = "published"
         elif j["full"] == "published":
             j["full"] = "pending"
+        if j["full"] != "published":
+            prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
+            if prior.get("source_hash") == j["hash"] and prior.get("units"):
+                if prior.get("recipe") == direct.prepare(r)[3]:
+                    units = list(prior["units"].values())
+                    j["full"] = (
+                        "candidate" if all(u.get("en") for u in units) else "partial"
+                    )
+                    j["full_review"] = (
+                        "pending"
+                        if any(
+                            u["state"]
+                            in {"structure", "pending", "translated", "fixed"}
+                            for u in units
+                        )
+                        else "review"
+                        if any(u["state"] == "review" for u in units)
+                        else "semantic"
+                        if prior.get("whole", {}).get("verdict") == "faithful"
+                        else "pending"
+                    )
+                else:
+                    j["full"] = "pending"
+            else:
+                j["full"] = "pending"
         try:
             a = abstracts.read(r, progress)
             if j.get("abstract_signature") != a["signature"]:
@@ -124,7 +149,7 @@ def flush(state, **updates):
     ed.atomic(STATE, state)
 
 
-def run(limit=None):
+def run(limit=None, stream="both"):
     from edition_gui import ensure_ollama
 
     ROOT.mkdir(parents=True, exist_ok=True)
@@ -142,10 +167,14 @@ def run(limit=None):
             while not PAUSE.exists() and (limit is None or count < limit):
                 jobs = state["jobs"]
                 # Interleave both streams so long texts cannot starve shorter abstracts.
-                keys = ("full", "abstract", "verify")
+                keys = {
+                    "both": ("full", "abstract", "verify"),
+                    "full": ("full",),
+                    "abstract": ("abstract", "verify"),
+                }[stream]
                 selected = []
-                for offset in range(3):
-                    task = keys[(count + offset) % 3]
+                for offset in range(len(keys)):
+                    task = keys[(count + offset) % len(keys)]
                     for nid, j in jobs.items():
                         if (task, nid) in attempts:
                             continue
@@ -156,6 +185,11 @@ def run(limit=None):
                             )
                             if task == "verify"
                             else j[task] in {"pending", "partial"}
+                            or (
+                                task == "full"
+                                and j[task] == "candidate"
+                                and j.get("full_review") == "pending"
+                            )
                         )
                         if not ready:
                             continue
@@ -233,4 +267,8 @@ def run(limit=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
-    run(parser.parse_args().limit)
+    parser.add_argument(
+        "--stream", choices=["both", "full", "abstract"], default="both"
+    )
+    args = parser.parse_args()
+    run(args.limit, args.stream)

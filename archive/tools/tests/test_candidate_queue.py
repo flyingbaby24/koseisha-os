@@ -32,6 +32,16 @@ class CandidateTests(unittest.TestCase):
             ctx.start()
             self.addCleanup(ctx.stop)
 
+    def test_queue_scans_raw_importer_shape_and_retains_both_tracks(self):
+        state = {}
+        with patch.object(
+            ed, "manifest", return_value={self.r["id"]: {"source_hash": "hash"}}
+        ):
+            queue.scan(state, self.progress)
+        job = state["jobs"][self.r["id"]]
+        self.assertGreater(job["full_chars"], 0)
+        self.assertEqual((job["full"], job["abstract"]), ("pending", "pending"))
+
     def test_generation_and_model_verification_never_publish(self):
         candidate = dict(title="Title", passages=["The number is 2."])
         verdict = dict(
