@@ -67,11 +67,20 @@ def summary(state):
             j
             for j in jobs
             if j.get(key + "_seconds", 0)
-            and j[key] == "candidate"
+            and (
+                j[key] == "candidate"
+                or (key == "full" and j.get("full_observed_chars", 0) > 0)
+            )
             and j.get(key + "_timed", True)
         ]
         secs = sum(j[key + "_seconds"] for j in completed)
-        chars = sum(j[key + "_chars"] for j in completed)
+        chars = sum(
+            j.get(key + "_observed_chars", j[key + "_chars"]) for j in completed
+        )
+        remaining_chars = sum(
+            max(0, j[key + "_chars"] - j.get(key + "_observed_chars", 0))
+            for j in pending
+        )
         rate = chars / secs if secs else None
         metrics[key] = dict(
             total=len(jobs),
@@ -82,11 +91,18 @@ def summary(state):
             candidates=sum(j[key] == "candidate" for j in jobs),
             review=sum(j.get(key + "_review") == "review" for j in jobs),
             chars_per_second=round(rate, 2) if rate else None,
-            eta_hours=round(sum(j[key + "_chars"] for j in pending) / rate / 3600, 2)
-            if rate
-            else None,
+            eta_hours=round(remaining_chars / rate / 3600, 2) if rate else None,
         )
     return metrics
+
+
+def observe(job, rows, checkpoint):
+    job["full_chars"] = sum(len(row["source"]) for row in rows)
+    job["full_observed_chars"] = sum(
+        len(row["source"])
+        for row in rows
+        if checkpoint["units"].get(row["id"], {}).get("en")
+    )
 
 
 def scan(state, progress):
@@ -117,7 +133,9 @@ def scan(state, progress):
         try:
             prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
             if prior.get("source_hash") == j["hash"] and prior.get("units"):
-                if prior.get("recipe") == direct.prepare(r)[3]:
+                _, rows, _, recipe = direct.prepare(r)
+                if prior.get("recipe") == recipe:
+                    observe(j, rows, prior)
                     units = list(prior["units"].values())
                     j["full"] = (
                         "candidate" if all(u.get("en") for u in units) else "partial"
@@ -149,7 +167,7 @@ def scan(state, progress):
                 abstract_signature=a["signature"],
                 abstract_chars=len(a["source"]["title"])
                 + sum(map(len, a["source"]["passages"])),
-                abstract="candidate" if a.get("candidate") else "pending",
+                abstract=abstracts.stage(a),
                 abstract_review=a.get("status"),
                 abstract_seconds=a.get("seconds", 0),
             )
@@ -239,6 +257,10 @@ def run(limit=None, stream="both"):
                         candidate = common.read_json(
                             direct.PRIVATE / (nid + ".json"), {}
                         )
+                        if candidate.get("units"):
+                            observe(
+                                jobs[nid], direct.prepare(ed.article(nid))[1], candidate
+                            )
                         complete = bool(candidate.get("units")) and all(
                             u.get("en") for u in candidate["units"].values()
                         )
@@ -256,9 +278,7 @@ def run(limit=None, stream="both"):
                         for r in rows:
                             a = abstracts.read(r, progress)
                             jobs[r["id"]].update(
-                                abstract="candidate"
-                                if a.get("candidate")
-                                else "pending",
+                                abstract=abstracts.stage(a),
                                 abstract_review=a["status"],
                                 abstract_seconds=a.get("seconds", 0),
                             )

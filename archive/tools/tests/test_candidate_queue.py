@@ -52,7 +52,12 @@ class CandidateTests(unittest.TestCase):
             reason="numerical agreement",
         )
         with patch.object(
-            ed, "infer", side_effect=[{"n123456": candidate}, {"n123456": verdict}]
+            ed,
+            "infer",
+            side_effect=[
+                {"n123456": {"title": "Title", "excerpts": {"a": "The number is 2."}}},
+                {"n123456": verdict},
+            ],
         ):
             ab.generate([self.r], self.progress)
             ab.validate([self.r], self.progress)
@@ -109,6 +114,44 @@ class CandidateTests(unittest.TestCase):
                 dict(title="Title", passages=["The number is 2."]),
                 "old",
             )
+
+    def test_incomplete_saved_abstract_resumes_by_source_anchor(self):
+        state = ab.read(self.r, self.progress)
+        state.update(
+            candidate=dict(title="Old title", passages=[]), status="incomplete"
+        )
+        ed.atomic(ab.PRIVATE / (self.r["id"] + ".json"), state)
+        self.assertEqual(ab.stage(state), "partial")
+        with patch.object(
+            ed,
+            "infer",
+            return_value={
+                self.r["id"]: {"title": "Title", "excerpts": {"a": "The number is 2."}}
+            },
+        ) as infer:
+            ab.generate([self.r], self.progress)
+            ab.generate([self.r], self.progress)
+            self.assertEqual(infer.call_count, 1)
+        repaired = ab.read(self.r, self.progress)
+        self.assertEqual(ab.stage(repaired), "candidate")
+        self.assertTrue(list((self.root / "abstract-repairs").glob("*.json")))
+        self.assertIsNone(ab.published(self.r, self.progress))
+
+    def test_rate_includes_measured_partial_work_without_counting_missing_text(self):
+        jobs = {
+            "a": dict(
+                full="partial",
+                full_chars=100,
+                full_observed_chars=80,
+                full_seconds=40,
+                abstract="pending",
+                abstract_chars=20,
+            )
+        }
+        metrics = queue.summary({"jobs": jobs})["full"]
+        self.assertEqual(metrics["remaining"], 1)
+        self.assertEqual(metrics["chars_per_second"], 2)
+        self.assertEqual(metrics["eta_hours"], round(10 / 3600, 2))
 
     def test_original_concept_cannot_silently_turn_into_generic_composer(self):
         src = {"title": "構成者の思考", "passages": ["原文"]}

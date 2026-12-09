@@ -12,8 +12,6 @@ from edition_quality import english_checks
 PRIVATE = ed.CACHE / "abstracts"
 PUBLIC = common.CONTENT / "english-abstracts"
 VERSION = "source-extracts-1"
-TEXT_LIST = {"type": "array", "items": ed.TEXT}
-FIELDS = ed.shape({"title": ed.TEXT, "passages": TEXT_LIST})
 
 
 def inputs(r, progress):
@@ -30,6 +28,23 @@ def inputs(r, progress):
 
 def signature(r, src):
     return ed.digest([VERSION, r["source_hash"], src, direct.MODEL, ed.glossary(r)])
+
+
+def complete(src, candidate):
+    return bool(
+        isinstance(candidate, dict)
+        and isinstance(candidate.get("title"), str)
+        and candidate["title"].strip()
+        and isinstance(candidate.get("passages"), list)
+        and len(candidate["passages"]) == len(src["passages"])
+        and all(isinstance(v, str) and v.strip() for v in candidate["passages"])
+    )
+
+
+def stage(state):
+    if complete(state["source"], state.get("candidate")):
+        return "candidate"
+    return "partial" if state.get("candidate") else "pending"
 
 
 def issues(r, src, candidate):
@@ -89,7 +104,15 @@ def read(r, progress):
 
 def store_if_current(r, progress, candidate, expected):
     with common.import_lock(PRIVATE / (r["id"] + ".lock")):
-        if ed.digest(read(r, progress)) == expected:
+        old = read(r, progress)
+        if ed.digest(old) == expected:
+            if old.get("candidate") and old["candidate"] != candidate.get("candidate"):
+                ed.atomic(
+                    PRIVATE.parent
+                    / "abstract-repairs"
+                    / (r["id"] + "-" + ed.digest(old["candidate"]) + ".json"),
+                    old,
+                )
             ed.atomic(PRIVATE / (r["id"] + ".json"), candidate)
 
 
@@ -97,7 +120,7 @@ def generate(records, progress, force=False):
     pending = {}
     for r in records:
         state = read(r, progress)
-        if force or state.get("candidate") is None:
+        if force or not complete(state["source"], state.get("candidate")):
             pending[r["id"]] = (r, state)
     if not pending:
         return
@@ -105,7 +128,7 @@ def generate(records, progress, force=False):
     request = {
         k: dict(
             title=v["source"]["title"],
-            excerpts=v["source"]["passages"],
+            excerpts=dict(zip(v["source"]["anchors"], v["source"]["passages"])),
             genre=v["source"]["genre"],
             glossary=ed.glossary(r),
         )
@@ -115,9 +138,21 @@ def generate(records, progress, force=False):
     try:
         candidates = ed.infer(
             direct.MODEL,
-            "Translate each original Japanese title and each ordered source excerpt into English. Each key is a different article. Keep passage count, quoted speech, names, quantities, polarity, subject, object, modality and literary register. Do not summarize, explain or add conclusions. Follow the supplied glossary in context.",
+            "Translate each original Japanese title and each ordered source excerpt into English. Return one translation under each original excerpt ID, even when two texts repeat. Each outer key is a different article. Keep passage count, quoted speech, names, quantities, polarity, subject, object, modality and literary register. Do not summarize, explain or add conclusions. Follow the supplied glossary in context.",
             request,
-            ed.shape({k: FIELDS for k in request}),
+            ed.shape(
+                {
+                    k: ed.shape(
+                        {
+                            "title": ed.TEXT,
+                            "excerpts": ed.shape(
+                                {sid: ed.TEXT for sid in req["excerpts"]}
+                            ),
+                        }
+                    )
+                    for k, req in request.items()
+                }
+            ),
             context=12288,
             output=4200,
         )
@@ -134,13 +169,23 @@ def generate(records, progress, force=False):
         return
     cost = (time.monotonic() - start) / len(pending)
     for k, (r, v) in pending.items():
-        candidate = candidates.get(k)
+        result = candidates.get(k)
+        parts = result.get("excerpts") if isinstance(result, dict) else None
+        candidate = (
+            dict(
+                title=result.get("title", ""),
+                passages=[parts.get(sid, "") for sid in v["source"]["anchors"]],
+            )
+            if isinstance(parts, dict)
+            else None
+        )
         flags = issues(r, v["source"], candidate)
         v.update(
-            status="candidate" if candidate else "incomplete",
+            status="candidate" if complete(v["source"], candidate) else "incomplete",
             candidate=candidate,
             flags=flags,
-            seconds=round(cost, 3),
+            seconds=round(v.get("seconds", 0) + cost, 3),
+            checks_version=2,
         )
         v.pop("review", None)
         store_if_current(r, progress, v, expected[k])
