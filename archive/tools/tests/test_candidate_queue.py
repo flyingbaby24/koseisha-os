@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import common
 import edition_abstracts as ab
 import edition_direct as direct
 import edition_queue as queue
@@ -74,6 +75,23 @@ class CandidateTests(unittest.TestCase):
         }
         self.assertIsNone(ab.published(self.r, altered))
         self.assertEqual(ab.read(self.r, altered)["status"], "pending")
+
+    def test_published_full_text_still_gets_an_independent_candidate(self):
+        out = self.root / "public-site"
+        published = out / "en/articles" / self.r["id"] / "index.html"
+        published.parent.mkdir(parents=True)
+        published.write_text("Published full edition", encoding="utf8")
+        with (
+            patch.object(common, "OUT", out),
+            patch.object(
+                ed, "manifest", return_value={self.r["id"]: {"source_hash": "hash"}}
+            ),
+        ):
+            state = {}
+            queue.scan(state, self.progress)
+            m = queue.summary(state)
+            self.assertTrue(state["jobs"][self.r["id"]]["full_public"])
+            self.assertEqual((m["full"]["remaining"], m["full"]["published"]), (1, 1))
 
     def test_edit_rejects_stale_snapshot_and_missing_excerpt(self):
         state = ab.read(self.r, self.progress)

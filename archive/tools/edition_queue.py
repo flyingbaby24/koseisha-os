@@ -76,7 +76,9 @@ def summary(state):
         metrics[key] = dict(
             total=len(jobs),
             remaining=len(pending),
-            published=sum(j[key] == "published" for j in jobs),
+            published=sum(
+                bool(j.get(key + "_public", j[key] == "published")) for j in jobs
+            ),
             candidates=sum(j[key] == "candidate" for j in jobs),
             review=sum(j.get(key + "_review") == "review" for j in jobs),
             chars_per_second=round(rate, 2) if rate else None,
@@ -109,38 +111,34 @@ def scan(state, progress):
         j["full_chars"] = max(1, len(direct.visible(r["html"])) + len(r["title"]))
         # The build invalidates public paths on source changes.
         current = progress.get(nid, {}).get("hash") == j["hash"]
-        if current and (common.OUT / "en/articles" / nid / "index.html").is_file():
-            j["full"] = "published"
-        elif j["full"] == "published":
-            j["full"] = "pending"
+        j["full_public"] = bool(
+            current and (common.OUT / "en/articles" / nid / "index.html").is_file()
+        )
         try:
-            if j["full"] != "published":
-                prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
-                if prior.get("source_hash") == j["hash"] and prior.get("units"):
-                    if prior.get("recipe") == direct.prepare(r)[3]:
-                        units = list(prior["units"].values())
-                        j["full"] = (
-                            "candidate"
-                            if all(u.get("en") for u in units)
-                            else "partial"
+            prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
+            if prior.get("source_hash") == j["hash"] and prior.get("units"):
+                if prior.get("recipe") == direct.prepare(r)[3]:
+                    units = list(prior["units"].values())
+                    j["full"] = (
+                        "candidate" if all(u.get("en") for u in units) else "partial"
+                    )
+                    j["full_review"] = (
+                        "pending"
+                        if any(
+                            u["state"]
+                            in {"structure", "pending", "translated", "fixed"}
+                            for u in units
                         )
-                        j["full_review"] = (
-                            "pending"
-                            if any(
-                                u["state"]
-                                in {"structure", "pending", "translated", "fixed"}
-                                for u in units
-                            )
-                            else "review"
-                            if any(u["state"] == "review" for u in units)
-                            else "semantic"
-                            if prior.get("whole", {}).get("verdict") == "faithful"
-                            else "pending"
-                        )
-                    else:
-                        j["full"] = "pending"
+                        else "review"
+                        if any(u["state"] == "review" for u in units)
+                        else "semantic"
+                        if prior.get("whole", {}).get("verdict") == "faithful"
+                        else "pending"
+                    )
                 else:
                     j["full"] = "pending"
+            else:
+                j["full"] = "pending"
         except (OSError, ValueError, KeyError, TypeError) as error:
             j.update(full="hold", full_review="review", full_error=str(error))
         try:
@@ -155,8 +153,7 @@ def scan(state, progress):
                 abstract_review=a.get("status"),
                 abstract_seconds=a.get("seconds", 0),
             )
-            if abstracts.published(r, progress):
-                j["abstract"] = "published"
+            j["abstract_public"] = bool(abstracts.published(r, progress))
         except (OSError, TypeError, ValueError, KeyError) as e:
             j.update(abstract="hold", abstract_chars=0, abstract_error=str(e))
         jobs[nid] = j
