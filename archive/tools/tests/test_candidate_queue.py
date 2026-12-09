@@ -92,6 +92,28 @@ class CandidateTests(unittest.TestCase):
                 "old",
             )
 
+    def test_original_concept_cannot_silently_turn_into_generic_composer(self):
+        src = {"title": "構成者の思考", "passages": ["原文"]}
+        flags = ab.issues(
+            self.r,
+            src,
+            {"title": "A composer's thinking", "passages": ["Original text"]},
+        )
+        self.assertIn("glossary: 構成者 → Kōseisha", flags)
+
+    def test_damaged_private_translation_does_not_block_summary(self):
+        with (
+            patch.object(direct, "PRIVATE", self.root),
+            patch.object(
+                ed, "manifest", return_value={self.r["id"]: {"source_hash": "hash"}}
+            ),
+        ):
+            (self.root / (self.r["id"] + ".json")).write_text("{", encoding="utf8")
+            state = {}
+            queue.scan(state, self.progress)
+            job = state["jobs"][self.r["id"]]
+            self.assertEqual((job["full"], job["abstract"]), ("hold", "pending"))
+
     def test_model_finding_is_provisional(self):
         self.assertEqual(
             direct.triage(

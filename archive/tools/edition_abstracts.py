@@ -7,6 +7,7 @@ import common
 import editions as ed
 import edition_direct as direct
 import edition_segments as seg
+from edition_quality import english_checks
 
 PRIVATE = ed.CACHE / "abstracts"
 PUBLIC = common.CONTENT / "english-abstracts"
@@ -39,6 +40,7 @@ def issues(r, src, candidate):
     ):
         return ["missing"]
     issues = []
+    terminology = common.read_json(common.CONTENT / "edition-glossary.json", {})
     for a, b in zip(
         [src["title"], *src["passages"]],
         [candidate.get("title"), *candidate["passages"]],
@@ -48,13 +50,19 @@ def issues(r, src, candidate):
             continue
         if seg.JP.search(b) or re.search(r"⟦|⟧|<[^>]+>", b):
             issues.append("structure")
-        if not seg.same_quantities(a, b):
-            issues.append("quantity_check")
-        for name, forms in common.read_json(
-            common.META / "edition-names.json", {}
-        ).items():
-            if name in a and not any(v.casefold() in b.casefold() for v in forms):
-                issues.append("name_check")
+        issues.extend(
+            x["code"]
+            for x in english_checks(
+                {"id": "excerpt", "text": a, "role": "text"}, {"en": b}
+            )
+        )
+        for term in terminology.values():
+            if term.get("kind") == "Jinn concept" and any(
+                alias in a for alias in term.get("aliases", [])
+            ):
+                name = term["en"].split(" (")[0]
+                if name.casefold() not in b.casefold():
+                    issues.append("glossary: " + term["ja"] + " → " + name)
     return list(dict.fromkeys(issues))
 
 
@@ -64,6 +72,10 @@ def read(r, progress):
     proof = signature(r, src)
     old = common.read_json(path, {})
     if old.get("signature") == proof:
+        if old.get("candidate") and old.get("checks_version") != 2:
+            old.update(flags=issues(r, src, old["candidate"]), checks_version=2)
+            if old["status"] == "machine" and old["flags"]:
+                old["status"] = "review"
         return old
     return dict(
         id=r["id"],
@@ -75,6 +87,12 @@ def read(r, progress):
     )
 
 
+def store_if_current(r, progress, candidate, expected):
+    with common.import_lock(PRIVATE / (r["id"] + ".lock")):
+        if ed.digest(read(r, progress)) == expected:
+            ed.atomic(PRIVATE / (r["id"] + ".json"), candidate)
+
+
 def generate(records, progress, force=False):
     pending = {}
     for r in records:
@@ -83,6 +101,7 @@ def generate(records, progress, force=False):
             pending[r["id"]] = (r, state)
     if not pending:
         return
+    expected = {k: ed.digest(v) for k, (_, v) in pending.items()}
     request = {
         k: dict(
             title=v["source"]["title"],
@@ -109,9 +128,9 @@ def generate(records, progress, force=False):
             generate(rows[:mid], progress, force)
             generate(rows[mid:], progress, force)
             return
-        for k, (_, v) in pending.items():
+        for k, (r, v) in pending.items():
             v.update(status="interrupted", error=str(exc))
-            ed.atomic(PRIVATE / (k + ".json"), v)
+            store_if_current(r, progress, v, expected[k])
         return
     cost = (time.monotonic() - start) / len(pending)
     for k, (r, v) in pending.items():
@@ -124,7 +143,7 @@ def generate(records, progress, force=False):
             seconds=round(cost, 3),
         )
         v.pop("review", None)
-        ed.atomic(PRIVATE / (k + ".json"), v)
+        store_if_current(r, progress, v, expected[k])
 
 
 def validate(records, progress):
@@ -173,18 +192,16 @@ def validate(records, progress):
             and any(q[key] in x for x in texts)
             for key, texts in (("source_quote", source), ("target_quote", target))
         )
-        with common.import_lock(PRIVATE / (k + ".lock")):
-            if ed.digest(common.read_json(PRIVATE / (k + ".json"), {})) != ed.digest(v):
-                continue
-            v.update(
-                status="machine"
-                if grounded
-                and not v["flags"]
-                and q.get("verdict") in {"faithful", "wording"}
-                else "review",
-                review=dict(q, model=direct.REVIEWER, grounded=grounded),
-            )
-            ed.atomic(PRIVATE / (k + ".json"), v)
+        expected = ed.digest(v)
+        v.update(
+            status="machine"
+            if grounded
+            and not v["flags"]
+            and q.get("verdict") in {"faithful", "wording"}
+            else "review",
+            review=dict(q, model=direct.REVIEWER, grounded=grounded),
+        )
+        store_if_current(ed.article(k), progress, v, expected)
 
 
 def edit(r, progress, candidate, expected):

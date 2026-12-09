@@ -64,7 +64,11 @@ def summary(state):
     for key in ("full", "abstract"):
         pending = [j for j in jobs if j[key] not in {"candidate", "published"}]
         completed = [
-            j for j in jobs if j.get(key + "_seconds", 0) and j[key] == "candidate"
+            j
+            for j in jobs
+            if j.get(key + "_seconds", 0)
+            and j[key] == "candidate"
+            and j.get(key + "_timed", True)
         ]
         secs = sum(j[key + "_seconds"] for j in completed)
         chars = sum(j[key + "_chars"] for j in completed)
@@ -87,10 +91,21 @@ def scan(state, progress):
     previous = state.get("jobs", {})
     jobs = {}
     for nid, entry in ed.manifest().items():
-        r = ed.article(nid)
         j = dict(previous.get(nid, {}))
         if j.get("hash") != entry["source_hash"] or j.get("pipeline") != direct.RECIPE:
             j = dict(hash=entry["source_hash"], pipeline=direct.RECIPE, full="pending")
+        try:
+            r = ed.article(nid)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            jobs[nid] = dict(
+                j,
+                full="hold",
+                abstract="hold",
+                full_chars=0,
+                abstract_chars=0,
+                source_error=str(error),
+            )
+            continue
         j["full_chars"] = max(1, len(direct.visible(r["html"])) + len(r["title"]))
         # The build invalidates public paths on source changes.
         current = progress.get(nid, {}).get("hash") == j["hash"]
@@ -98,31 +113,36 @@ def scan(state, progress):
             j["full"] = "published"
         elif j["full"] == "published":
             j["full"] = "pending"
-        if j["full"] != "published":
-            prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
-            if prior.get("source_hash") == j["hash"] and prior.get("units"):
-                if prior.get("recipe") == direct.prepare(r)[3]:
-                    units = list(prior["units"].values())
-                    j["full"] = (
-                        "candidate" if all(u.get("en") for u in units) else "partial"
-                    )
-                    j["full_review"] = (
-                        "pending"
-                        if any(
-                            u["state"]
-                            in {"structure", "pending", "translated", "fixed"}
-                            for u in units
+        try:
+            if j["full"] != "published":
+                prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
+                if prior.get("source_hash") == j["hash"] and prior.get("units"):
+                    if prior.get("recipe") == direct.prepare(r)[3]:
+                        units = list(prior["units"].values())
+                        j["full"] = (
+                            "candidate"
+                            if all(u.get("en") for u in units)
+                            else "partial"
                         )
-                        else "review"
-                        if any(u["state"] == "review" for u in units)
-                        else "semantic"
-                        if prior.get("whole", {}).get("verdict") == "faithful"
-                        else "pending"
-                    )
+                        j["full_review"] = (
+                            "pending"
+                            if any(
+                                u["state"]
+                                in {"structure", "pending", "translated", "fixed"}
+                                for u in units
+                            )
+                            else "review"
+                            if any(u["state"] == "review" for u in units)
+                            else "semantic"
+                            if prior.get("whole", {}).get("verdict") == "faithful"
+                            else "pending"
+                        )
+                    else:
+                        j["full"] = "pending"
                 else:
                     j["full"] = "pending"
-            else:
-                j["full"] = "pending"
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            j.update(full="hold", full_review="review", full_error=str(error))
         try:
             a = abstracts.read(r, progress)
             if j.get("abstract_signature") != a["signature"]:
@@ -137,7 +157,7 @@ def scan(state, progress):
             )
             if abstracts.published(r, progress):
                 j["abstract"] = "published"
-        except (ValueError, KeyError) as e:
+        except (OSError, TypeError, ValueError, KeyError) as e:
             j.update(abstract="hold", abstract_chars=0, abstract_error=str(e))
         jobs[nid] = j
     state["jobs"] = jobs
@@ -207,6 +227,10 @@ def run(limit=None, stream="both"):
                     if task == "full":
                         nid = selected[0]
                         prior = common.read_json(direct.PRIVATE / (nid + ".json"), {})
+                        if "full_timed" not in jobs[nid]:
+                            jobs[nid]["full_timed"] = not any(
+                                u.get("en") for u in prior.get("units", {}).values()
+                            )
                         missing = {
                             sid
                             for sid, u in prior.get("units", {}).items()
@@ -224,7 +248,6 @@ def run(limit=None, stream="both"):
                         jobs[nid].update(
                             full="candidate" if complete else "partial",
                             full_review=result,
-                            full_seconds=round(time.monotonic() - start, 2),
                         )
                     else:
                         rows = [ed.article(n) for n in selected]
@@ -247,6 +270,12 @@ def run(limit=None, stream="both"):
                 except (Exception, SystemExit) as e:
                     for nid in selected:
                         jobs[nid][task + "_error"] = str(e)
+                finally:
+                    if task == "full":
+                        job = jobs[selected[0]]
+                        job["full_seconds"] = round(
+                            job.get("full_seconds", 0) + time.monotonic() - start, 2
+                        )
                 count += 1
                 flush(state, active=None, vram=gpu())
                 if BUILD.stat().st_mtime_ns != stamp:

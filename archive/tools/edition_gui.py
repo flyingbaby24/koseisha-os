@@ -129,6 +129,7 @@ class EditionManager:
             ("バックグラウンド中断", worker.pause),
             ("英語要旨の対照・承認", self.abstract_editor),
             ("全文の公開承認", self.approve_full),
+            ("候補の確認待ち", self.candidate_review),
         ]:
             ttk.Button(workers, text=label, command=cmd).pack(side="left")
         self.measure = ttk.Label(self.top, justify="left")
@@ -169,6 +170,87 @@ class EditionManager:
         )
         self.top.after(5000, self.monitor)
 
+    def candidate_review(self):
+        win = tk.Toplevel(self.top)
+        win.title("非公開候補の確認待ち")
+        tree = ttk.Treeview(
+            win, columns=("track", "id", "reason"), show="headings", height=20
+        )
+        for key, label, width in (
+            ("track", "工程", 85),
+            ("id", "記事ID", 125),
+            ("reason", "根拠・区分", 680),
+        ):
+            tree.heading(key, text=label)
+            tree.column(key, width=width)
+        tree.pack(fill="both", expand=True)
+        progress = common.read_json(worker.BUILD, {})
+        items = []
+        for nid in self.data:
+            r = None
+            try:
+                path = direct.PRIVATE / (nid + ".json")
+                if path.is_file():
+                    d = common.read_json(path)
+                    if d.get("source_hash") == self.data[nid]["source_hash"]:
+                        kinds = {
+                            direct.triage(u)
+                            for u in d.get("units", {}).values()
+                            if u.get("state") == "review"
+                        }
+                        if kinds:
+                            items.append(
+                                (
+                                    0
+                                    if kinds
+                                    & {"omission", "mistranslation", "structure"}
+                                    else 2,
+                                    "全文",
+                                    nid,
+                                    "、".join(
+                                        direct.DISPOSITIONS.get(k, k)
+                                        for k in sorted(kinds)
+                                    ),
+                                )
+                            )
+                if (abstracts.PRIVATE / (nid + ".json")).is_file():
+                    r = editions.article(nid)
+                    a = abstracts.read(r, progress)
+                    if a["status"] not in {"owner", "quality"} and (
+                        a.get("flags") or a["status"] in {"review", "incomplete"}
+                    ):
+                        flags = a.get("flags", [])
+                        items.append(
+                            (
+                                0
+                                if set(flags)
+                                & {"missing", "structure", "number_date", "omission"}
+                                else 1,
+                                "英語要旨",
+                                nid,
+                                "、".join(flags)
+                                or a.get("review", {}).get("reason", "根拠を確認"),
+                            )
+                        )
+            except (TypeError, ValueError, KeyError, OSError) as error:
+                items.append((0, "記録", nid, str(error)))
+        for _, kind, nid, why in sorted(items):
+            tree.insert("", "end", values=(kind, nid, why))
+
+        def open_item(event=None):
+            if not tree.selection():
+                return
+            kind, nid, _ = tree.item(tree.selection()[0], "values")
+            self.rows.selection_set(nid)
+            self.rows.see(nid)
+            if kind == "全文":
+                self.direct_editor()
+            if kind == "英語要旨":
+                self.abstract_editor()
+
+        tree.bind("<Double-1>", open_item)
+        ttk.Button(win, text="選択した候補を原文と対照", command=open_item).pack()
+
     def approve_full(self):
         ids = self.rows.selection()
         if len(ids) != 1:
@@ -208,10 +290,17 @@ class EditionManager:
         win = tk.Toplevel(self.top)
         win.title("英語要旨を原文と対照 · " + nid)
         texts = []
-        for a, b in zip(
-            [r["title"], *state["source"]["passages"]],
-            [state["candidate"]["title"], *state["candidate"]["passages"]],
-        ):
+        candidate = state["candidate"] if isinstance(state["candidate"], dict) else {}
+        passages = candidate.get("passages", [])
+        translated = [candidate.get("title", "")] + (
+            passages if isinstance(passages, list) else []
+        )
+        for index, a in enumerate([r["title"], *state["source"]["passages"]]):
+            b = (
+                translated[index]
+                if index < len(translated) and isinstance(translated[index], str)
+                else ""
+            )
             ttk.Label(win, text=a, wraplength=790).pack(anchor="w")
             box = tk.Text(win, height=3, width=95, wrap="word")
             box.insert("1.0", b)
@@ -268,6 +357,7 @@ class EditionManager:
             tree.heading(key, text=tracks.LABELS.get(key, "記事ID"))
             tree.column(key, width=125)
         tree.pack(fill="both", expand=True)
+        jobs = worker.read().get("jobs", {})
         for nid in self.rows.selection() or self.rows.get_children():
             record = data.get(nid, {})
             states = (
@@ -281,6 +371,14 @@ class EditionManager:
                 values[2] += " · " + " / ".join(
                     tracks.STATES[s] + str(n) for s, n in live.items()
                 )
+            job = jobs.get(nid, {})
+            if job.get("hash") == self.data[nid]["source_hash"]:
+                values[3] += " / 英語要旨 " + {
+                    "candidate": "候補あり",
+                    "pending": "未生成",
+                    "published": "公開承認済み",
+                    "hold": "要確認",
+                }.get(job.get("abstract"), "未生成")
             tree.insert("", "end", values=(nid, *values))
 
     def polish_batch(self):
