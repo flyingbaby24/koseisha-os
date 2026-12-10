@@ -475,7 +475,7 @@
       "area": "research",
       "status": "public",
       "url": {
-        "en": "archive/?lang=en",
+        "en": "archive/en/",
         "ja": "archive/"
       },
       "thumbnail": null,
@@ -501,7 +501,7 @@
             "ja": "概念地図"
           },
           "url": {
-            "en": "archive/map/?lang=en",
+            "en": "archive/en/map/",
             "ja": "archive/map/"
           }
         },
@@ -511,7 +511,7 @@
             "ja": "全文検索"
           },
           "url": {
-            "en": "archive/search/?lang=en",
+            "en": "archive/en/search/",
             "ja": "archive/search/"
           }
         }
