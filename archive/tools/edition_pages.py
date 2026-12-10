@@ -19,6 +19,20 @@ REVIEW = {
 }
 
 
+def translation_note(item):
+    cells = []
+    for table in item.get("tables", []):
+        head = "".join(f'<th scope="col">{E(h)}</th>' for h in table["headers"])
+        rows = "".join(
+            "<tr>" + "".join(f"<td>{E(value)}</td>" for value in row) + "</tr>"
+            for row in table["rows"]
+        )
+        cells.append(f'<table><caption>{E(table["caption"])}</caption>'
+                     f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+    tables = '<div class="ka-body">' + "".join(cells) + "</div>" if cells else ""
+    return f'<li><a href="#{E(item["id"])}">Parallel passage</a> · {E(item["text"])}{tables}</li>'
+
+
 def load(records):
     selected = {}
     receipts = common.read_json(common.META / "edition-english-receipts.json", {})
@@ -174,7 +188,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
             annotations = ""
             if entry.get("notes"):
                 annotations = '<aside><h2>Translation notes</h2><ul>' + "".join(
-                    f'<li><a href="#{E(item["id"])}">Parallel passage</a> · {E(item["text"])}</li>'
+                    translation_note(item)
                     for item in entry["notes"]
                 ) + '</ul></aside>'
             note = (
