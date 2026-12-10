@@ -366,6 +366,16 @@ def snapshot(plan: dict, private: pathlib.Path, stamp: str) -> pathlib.Path:
     with tarfile.open(folder / "content.tar.gz", "w:gz") as tar:
         if common.CONTENT.exists():
             tar.add(common.CONTENT, arcname=common.CONTENT.name)
+    # Preserve editable translations and their full history before a changed
+    # source can start a fresh queue record. Unaffected articles stay in place.
+    edition_work = common.REPO / "_archive_private" / "edition-work"
+    for nid in set(plan["updated"]) | set(plan["remove"]):
+        for stream in ("direct", "abstracts"):
+            current = edition_work / stream / (nid + ".json")
+            if current.is_file():
+                dest = folder / "edition-work" / stream / current.name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(current, dest)
     saved = folder / "media"
     for name in plan["media_update"] + plan["media_remove"]:
         saved.mkdir(exist_ok=True)
@@ -426,6 +436,9 @@ def apply(plan: dict, private: pathlib.Path, stamp: str) -> None:
         common.write_json(policy_path,policy)
     for note_id in obsolete:
         (common.CONTENT / "editions" / f"{note_id}.json").unlink(missing_ok=True)
+    for note_id in plan["remove"]:
+        for stream in ("direct-english/published", "direct-english", "english-abstracts", "copyedits"):
+            (common.CONTENT / stream / f"{note_id}.json").unlink(missing_ok=True)
     relations_path = common.CONTENT / "edition-relations.json"
     relations = common.read_json(relations_path)
     if obsolete and relations:

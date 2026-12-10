@@ -1,0 +1,54 @@
+{
+ "id": "nb75d5513d07b",
+ "source_hash": "66dcd9f580f86da58c821fef63c68c410acb1aa85d9b5a1b414bd2601b3d2b48",
+ "recipe": "3b37ab9ea70a9e6ea8b294fceb4787563be23b10f16cf9f301e11d1ffd90647d",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "dbfd58ef690816a3-1": "Nuclear Power Did Not Choose ‘Safety’—Uranium and Plutonium as a Choice of the State",
+  "ca3597f17ca83c23-1": "Chapter ⟦0⟧: Introduction—Before We Ask, ⟦1⟧Is Nuclear Power Dangerous?⟦2⟧",
+  "f8a6d6e0862b8636-1": "We tend instinctively to ask of nuclear power, ⟦0⟧Is it dangerous or not?⟦1⟧ Yet the way the question is framed already carries a bias. It is pulled toward the premise ⟦2⟧nuclear power = danger.⟦3⟧ And that premise is often constructed deliberately through the ‘design of information,’ rather than a ‘lack of information.’",
+  "124f5bd0308094d3-1": "Behind the establishment of nuclear power as a ⟦0⟧symbol of fear⟦1⟧ lie accidents, radiation exposure, and radioactivity, ‘dangers we cannot see.’ Yet that ⟦2⟧invisibility⟦3⟧ comes from the absence of a guiding philosophy rather than from the structure of science.",
+  "9a4be08fa49fd02c-1": "This essay proceeds from a structural question. In place of ⟦0⟧Is nuclear power dangerous?⟦1⟧ it asks, ⟦2⟧Why was this form of nuclear power chosen?⟦3⟧",
+  "dd24e8c2fc93dcce-1": "Chapter ⟦0⟧: Exposing the Structure—Why Uranium and Plutonium Were Chosen (the Military and Capital)",
+  "90a1aabe101253c2-1": "Various substances undergo nuclear fission. Why were uranium and plutonium selected for the central role?",
+  "ec8547c65dad5358-1": "The principal reasons were less ⟦0⟧energy efficiency⟦1⟧ and ⟦2⟧safety⟦3⟧ than ⟦4⟧potential for use in weapons⟦5⟧ and ⟦6⟧ease of state control.⟦7⟧ Uranium-⟦8⟧ and plutonium-⟦9⟧ are known for the relative ease with which they reach criticality and for their potential use in implosion-type nuclear weapons.",
+  "dc117efd1c0103ce-1": "Capitalist states have designed energy policy around military and geopolitical requirements rather than civilian demand. Hence ⟦0⟧power generation⟦1⟧ took second place to ⟦2⟧control.⟦3⟧",
+  "59ee5b5b378ecdea-1": "That design philosophy later laid the foundation for another illusion: the ‘myth of safety.’",
+  "ff4b4461ca3c1342-1": "Chapter ⟦0⟧: Exporting the French Model—How Japan Came to Pursue Reprocessing",
+  "1e7f69b249ad9c06-1": "Despite its ⟦0⟧Three Non-Nuclear Principles,⟦1⟧ Japan places reprocessing (plutonium extraction) at the center of its nuclear policy. This is closely related to France's Cold War policy of exporting reprocessing infrastructure and technology.",
+  "2544a1771ba0d654-1": "In the name of energy independence, France developed its own reprocessing technology and facilities. From the ⟦0⟧s onward, that package worked its way deep into Japan's nuclear policy.",
+  "19f616bbc8dd153b-1": "As a result, under the illusion that ‘waste can be reused,’ Japanese nuclear power became tied to a structure that assumed reprocessing from the start.",
+  "329a07cfa3449a6b-1": "Chapter ⟦0⟧: Technologies Erased—Thorium, Liquid-Metal Reactors, and Possibilities Beyond Nuclear Fusion",
+  "8aaa450b4825c7fa-1": "The premise ⟦0⟧nuclear power = uranium and plutonium⟦1⟧ is no technical inevitability.",
+  "96b16214ff66c861-1": "In fact, a range of technologies has been studied, including safer, more readily controlled ⟦0⟧thorium reactors,⟦1⟧ ⟦2⟧liquid-metal-cooled reactors,⟦3⟧ and even ⟦4⟧accelerator-driven transmutation.⟦5⟧",
+  "4ae5737c0c0a7fc2-1": "But they were ruled out because ‘military applications were difficult’ and ‘concentrating capital was difficult.’",
+  "c53c24904f1959b1-1": "Technologies have been selected not necessarily on the basis of ⟦0⟧scientific validity⟦1⟧ but on that of ⟦2⟧validity in capitalist terms.⟦3⟧",
+  "7483113239e55519-1": "Chapter ⟦0⟧: Overturning the Premise—The ⟦1⟧Safety Myth⟦2⟧ Was a State Apparatus, Not a Philosophy",
+  "5b92e53af7a440b3-1": "There was a ‘myth’ that ⟦0⟧nuclear power is absolutely safe.⟦1⟧ But it was no philosophy. A philosophy is a framework that allows its premises to be questioned.",
+  "c2d4783fc8a5f6fe-1": "The safety myth functioned, instead, as ‘a state apparatus for closing off questions.’",
+  "cc3441b95028f651-1": "After the Fukushima nuclear accident many people became aware of ⟦0⟧the existence of that apparatus⟦1⟧ for the first time.",
+  "79d588cfd3ead2b3-1": "Yet the apparatus still has not been dismantled. Only the ‘way of telling the story’ has changed.",
+  "8209ce19a38cb32b-1": "Conclusion: ⟦0⟧Danger⟦1⟧ Is a Question of Design Philosophy, of a Structure Chosen to Suit Capital and the State",
+  "5779cf2c73ff0ca9-1": "The ⟦0⟧danger⟦1⟧ of nuclear power resides in the design philosophy and the structure of the process that selected it, rather than in a physical property.",
+  "26276c396ba8f8fd-1": "It was ⟦0⟧chosen⟦1⟧ as a model that could be put to military use, was easy for the state to manage, and allowed capital to recoup its investment.",
+  "637284748eb9a432-1": "So the question ⟦0⟧Is nuclear power dangerous?⟦1⟧ must be reformulated as ⟦2⟧For whom, and for what purpose, was this design for nuclear power chosen?⟦3⟧",
+  "264aa304a96b332c-1": "Nuclear power without a guiding philosophy will go on being spoken of as ‘fear of the unknown.’ With a philosophy, it can be discussed as ⟦0⟧a reality we can design.⟦1⟧"
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "4ae5737c0c0a7fc2-1",
+   "text": "The source uses this wording or attribution. The English preserves it; it has not been independently verified."
+  }
+ ],
+ "extract_ids": [
+  "9a4be08fa49fd02c-1",
+  "5b92e53af7a440b3-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "6f75c9321da06b150590c0bb37e4354022ae7d552cd2298ca1aec266a83591fc"
+}

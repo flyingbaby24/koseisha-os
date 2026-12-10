@@ -1,0 +1,51 @@
+{
+ "id": "n3e04b635f123",
+ "source_hash": "5f27419a10011632a5d66e6e01d03257edabe0b774b9c0cfd887ba80cd85a660",
+ "recipe": "4e9c48a0376c339c6f37d486f79d0deb39cd65d2e0e255b4dc41a660005a38fc",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "e8d7bb1853e0f115-1": "A Dialogue on Emotion and Structure: A Log of How ⟦0⟧ (the Composer of Structure) Thinks Things Through",
+  "ca20f2f573286e3f-1": "It seemed more interesting to post the conversation logs just as they are, so",
+  "392012fba6a7b750-1": "here’s the raw log of my day-to-day conversations with ⟦0⟧.",
+  "b7b9a77a107776ec-1": "This isn’t a body of thought I’ve already put together.",
+  "332960c9ae5359d2-1": "It’s a log of my thinking as I put it together.",
+  "a6a66471a745e427-1": "I connect my brain to a tool called ⟦0⟧ so you can see thoughts taking shape.",
+  "7f99b6510b8b37c5-1": "It’s fine if you can’t follow it. All I ask is that you take away the “quality of the questions.”"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "392012fba6a7b750-1"
+ ],
+ "aliases": {
+  "e8d7bb1853e0f115-1": [
+   "sdb4fe1e8983037"
+  ],
+  "ca20f2f573286e3f-1": [
+   "sdda582667b927f"
+  ],
+  "392012fba6a7b750-1": [
+   "s2fb1ba64357449"
+  ],
+  "b7b9a77a107776ec-1": [
+   "s3b371558dcbbfe"
+  ],
+  "332960c9ae5359d2-1": [
+   "sfbc0a182d68580"
+  ],
+  "a6a66471a745e427-1": [
+   "sd7ac846d518795"
+  ],
+  "7f99b6510b8b37c5-1": [
+   "scee25164cff29b",
+   "sa27f72cc0a6f1f"
+  ]
+ },
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "short",
+ "fixed_terms": {
+  "構成者": "Kōseisha"
+ },
+ "digest": "60977bc150353ccf9c0eae69cfd7ed94f623066aebf7eb3a2a8009c20b07d39b"
+}

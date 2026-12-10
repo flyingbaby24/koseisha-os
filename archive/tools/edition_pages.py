@@ -19,7 +19,31 @@ REVIEW = {
 }
 
 
+def translation_note(item):
+    cells = []
+    for table in item.get("tables", []):
+        head = "".join(f'<th scope="col">{E(h)}</th>' for h in table["headers"])
+        rows = "".join(
+            "<tr>" + "".join(f"<td>{E(value)}</td>" for value in row) + "</tr>"
+            for row in table["rows"]
+        )
+        cells.append(f'<table><caption>{E(table["caption"])}</caption>'
+                     f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+    tables = '<div class="ka-body">' + "".join(cells) + "</div>" if cells else ""
+    return f'<li><a href="#{E(item["id"])}">Parallel passage</a> · {E(item["text"])}{tables}</li>'
+
+
 def load(records):
+    selected = legacy_editions(records)
+    for record in records:
+        nid = record["id"]
+        edition = direct.publication(record, selected.get(nid))
+        if edition:
+            selected[nid] = edition
+    return selected
+
+
+def legacy_editions(records):
     selected = {}
     receipts = common.read_json(common.META / "edition-english-receipts.json", {})
     for r in records:
@@ -158,13 +182,25 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         if "direct" in d:
             entry = d["direct"]
             paired = "".join(
-                f'<div id="{E(s["id"])}"><p lang="ja">{E(s["source"])}</p><p lang="en">{E(s["en"])}</p></div>'
+                f'<div id="{E(s["id"])}">' + "".join(f'<span id="{E(a)}"></span>' for a in s.get("aliases", []))
+                + f'<p lang="ja">{E(s["source"])}</p><p lang="en">{E(s["en"])}</p></div>'
                 for s in entry["segments"]
             )
             body = entry["markup"].replace(
                 'src="archive-media:', 'src="../../../media/'
             )
-            description = entry["title"]
+            description = meta.get("summary_en") or entry["title"]
+            abstract = ""
+            if d.get("excerpts"):
+                abstract = '<section><h2>Abstract</h2>' + "".join(
+                    f"<blockquote>{E(excerpt)}</blockquote>" for excerpt in d["excerpts"]
+                ) + "</section>"
+            annotations = ""
+            if entry.get("notes"):
+                annotations = '<aside><h2>Translation notes</h2><ul>' + "".join(
+                    translation_note(item)
+                    for item in entry["notes"]
+                ) + '</ul></aside>'
             note = (
                 "Source compared by AI editor · author review pending"
                 if d["review"] == "quality"
@@ -175,7 +211,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
                 f"en/articles/{nid}/index.html",
                 entry["title"],
                 description,
-                f'<article class="ka-article"><header><h1>{E(entry["title"])}</h1><p>AI-assisted translation · {E(note)}</p></header>{versions(nid, "../../../", polished is not None)}<div class="ka-body" id="article-body">{body}</div><details id="parallel"><summary>日英対照 / Parallel text</summary><div class="ka-parallel">{paired}</div></details></article>',
+                f'<article class="ka-article"><header><h1>{E(entry["title"])}</h1><p>AI-assisted English translation · {E(note)}</p></header>{versions(nid, "../../../", polished is not None)}{abstract}<div class="ka-body" id="article-body">{body}</div>{annotations}<details id="parallel"><summary>日英対照 / Parallel text</summary><div class="ka-parallel">{paired}</div></details></article>',
                 lang="en",
                 og_type="article",
                 head=alternates(nid, base),
@@ -183,16 +219,26 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
                     "@context": "https://schema.org",
                     "@type": "Article",
                     "headline": entry["title"],
+                    "description": description,
+                    "author": {"@type": "Person", "name": b.CFG["author"]["name"]},
+                    "datePublished": r["published"],
+                    "dateModified": r["modified"],
+                    "mainEntityOfPage": base + f"en/articles/{nid}/",
                     "inLanguage": "en",
                     "translationOfWork": {"@id": url},
                 },
             )
-            continue
+            if not d.get("prior_edition"):
+                continue
+            d = d["prior_edition"]
+            meta = d["metadata"]
         for lang, rel in (
             ("en", f"en/articles/{nid}/"),
             ("ja", f"articles/{nid}/edited/"),
         ):
             is_en = lang == "en"
+            if is_en and "direct" in selected[nid]:
+                continue
             ja_review, ja = tracks.checked_polish(r)
             if not is_en and (
                 ja is None or ja != d.get("ja") or ja_review != d["review"]
@@ -303,7 +349,8 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         _, polish = tracks.checked_polish(r)
         if polish:
             edited.append(dict(r, title=polish[0], text="\n".join(polish[1:])))
-        receipt = abstracts.published(r, progress)
+        direct_record = selected.get(nid, {})
+        receipt = abstracts.published(r, progress, direct_record)
         if not receipt:
             continue
         en = receipt["candidate"]
@@ -319,7 +366,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
             f'<li><a href="{rel}">{E(en["title"])}</a><span class="ka-meta">{label}</span></li>'
         )
         excerpts = "".join(
-            f'<blockquote>{E(line)}</blockquote><a href="{original}#extract-{E(anchor)}">Japanese source excerpt</a>'
+            f'<blockquote>{E(line)}</blockquote><a href="../../../articles/{nid}/#extract-{E(anchor)}">Japanese source excerpt</a>'
             for line, anchor in zip(
                 en["passages"], abstracts.inputs(r, progress)["anchors"]
             )
@@ -338,7 +385,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
             "en/" + rel + "index.html",
             en["title"],
             en["passages"][0],
-            f'<article><header><p>{label}</p><h1>{E(en["title"])}</h1><p>AI-assisted translation of selected excerpts · {note}</p></header><div id="article-body">{excerpts}</div><p><a href="{original}">Japanese original</a>{full}</p></article>',
+            f'<article><header><p>{label}</p><h1>{E(en["title"])}</h1><p>AI-assisted translation of selected excerpts · {note}</p></header><div id="article-body">{excerpts}</div><p><a href="../../../articles/{nid}/">Japanese original</a>{full}</p></article>',
             lang="en",
             og_type="article",
             ld={
@@ -351,7 +398,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         )
     b.build_search(edited, analysis, taxonomy, prefix="edited-index/")
     b.build_search(summaries, analysis, taxonomy, prefix="en/abstract-index/")
-    menu = '<nav class="ka-chips"><a class="ka-chip" href="search/">Full-text search</a><a class="ka-chip" href="guide/">Reading guide</a><a class="ka-chip" href="glossary/">Concept dictionary</a><a class="ka-chip" href="feed.xml">English RSS</a></nav>'
+    menu = '<nav class="ka-chips"><a class="ka-chip" href="search/">Full-text search</a><a class="ka-chip" href="guide/">Themes and reading guide</a><a class="ka-chip" href="map/">Knowledge Atlas</a><a class="ka-chip" href="glossary/">Concept dictionary</a><a class="ka-chip" href="feed.xml">English RSS</a></nav>'
     collection(
         "",
         "English translations",
@@ -386,7 +433,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         ]
         if group:
             guide += (
-                f"<section><h2>{E(t['en'])}</h2>" + links(group, "../") + "</section>"
+                f'<section id="{E(t["id"])}"><h2>{E(t["en"])}</h2>' + links(group, "../") + "</section>"
             )
     guide += "<h2>Connections between passages</h2>"
     for e in edges:
@@ -463,7 +510,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         ):
             cite = f'<blockquote lang="ja">{E(editions.segments(by_id[definition["source"]])[2][definition["slot"]])}</blockquote>'
         resources = (
-            f'<a href="../../map/{cid}/">Atlas · related articles, research, music and timeline</a>'
+            f'<a href="../map/{cid}/">Atlas · related articles, research, music and timeline</a>'
             if cid in original_ids
             else links([by_id[n] for n in members if n in selected], "../")
         )
@@ -480,7 +527,9 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         "en/feed.xml",
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Jinn Knowledge Archive · English</title><link>{base}en/</link><language>en</language><description>Translated articles</description>{items}</channel></rss>\n',
     )
-    paths = ["", "search/", "guide/", "glossary/"] + [
+    paths = ["", "search/", "guide/", "glossary/", "map/"] + [
+        "map/" + c["id"] + "/" for c in taxonomy["concepts"] if analysis["concept_members"].get(c["id"])
+    ] + [
         "articles/" + r["id"] + "/" for r in newest
     ]
     paths.extend("summaries/" + r["id"] + "/" for r in summaries)

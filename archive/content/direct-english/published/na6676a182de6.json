@@ -1,0 +1,35 @@
+{
+ "id": "na6676a182de6",
+ "source_hash": "fa794ad4f902d2ca0307212c3226b315bec628392d762c4587fb9376bbf44e9d",
+ "recipe": "048bcf9683dc67853b8034f1ec765dd49b1d32e89abd74c8ebac2ab383d4c793",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "e1e2a3e1d5c57bb6-1": "The Structure of Pregnancy as ⟦0⟧",
+  "51fb521c8dc94b7d-1": "🔗 What is ⟦0⟧ (⟦1⟧ of ⟦2⟧)?",
+  "fe4a6137e9b91f0d-1": "⟦0⟧ is a kind of consensus algorithm in the world of ⟦1⟧,",
+  "63fd56ade01baf40-1": "a system in which **⟦0⟧the right to produce a block goes to someone who has staked collateral.⟦1⟧**",
+  "b1e2abf2b76b09cc-1": "👶 Isn’t that how pregnancy works?",
+  "49b95a49fc63af20-1": "⟦0⟧Pregnancy is the first ⟦1⟧ validation process on the human chain.⟦2⟧",
+  "9810b93347d54dda-1": "⟦0⟧ element / counterpart in pregnancy. Staking: life, body, livelihood, and time put up as collateral (by the gestational parent). Validator selection: fertilization and implantation = the chosen sperm ⟦1⟧. Block production: fetal growth = an ongoing update to the record of a life. Consensus: a judgment that the body and its environment can sustain the pregnancy until birth.",
+  "44572aac0dbc9b37-1": "💡 The fetus is a ⟦0⟧transaction during block production⟦1⟧",
+  "5a27774902f8b667-1": "Fertilization (smart contract execution) → implantation (connection to the chain)",
+  "9e510ff09be39058-1": "Fetus = an “unconfirmed transaction” while a block is being produced",
+  "2368e3e702c84fc5-1": "Birth = confirmation of a block fully recorded on the chain",
+  "9049dd69a1fa8970-1": "🤰 What’s frightening about pregnancy as ⟦0⟧",
+  "b8e0f10a525f69b2-1": "🧠 The philosophical conclusion:",
+  "022333af43efe6cc-1": "Pregnancy is life’s **⟦0⟧ (proof of existence)**.",
+  "aa026c91ef2cdee8-1": "Giving birth is the execution, in full, of the weightiest smart contract. Before the family ⟦0⟧ begins, life itself goes through a process of being ⟦1⟧validated⟦2⟧. That process is pregnancy."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "49b95a49fc63af20-1",
+  "022333af43efe6cc-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "191521d59c03788a4d91067ebb9e137165f019ab947c94dfe6da4db415a3e5dd"
+}

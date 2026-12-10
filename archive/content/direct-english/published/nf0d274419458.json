@@ -1,0 +1,112 @@
+{
+ "id": "nf0d274419458",
+ "source_hash": "34d008882a95f2411a46f13184ae7f8516b18d38879adc26c800a8d9f025b1fd",
+ "recipe": "8cbbee7b314bf8e074d6833e93d4bd5917dd372d81106b1589caa2a8e6d341c2",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "339152f9733fa1fc-1": "Going Viral Is Today’s ⟦0⟧: A Double Exposure of the Thought-Crashing ⟦1⟧",
+  "8e81e7385c3c4cc3-1": "The war over ⟦0⟧: no war in history more fully exploited a hole in a society's thinking.",
+  "19d0b862d4fa019f-1": "Into the hollowed-out Confucian state of the Qing, Britain sent a current of pleasure and brought the state down.",
+  "a233c1a583e5bd5b-1": "But haven't we filed that event away as ⟦0⟧an exceptional case from the distant past⟦1⟧ and forgotten it?",
+  "807e443a9315ae11-1": "Today, in the palms of our hands, we have social media (⟦0⟧).",
+  "fb2aec6bea1718d0-1": "Going viral has become an everyday expression. What lies at the heart of the information in circulation is no longer thought but stimulation.",
+  "a521a4058acc4eb7-1": "And this very structure is the ⟦0⟧ of our time.",
+  "3ad406708edcd052-1": "[⟦0⟧. How Pleasure Can Bring Down a State]",
+  "41fb09bb9ced5b61-1": "The point about ⟦0⟧ is that it was more than a narcotic.",
+  "cfbd1d80bc6645b7-1": "It was a weapon that entered the space where thought was absent and brought the structure crashing down.",
+  "54f9c80a1088b224-1": "Why did the Qing dynasty collapse? It wasn't because ⟦0⟧the structure was rotten.⟦1⟧",
+  "380e5d0a0e5f0b6b-1": "Pleasure got in because thought had been hollowed out.",
+  "419728160f0e5da3-1": "[⟦0⟧. Going Viral on Social Media (⟦1⟧): Addiction in Circulation Today]",
+  "7292f2d28a69102b-1": "What destroys thought in society today",
+  "e520ccec8968ff0a-1": "is **the pleasure of approval masquerading as thought**.",
+  "e5ee00954ca6f5f7-1": "Likes.",
+  "1195ebd17ac1931a-1": "Followers.",
+  "617e3d0b25842735-1": "Trends.",
+  "2e27a7280756daa3-1": "All are structures of addiction designed around dopamine.",
+  "cd74dd7b7dc36bc3-1": "Empty posts flow past, questions are weeded out and structures are consumed.",
+  "abbb7a5a8de2dc39-1": "[⟦0⟧. A Comparison of ⟦1⟧ and Going Viral]",
+  "e1ce869f15a6a4d3-1": "[⟦0⟧. The Question Left to Us]",
+  "c758ec72edd96f7b-1": "Going viral is a drug. A legal one.",
+  "074fedfd78dfd980-1": "We can't stop pleasure.",
+  "44c0ec0a93e836b3-1": "What we can do, then, is ask:",
+  "77e0c69da1865580-1": "⟦0⟧⟦1⟧How can we get the capacity to ask questions flowing through this structure of circulation?⟦2⟧⟦3⟧",
+  "67868db9748e2a78-1": "The state brought down by ⟦0⟧ had let a thoughtless void open up.",
+  "2705044751ce490f-1": "Today we hold that same structure in our hands in the form of ⟦0⟧smartphones and indifference⟦1⟧.",
+  "dd74c3b98fe43021-1": "[Conclusion]",
+  "6b8eee10db546a17-1": "Thought today is being eroded ⟦0⟧right down to the ⟦1⟧ on which thinking runs.⟦2⟧",
+  "455cf6da8f2d7782-1": "Yet questions remain.",
+  "b87995ebd2d9dfb9-1": "Thought isn't dead.",
+  "a0012add8f003996-1": "It just isn't circulating."
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "abbb7a5a8de2dc39-1",
+   "text": "English rendering of the original figure. The entries below reproduce the comparisons the author makes in the image.",
+   "tables": [
+    {
+     "caption": "Opium and going viral",
+     "headers": [
+      "Item",
+      "Opium (19th century)",
+      "Going viral on social media (21st century)"
+     ],
+     "rows": [
+      [
+       "Target",
+       "Body (nervous system)",
+       "Thought (attention and the desire for approval)"
+      ],
+      [
+       "Aim",
+       "Pleasure and escape",
+       "Recognition and visibility"
+      ],
+      [
+       "Mode of circulation",
+       "Smuggling (illicit economy)",
+       "Algorithms (legal and always connected)"
+      ],
+      [
+       "Dependence",
+       "Physiological and substance dependence",
+       "Informational and psychological dependence"
+      ],
+      [
+       "Effect on the state",
+       "Outflow of silver, political corruption and weakening of the military",
+       "Impaired judgment, division and growing populism"
+      ],
+      [
+       "Intellectual resilience",
+       "Vulnerable because the Confucian structure had been hollowed out",
+       "Defenseless in the absence of philosophy and education"
+      ],
+      [
+       "Identity of the adversary",
+       "Imperialist capital and military power",
+       "The profit structure of capitalist algorithms"
+      ],
+      [
+       "Means of resistance",
+       "Prohibition and war (unsuccessful)",
+       "Control of algorithms and the reconstruction of thought (not yet achieved)"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extract_ids": [
+  "fb2aec6bea1718d0-1",
+  "cfbd1d80bc6645b7-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {
+  "アヘン": "opium"
+ },
+ "digest": "6f97434326c6eba456c8f7bada9790ddbdb87a62223a8386cbfe2b9dbd4d05e4"
+}

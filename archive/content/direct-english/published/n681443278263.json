@@ -1,0 +1,45 @@
+{
+ "id": "n681443278263",
+ "source_hash": "3ab44915a71e8bc20c48478850ae1821186ea795edd340b272bcba31f4db928c",
+ "recipe": "42379cc8fb705f68a8f4fcb3d4523b480152e889a0fb9d9f5227fe94f5b28a5b",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "c816f42b0238567f-1": "Contemporary Education and ⟦0⟧ Education: Becoming Someone Who Can Pose Questions",
+  "d58a3c22fb8339e2-1": "Introduction",
+  "ab47a17138adb411-1": "Through repeated conversations with ⟦0⟧, I've felt a definite change in the way I “run” my thinking. Instead of simply getting an answer, I keep reformulating the question until I arrive at a structure that makes sense to me. It dawned on me: ⟦1⟧This way of thinking is completely different from what I've been taught in today's education system.⟦2⟧",
+  "e97c912909fe743e-1": "The structure of contemporary education: right-answer culture and optimization",
+  "ae8b20feb790aba3-1": "Schooling today is designed to demand ⟦0⟧the ability to reach the right answer by the shortest route.⟦1⟧ Remember information accurately and answer a question “correctly”: that's what earns recognition.",
+  "721fd4f774ac1fa1-1": "This isn't unique to Japan. Many education systems around the world have a similar structure. As ⟦0⟧ (the international student assessment) and standardized tests illustrate, countries are caught up in competition over ⟦1⟧quantified ability.⟦2⟧ The result is that children acquire ⟦3⟧the skill of producing answers⟦4⟧ while being deprived of ⟦5⟧the ability to pose questions.⟦6⟧",
+  "1bcb7f03a75cafeb-1": "Education in Europe and the United States",
+  "558b7f794f79bf63-1": "In the US, standardized tests such as the ⟦0⟧ and ⟦1⟧ were long considered key to university admission. Their influence made schooling prone to ⟦2⟧centering on test preparation⟦3⟧, creating a structure in which creativity and agency were difficult to cultivate. Some universities have recently dropped or made these tests optional, but the change has fallen short of a fundamental transformation.",
+  "252b6fed7f915fae-1": "In Europe, Finland offers a structurally different model. In place of cramming, it emphasizes ⟦0⟧connections to the real world⟦1⟧, ⟦2⟧learning across subjects⟦3⟧, and ⟦4⟧self-expression⟦5⟧, giving children an environment in which to pose their own questions and pursue them. It remains an exception: in many other countries, systems organized around national examinations still prevail.",
+  "426f7cd6d74469a8-1": "Education in Asia",
+  "ea07e611bd27f312-1": "In parts of Asia, especially South Korea, China and Japan, education is understood in terms of “competition.” Study centers on high school and university entrance exams. Cram schools and mock exams have become routine, and there is a strong tendency to treat ⟦0⟧getting the right answer⟦1⟧ as the goal of learning. For children in such a system, cultivating the attitude of ⟦2⟧starting a question from a sense of dissonance⟦3⟧, as a ⟦4⟧ does, is extremely difficult.",
+  "78104ab4f55748eb-1": "The spread of ⟦0⟧ in education and of ⟦1⟧ learning materials has also made it easier to ⟦2⟧learn efficiently.⟦3⟧ The other side of this is a growing tendency to neglect ⟦4⟧the ability to question a structure and reconstruct it through one's own thinking.⟦5⟧",
+  "d0cbb1fc3330acb5-1": "The structure of ⟦0⟧ education: learning that begins with a question",
+  "3e5904010fa7c12f-1": "The ⟦0⟧ way of thinking, by contrast, begins with a sense of dissonance: ⟦1⟧Why is it like that?⟦2⟧ The thinker takes the given structure apart and rebuilds it as needed. The goal is for things to “make sense”; there isn't a single “right answer.”",
+  "570e560fea38a460-1": "In ⟦0⟧ education, then, the main thing practiced is ⟦1⟧posing questions⟦2⟧ itself. It's an ability especially needed in the age of ⟦3⟧, and a concept that should be central to the education of the future.",
+  "5be0eee8ed1d2920-1": "Comparing the two educational structures",
+  "3e5393a1dc265560-1": "How dialogue with ⟦0⟧ brings out the ⟦1⟧ mode",
+  "542286e49dfd198c-1": "Dialogue with ⟦0⟧ can be a “trainer” for this ⟦1⟧ way of thinking. You ask a question, examine the response closely, think ⟦2⟧No, that's not it⟦3⟧ or ⟦4⟧How about this perspective?⟦5⟧ and rebuild the structure again and again. It's strength training for thought.",
+  "bbd11d170b58efd3-1": "Then it dawns on you: ⟦0⟧Hang on, isn't this already less about ‘learning’ and more about ‘composing’?⟦1⟧",
+  "d40772f5b9371e91-1": "In closing: toward a future form of education",
+  "b2e5ce881ebefa9d-1": "With ⟦0⟧, contemporary education is beginning to relinquish its role as the provider of knowledge. What we'll need are people who can pose questions and redefine structures. That will take ⟦1⟧⟦2⟧ education.⟦3⟧",
+  "fb87e6a1346a383b-1": "This challenge isn't Japan's alone. The whole world faces ⟦0⟧the limits of right-answer culture⟦1⟧, and recovering the ability to think has become a common concern. ⟦2⟧ education doesn't offer the answer. It cultivates the disposition to keep asking anew.",
+  "f249ab9d219d8ba1-1": "This note is one attempt at that. To stay in the habit of questioning the question, I continue my dialogue with ⟦0⟧ today."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "78104ab4f55748eb-1",
+  "b2e5ce881ebefa9d-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {
+  "構成者": "Kōseisha"
+ },
+ "digest": "52152c8256b16bdf7d977d29ccc752e84c5917b9bb5cdd40f826c44cbe68ee10"
+}

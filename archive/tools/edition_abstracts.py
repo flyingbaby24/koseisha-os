@@ -293,7 +293,23 @@ def _approve(r, progress, candidate, reviewer, note, expected, owner):
     ed.atomic(PRIVATE / (r["id"] + ".json"), state)
 
 
-def published(r, progress):
+def published(r, progress, edition=None):
+    independent = independent_publication(r, progress)
+    if progress.get(r["id"], {}).get("hash") != r.get("source_hash"):
+        return independent
+    if edition is None:
+        edition = direct.publication(r)
+    if not edition or not edition.get("excerpts"):
+        return independent
+    if independent and independent["digest"] != edition.get("previous_abstract_receipt"):
+        return independent
+    by_id = {s["id"]: s["en"] for s in edition["direct"]["segments"]}
+    return dict(review=edition["review"], candidate=dict(
+        title=edition["en"][0], passages=[by_id[sid] for sid in inputs(r, progress)["anchors"]]
+    ))
+
+
+def independent_publication(r, progress):
     d = common.read_json(PUBLIC / (r["id"] + ".json"))
     if not d:
         return None

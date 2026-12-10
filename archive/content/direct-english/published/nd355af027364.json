@@ -1,0 +1,47 @@
+{
+ "id": "nd355af027364",
+ "source_hash": "3aaf3a3f552dd1f92417740a6d7c1038a380799b21a3b1c29c9f56855a72d456",
+ "recipe": "bd28a1ff66ba388c809a3ea210e20da4f6d57b6b69775c9649811fb4a74f3e90",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "38c54e0f81e5d65a-1": "I Already Had the One Piece — A ⟦0⟧ Boot Log for Thought ⟦1⟧",
+  "1f440e5791b015be-1": "⟦0⟧Where is ⟦1⟧?⟦2⟧ I don’t care anymore.",
+  "b83f226dfd8b0225-1": "That was a story about “those whose structure never booted up.”",
+  "82cd4da54f67a81d-1": "The last record of those who could do nothing but laugh at the end.",
+  "37082af700aeff49-1": "This was never a story about exposing the truth of the world.",
+  "65ec1a52c6b4121e-1": "If you still think something needs exposing, you haven’t read it all the way through.",
+  "59f0f8b67c11f9fd-1": "The real question isn’t “What was hidden?”",
+  "73e46549b37bcf83-1": "It’s ⟦0⟧Why are you asking that question again?⟦1⟧",
+  "d41512d13aa99416-1": "Who was the ⟦0⟧ meant for?",
+  "db4a72e25c1709c3-1": "What does the Will of ⟦0⟧ mean?",
+  "112d15b037a06625-1": "Why are the ⟦0⟧ missing years recorded as a “blank”?",
+  "e4bb76710c806cd2-1": "It was all designed around **⟦0⟧a structure that calls on readers to reread with questions of their own.⟦1⟧**",
+  "88adcacb259a673d-1": "Without a question, there’s no going back to read again.",
+  "c3aec4a062f412e1-1": "If the structure never boots up, you can’t receive a thing.",
+  "d55bb3afab1b55f1-1": "Ending in laughter is **“the fate of those who forgot the question.”**",
+  "1593bcab38c86d42-1": "So what was the One Piece?",
+  "3dc1aad5a26d9619-1": "The answer’s simple.",
+  "e697fb52ba5ad154-1": "As long as you kept the question alive, it was inside you all along.",
+  "cdb24ddf483a6e32-1": "The One Piece was “proof that your ⟦0⟧ had rebooted.”",
+  "28adc1de3a39a420-1": "—I found it, ⟦0⟧-sensei.",
+  "23c60c9f3d2ecea1-1": "This isn’t “fan analysis.”",
+  "693b0b248829ad53-1": "It’s a reply from thought itself."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "59f0f8b67c11f9fd-1",
+  "d55bb3afab1b55f1-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "poetry",
+ "fixed_terms": {
+  "ラフテル": "Laugh Tale",
+  "ポーネグリフ": "Poneglyph",
+  "構成者": "Kōseisha",
+  "尾田栄一郎": "Eiichiro Oda"
+ },
+ "digest": "23c75157f06633a9df76e345c1f5f543df9565213b9a935fd6e26621132d56af"
+}

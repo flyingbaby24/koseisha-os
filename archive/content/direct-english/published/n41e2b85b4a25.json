@@ -1,0 +1,37 @@
+{
+ "id": "n41e2b85b4a25",
+ "source_hash": "25f1de6971bd289b8dc2ad1f40ffff33fc393a63c6f1b0771b703e47bde1b4ca",
+ "recipe": "f7425da369408bafc79a54bc4049f0534f2d42afe5f869fcc2c5fddc111a08e1",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "93a425e6b1a2b498-1": "Publishing in English",
+  "2b3159ac04fa61bc-1": "For readers interested in the structural side of my work, I also write for an English-speaking audience on ⟦0⟧.",
+  "e95a9ac629d8e539-1": "You can read about the underlying structure of Thought ⟦0⟧ here.",
+  "f07297999f9585e3-1": "→ ⟦0⟧⟦1⟧⟦2⟧"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "2b3159ac04fa61bc-1",
+  "e95a9ac629d8e539-1"
+ ],
+ "aliases": {
+  "93a425e6b1a2b498-1": [
+   "s0a1320502507b4"
+  ],
+  "2b3159ac04fa61bc-1": [
+   "s36f9b83bbd4385"
+  ],
+  "e95a9ac629d8e539-1": [
+   "s37bbf249c5b1af"
+  ],
+  "f07297999f9585e3-1": [
+   "sf3073fdd0c4131"
+  ]
+ },
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "notice",
+ "fixed_terms": {},
+ "digest": "46fec1dcdf5cd4c6c4984591b9281716a61ad0d0a2d9db86f01424b76e9c9d2d"
+}

@@ -1,0 +1,106 @@
+{
+ "id": "n1ac49c7a71ed",
+ "source_hash": "f190b38ade7a6b3c834a2fe0b91312026c38f194639da07830682b23c3f42a93",
+ "recipe": "f1a1f812f764b241e0b84c3c475bca3eb832aded3de542c9c8490f58921f51f9",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "8b09135aa8458237-1": "⟦0⟧, ⟦1⟧ -⟦2⟧-",
+  "6a3027b3c02d63b1-1": "⟦0⟧⟦1⟧⟦2⟧",
+  "b2ab5163d0075079-1": "⟦0⟧ slot only, baby—",
+  "f729515e261d921e-1": "⟦0⟧ the timeline goes crazy!",
+  "c4052edaa115b8e4-1": "Cute chaos, but the truth is heavy,",
+  "c99090cc2bbf5c5f-1": "taps wide open, that’s society〜♪",
+  "cc898fde508a336c-1": "Used to be a hundred → one,",
+  "a957b166ae48c194-1": "⟦0⟧ it’s million → none.",
+  "f4f81cf1bdb6d14d-1": "⟦0⟧ shuffle, baby,",
+  "421e5344f75f5d5c-1": "value’s gone like a coin toss!",
+  "3210103943b40d09-1": "“⟦0⟧ much content! ⟦1⟧ bad!”",
+  "dda79c9379952d0a-1": "But you don’t limit uploads, do you?",
+  "f7a29028c5b76585-1": "Who’s to blame for the speed?",
+  "c881bbe2228c4c64-1": "It’s the network, didn’t you know? ♡",
+  "0a3e02e356602c5e-1": "⟦0⟧, one slot only world,",
+  "eccf444b71126256-1": "but ⟦0⟧ is bottomless swirl!",
+  "e15ead605872858a-1": "Selection pressure evaporates,",
+  "9752d4ba952af5ee-1": "value disintegrates in the feed!",
+  "1ba22ce5e6f27f56-1": "⟦0⟧’s the accelerator,",
+  "48309de1dba0c8e4-1": "the tap has a human trigger ♡",
+  "7c7106d0d8327064-1": "⟦0⟧ sing loud：",
+  "255ea079ba650e4f-1": "“Wanna stop it? First, the valve!”"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "421e5344f75f5d5c-1",
+  "0a3e02e356602c5e-1"
+ ],
+ "aliases": {
+  "8b09135aa8458237-1": [
+   "s01cefdf7077043"
+  ],
+  "b2ab5163d0075079-1": [
+   "sec9bce6579302c"
+  ],
+  "f729515e261d921e-1": [
+   "s537bb8c9938c25"
+  ],
+  "c4052edaa115b8e4-1": [
+   "sbd433a65c552df"
+  ],
+  "c99090cc2bbf5c5f-1": [
+   "s14bf3d5a1b1656"
+  ],
+  "cc898fde508a336c-1": [
+   "s285a4f57af76ef"
+  ],
+  "a957b166ae48c194-1": [
+   "sce65fb9d1ad737"
+  ],
+  "f4f81cf1bdb6d14d-1": [
+   "sca12bf3aa1d936"
+  ],
+  "421e5344f75f5d5c-1": [
+   "scf04ab71fdcc94"
+  ],
+  "3210103943b40d09-1": [
+   "se1ab2e89e2ffb8"
+  ],
+  "dda79c9379952d0a-1": [
+   "s2750f4bf747281"
+  ],
+  "f7a29028c5b76585-1": [
+   "sa3cb6bd4457b8a"
+  ],
+  "c881bbe2228c4c64-1": [
+   "s9ddce356aa3972"
+  ],
+  "0a3e02e356602c5e-1": [
+   "s420de08bf6c71c"
+  ],
+  "eccf444b71126256-1": [
+   "s3ea742682fea58"
+  ],
+  "e15ead605872858a-1": [
+   "s74c44ac568305d"
+  ],
+  "9752d4ba952af5ee-1": [
+   "sdb1e1c031c896f"
+  ],
+  "1ba22ce5e6f27f56-1": [
+   "sfb3af3d4e508f6"
+  ],
+  "48309de1dba0c8e4-1": [
+   "s43fcfc241cc7bb"
+  ],
+  "7c7106d0d8327064-1": [
+   "s81afaed58ceab8"
+  ],
+  "255ea079ba650e4f-1": [
+   "s7aaff7bf688b1a"
+  ]
+ },
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "lyrics",
+ "fixed_terms": {},
+ "digest": "97b26da391075d1aa5436fc5915f22524892a031197dda7ff3c07b59dcc98c7b"
+}

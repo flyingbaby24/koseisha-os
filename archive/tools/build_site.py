@@ -61,11 +61,16 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
     root = "../" * (depth + 1)  # site root
     url = base_url() + rel.removesuffix("index.html")
     image = image or CFG["site_base"] + "assets/img/og-jinn-project.jpg"
-    nav_routes = {"search/": "en/search/", "topics/": "en/guide/"} if lang == "en" else {}
+    nav_routes = {"search/": "en/search/", "topics/": "en/guide/", "map/": "en/map/", "timeline/": "timeline/?lang=en"} if lang == "en" else {}
     feed = "en/feed.xml" if lang == "en" else "feed.xml"
     nav = "".join(f'<a href="{a}{nav_routes.get(href, href)}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
         ("search/", T("検索", "Search")), ("topics/", T("テーマ", "Topics")), ("timeline/", T("年表", "Timeline")), ("map/", T("概念地図", "Atlas"))))
     tags = "".join(f'<script src="{a}assets/{name}" defer></script>\n' for name in ("archive.js",) + scripts)
+    crosslinks = ""
+    if lang == "en":
+        crosslinks = (f'<nav aria-label="Related projects"><a href="https://portfolio.jinn-project.com/music/?lang=en">Music Archive</a> · '
+                      f'<a href="{root}research/thoughtmap/">Thought Map</a> · <a href="{root}research/publications/">Research publications</a> · '
+                      '<a href="https://rights.jinn-project.com/en/">Jinn Rights</a></nav>')
     emit(rel, f"""<!doctype html>
 <html lang="{lang}"{' data-ui="en"' if lang == "en" else ""}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,7 +93,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {body}
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
-<p><a class="text-link" href="{a}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/index-ja.html">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a> · <a class="text-link" href="{root}support/">{T("任意の支援（Tips）", "Support / Tips")}</a></p></div></footer>
+<p><a class="text-link" href="{a}{'en/' if lang == 'en' else ''}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/{'' if lang == 'en' else 'index-ja.html'}">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a> · <a class="text-link" href="{root}support/">{T("任意の支援（Tips）", "Support / Tips")}</a></p>{crosslinks}</div></footer>
 {tags}</body></html>
 """)
 
@@ -462,6 +467,14 @@ def main(argv: list[str] | None = None) -> int:
     page("map/index.html", "概念地図（Knowledge Atlas） · Jinn Project Knowledge Archive", "記事を概念と概念の接続として探索するJinn Project Knowledge Archiveの概念地図。", atlas_body,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "url": base_url() + "map/", "name": "概念地図", "alternateName": "Knowledge Atlas", "inLanguage": "ja", "isPartOf": {"@id": site + "#website"}}, body_class="ka-wide")
 
+    if selected_editions:
+        english_atlas = atlas_body.replace('../en/', '../').replace('../data/atlas.json', '../../data/atlas.json').replace(
+            '../../research/thoughtmap/index-ja.html', '../../../research/thoughtmap/')
+        for topic in taxonomy["topics"]:
+            english_atlas = english_atlas.replace(f'../topics/{topic["id"]}/', f'../guide/#{topic["id"]}')
+        page("en/map/index.html", "Knowledge Atlas · Jinn Project", "Explore concepts, connected articles, research and music.",
+             english_atlas, lang="en", body_class="ka-wide", ld={"@context": "https://schema.org", "@type": "CollectionPage",
+             "name": "Knowledge Atlas", "inLanguage": "en", "url": base_url() + "en/map/"})
     atlas_nodes, atlas_edges = [], []
     for c in active:
         cid = c["id"]
@@ -487,6 +500,15 @@ def main(argv: list[str] | None = None) -> int:
 {f'<section aria-labelledby="sg-h"><h2 id="sg-h">{T("楽曲", "Songs")}</h2><p class="ka-note">{T("曲名に概念語を含む録音（", "Recordings whose title contains a concept term (")}<a class="text-link" href="{E(songs.get("listen", ""))}" rel="noopener noreferrer" target="_blank">Music Archive</a>{T("）。", ").")} {len(c_songs)}</p><ul class="ka-cols">{song_html}</ul></section>' if song_html else ""}"""
         page(f"map/{cid}/index.html", f'{c["ja"]} · 概念地図 · Jinn Project Knowledge Archive', f'概念「{c["ja"]}」を扱う記事 {len(members)} 件と、接続する概念・論文・楽曲。', body,
              ld={"@context": "https://schema.org", "@type": "DefinedTerm", "@id": base_url() + f"map/{cid}/", "url": base_url() + f"map/{cid}/", "name": c["ja"], "alternateName": c["en"], "inDefinedTermSet": base_url() + "map/"})
+        if selected_editions:
+            english_items = "".join(article_item(dict(by_id[aid], title=selected_editions[aid]["en"][0]), "../../")
+                if aid in selected_editions else article_item(by_id[aid], "../../../") for aid in reversed(members))
+            english_body = body.replace(items, english_items).replace("?lang=ja", "?lang=en")
+            for topic in c["topics"]:
+                english_body = english_body.replace(f'../../topics/{topic}/', f'../../guide/#{topic}')
+            page(f"en/map/{cid}/index.html", c["en"] + " · Knowledge Atlas", "Articles and related works about " + c["en"],
+                 english_body, lang="en", ld={"@context": "https://schema.org", "@type": "DefinedTerm", "name": c["en"],
+                 "alternateName": c["ja"], "inDefinedTermSet": base_url() + "en/map/"})
         atlas_nodes.append({"id": "concept:" + cid, "type": "concept", "ja": c["ja"], "en": c["en"], "topics": c["topics"], "x": pos[cid][0], "y": pos[cid][1], "timeline": line})
         atlas_edges += [{"source": "article:" + aid, "target": "concept:" + cid, "type": "discusses", "evidence": {"count": entry[aid]["count"], "in_title": entry[aid]["in_title"], "terms": entry[aid]["terms"]}} for aid in members]
         atlas_edges += [{"source": "paper:" + p["id"], "target": "concept:" + cid, "type": "paper_term", "evidence": "concept term in title or keywords"} for p in c_papers]

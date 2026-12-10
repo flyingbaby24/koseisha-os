@@ -127,6 +127,32 @@ class ImporterTest(unittest.TestCase):
         self.assertEqual(self.published(), ["naaaaaa1", "nbbbbbb2"])
         self.assertTrue((common.MEDIA / "naaaaaa1_a.png").exists())
 
+    def test_delta_keeps_working_history_and_snapshots_changed_editions(self):
+        self.export("a.zip", self.base())
+        self.assertEqual(self.run_import("apply", "--assume-public")[0], 0)
+        workspace = common.REPO / "_archive_private" / "edition-work"
+        files = []
+        for nid in ("naaaaaa1", "nbbbbbb2"):
+            for root in (workspace / "direct", workspace / "abstracts",
+                         common.CONTENT / "direct-english" / "published", common.CONTENT / "copyedits"):
+                f = root / (nid + ".json")
+                common.write_json(f, {"id": nid, "history": ["translated", "fixed"]})
+                files.append((f, f.read_bytes()))
+        items = self.base()
+        items[1] = item("nbbbbbb2", "二つ目", "<p>改訂</p>")
+        items.append(item("neeeeeee5", "新規", "<p>new</p>"))
+        z = self.export("b.zip", items)
+        code, report = self.run_import("apply", "--assume-public", "--zip", str(z))
+        self.assertEqual(code, 0)
+        for text in ("New: 1", "Updated (content hash changed): 1", "Unchanged: 1"):
+            self.assertIn(text, report)
+        for f, saved in files:
+            self.assertEqual(f.read_bytes(), saved)
+        snapshots = common.private_dir(self.imports) / "snapshots"
+        for stream in ("direct", "abstracts"):
+            backup, = snapshots.glob("*/edition-work/" + stream + "/nbbbbbb2.json")
+            self.assertEqual(backup.read_bytes(), (workspace / stream / backup.name).read_bytes())
+
     def test_status_change_needs_a_decision(self):
         self.export("a.zip", self.base())
         self.run_import("apply", "--assume-public")
