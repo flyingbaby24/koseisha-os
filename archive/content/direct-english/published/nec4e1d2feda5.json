@@ -1,0 +1,62 @@
+{
+ "id": "nec4e1d2feda5",
+ "source_hash": "605b3e65f5fcfc9c541b974d69f6193503fbad483e7eb5262458d895e260c8f8",
+ "recipe": "2092f7fa3bf6bde742d1c76540e547e83c0c134351ce302016e2f96a667b5707",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "c1e6761c6c20e6b9-1": "How Someone Who Didn't Understand log at All Ended Up Discovering Its Essence in a Few Days",
+  "4710109d73a91efb-1": "【Chapter ⟦0⟧: I didn't understand log】",
+  "1479cb0b4f1f6279-1": "I couldn't even make sense of log⟦0⟧=⟦1⟧. I didn't know why log existed in the first place. I don't even remember being taught it at school.",
+  "963bda8399d306b6-1": "But at some point I thought, ⟦0⟧If I understand what it means, what it's for will come naturally,⟦1⟧ and started looking into it.",
+  "950b522cb9660d16-1": "【Chapter ⟦0⟧: Wavy lines and log】",
+  "4d2f9ccfad71a136-1": "Earthquakes, sound volume, amount of light. They all use log in calculations involving wavy lines.",
+  "316a064189c35a7c-1": "So why use log for those?",
+  "a5f0b6a3aabcb6c2-1": "It was a way of putting numbers to ⟦0⟧how wavy lines spread across a plane.⟦1⟧",
+  "e0b5c060e24d39b3-1": "⟦0⟧A wavy line has a direction and advances gradually across a plane.⟦1⟧ For me, log was a way of expressing the distance it advances and the way it spreads as numbers on a straight line.",
+  "1d04f9d27a4b1d50-1": "【Chapter ⟦0⟧: The relationship between π and log】",
+  "c4f7d828a13c18f6-1": "If π is the algebra you need for a ⟦0⟧circle⟦1⟧, and log is the algebra that expresses ⟦2⟧how far that circle has spread⟦3⟧, the two are deeply connected.",
+  "1ba51bc59be043ed-1": "Calculate shape with π; put numbers to its progress with log. They're like partners for understanding the ⟦0⟧circumference and diffusion⟦1⟧ of a phenomenon.",
+  "8bf732dbea72d4c7-1": "【Chapter ⟦0⟧: log is a way of thinking】",
+  "3d0d155d578bd83d-1": "You're telling me log⟦0⟧=⟦1⟧? But ⟦2⟧=⟦3⟧^⟦4⟧, you know?",
+  "ef5819cb0bc71be1-1": "Right. log draws ⟦0⟧the meaning of a number.⟦1⟧ This is no longer a tool but ⟦2⟧an expression of consciousness that makes thought visible⟦3⟧, a way of seeing science as a ⟦4⟧system of representation⟦5⟧.",
+  "5d5a7dda97a93d23-1": "So it was a major omission for education to teach only ⟦0⟧how to use it⟦1⟧ without bringing the ⟦2⟧meaning⟦3⟧ home.",
+  "2db2cf69f42b19b9-1": "【Chapter ⟦0⟧: And that's how I rediscovered log】",
+  "9b665625726304be-1": "This isn't the log I was taught. It's the log I reached through understanding.",
+  "1c01b3575b15535a-1": "It's a circle made into a straight line, a conceptual yardstick that puts numbers to a wave's progress.",
+  "acc02fffb2250f68-1": "I wasn't taught it, but I was able to go and grasp it for myself.",
+  "a1e18929c8c13e45-1": "Afterword",
+  "553ad6b81936df43-1": "An ⟦0⟧-style train of thought",
+  "b53181df2c808562-1": "What's log used for?",
+  "ce8e825af0a681b2-1": "　　　↓",
+  "1aefd533c46de2e7-1": "Sound volume, earthquakes, and so on ⇒ seems related to frequency.",
+  "ce8e825af0a681b2-2": "　　　↓",
+  "9f31f8afa96373d4-1": "Frequency = repetition = circular motion, right?",
+  "ce8e825af0a681b2-3": "　　　↓",
+  "ed87b565c5059484-1": "Circular motion has the same structure as ripples spreading out.",
+  "ce8e825af0a681b2-4": "　　　↓",
+  "fbac50c03bd0b4c8-1": "Why things shoot up when the log value increases ⇒ the circle's perimeter is getting longer?",
+  "ce8e825af0a681b2-5": "　　　↓",
+  "302bbe2fcd6347f0-1": "So log just takes ⟦0⟧the length around a ripple⟦1⟧, straightens it out and turns it into a number.",
+  "ce8e825af0a681b2-6": "　　　↓",
+  "8f427aea7a8baf18-1": "log is a device for seeing “spread” in ⟦0⟧ dimension ⇒ turns out it's connected to π too.",
+  "ce8e825af0a681b2-7": "　　　↓",
+  "b7ca019efd876ebf-1": "log = algebra for visualizing waves; π = a wave constant."
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "3d0d155d578bd83d-1",
+   "text": "The source uses this wording or attribution. The English preserves it; it has not been independently verified."
+  }
+ ],
+ "extract_ids": [
+  "e0b5c060e24d39b3-1",
+  "ef5819cb0bc71be1-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "1d599777465af248110001d5604ed1933725b6fba475052f11a121baeb9edecb"
+}

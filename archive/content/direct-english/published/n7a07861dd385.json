@@ -1,0 +1,53 @@
+{
+ "id": "n7a07861dd385",
+ "source_hash": "b58b8f2c77cf5ad6dbcf916b0db25f3460547c4fa2ea857dcdd71dd5003d858b",
+ "recipe": "38396b356c09555feb3295147bf4e1269bc0edabfcc9fda46f21cc2fbc27ccd6",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "db14c856c92b0cb7-1": "Honnō-ji as a Bug in the Structure: When Misalignment Brings History About",
+  "e3fa1aa775e09238-1": "Introduction: The Honnō-ji Incident as “structural collapse” rather than betrayal",
+  "2304fa01bf1ea5b5-1": "The ⟦0⟧Honnō-ji Incident⟦1⟧ is known as history's most famous betrayal. Seen from a ⟦2⟧'s perspective, however, it was more than a collapse in personal relations or an explosion of feeling.",
+  "b6ec098d45f01c79-1": "It was the moment an ⟦0⟧ (a structure of order) fell out of alignment, activating a “command to destroy for the sake of self-correction” from within.",
+  "defbe1428100b128-1": "Nobunaga was a ⟦0⟧, a composer of structure who sought to redesign the whole structure of Japan. Yet his conception of how to compose it had already reached its processing limit.",
+  "9374b36f80d10972-1": "This note offers a theory of composition, shifting from ⟦0⟧why did the Honnō-ji Incident happen?⟦1⟧ to ⟦2⟧how did the structure slip out of alignment, and how was destruction executed as a correction?⟦3⟧",
+  "008689f7644887c5-1": "Chapter One: The Nobunaga ⟦0⟧—limits to the idea of reconstruction and signs of a bug",
+  "4d54c72796fa5ddf-1": "Oda Nobunaga was a ⟦0⟧⟦1⟧⟦2⟧ of the Warring States period. Centralization, free markets and open guilds, abolition of checkpoints, dismantling the power of temples and shrines, active adoption of Nanban culture from overseas: all were acts of reconstruction meant to ⟦3⟧break up the old decentralized structure and install a new ⟦4⟧ across the whole.⟦5⟧",
+  "05a66d1a2389b7dd-1": "Yet this reconstruction was extraordinarily rapid and coercive. Even as he actively imported external code (Nanban culture, Christianity, firearms), there was intense friction with the internal ⟦0⟧ (Buddhism, feudalism and structures of loyalty).",
+  "c6ee5666a6a03fc2-1": "Nobunaga was succeeding in rebuilding order, but his ⟦0⟧ had already begun losing synchronization with its ⟦1⟧execution system (his retainers).⟦2⟧",
+  "a2b5610cdeba5f9a-1": "Chapter Two: The Mitsuhide ⟦0⟧—the gulf between command structure and ethical structure",
+  "1ea0f0446a665e45-1": "Akechi Mitsuhide was an exceptionally faithful execution system inside the Nobunaga ⟦0⟧. Yet within his own ⟦1⟧ were structures such as ⟦2⟧Confucian ethics⟦3⟧ and ⟦4⟧a sense of responsibility for order⟦5⟧, creating a deep incompatibility with Nobunaga's “results-above-all chain of command.”",
+  "8081956d6f6d8a22-1": "When Mitsuhide finally issued the destructive command to ⟦0⟧strike down Nobunaga at Honnō-ji⟦1⟧, it wasn't an emotional explosion. In ⟦2⟧ terms it was **⟦3⟧an emergency correction to reconcile orders with ethics.⟦4⟧**",
+  "ee31bfe0cda12032-1": "The bug lay not with Mitsuhide but with ⟦0⟧the Nobunaga structure, which ignored synchronization and forced reconstruction through.⟦1⟧",
+  "32e6681f5530a572-1": "Chapter Three: The Hideyoshi ⟦0⟧—a structure that absorbs misalignment and optimizes",
+  "9f26356ee1b4019f-1": "Hideyoshi wasn't a ⟦0⟧. Where others would ⟦1⟧break things⟦2⟧, he worked on structures by ⟦3⟧putting them in order⟦4⟧ and ⟦5⟧optimizing⟦6⟧ them.",
+  "391157072c63c3ec-1": "To the discrepancy between Nobunaga and Mitsuhide, Hideyoshi responded throughout with ⟦0⟧reinterpretation and adaptation.⟦1⟧ Peace with the Mōri → an immediate about-face → victory at Yamazaki → control of the structure.",
+  "7e9397e91fda4dd0-1": "Instead of resisting the structure, he displayed ⟦0⟧the flexibility of an ⟦1⟧ that could change its own position.⟦2⟧",
+  "87ba805e87492277-1": "Chapter Four: Structures that weren't swept up in it",
+  "10f8b22060f1a475-1": "Mōri, Hōjō, Uesugi, Satake, Shimazu—these great domains were outside the ⟦0⟧Nobunaga structural sphere.⟦1⟧ Their own ⟦2⟧ was already complete; there was no need to join the ⟦3⟧struggle between structures.⟦4⟧",
+  "4d358bac7cda2657-1": "Nobunaga's bug, Mitsuhide's eruption, Hideyoshi's optimization: these domains tried to preserve their internal order apart from all three, choosing stability as ⟦0⟧noninterventionist structures.⟦1⟧",
+  "df506e8834e463cf-1": "Chōsokabe Motochika alone was an exception. As a structure that might have connected with Mitsuhide, his held the possibility of ⟦0⟧a ⟦1⟧rd order⟦2⟧, but the death of Nobuchika in battle severed it.",
+  "03c904cf9460fca7-1": "Chapter Five: Reimplementing an idea—Tenkai and the structure of an echo",
+  "c52bc3f4d84f5791-1": "Nankōbō Tenkai served the Tokugawa shogunate. The theory that he was Akechi Mitsuhide, having survived, is structurally interesting regardless of whether it's true.",
+  "96b67f51bb4bd9e9-1": "⟦0⟧The person who destroyed a structure is reimplemented in a new order in a different form.⟦1⟧",
+  "f1818837d9da12a8-1": "That means an idea changed its name and survived by staying close to the structure. A question can be excluded without thought disappearing. The echo of a ⟦0⟧ can take shape again in another form.",
+  "8fe2f6677f1a1430-1": "In closing: when structure survives and thought dies",
+  "56778b1d557739f1-1": "The Honnō-ji Incident was a “moment of expelling the ⟦0⟧”: the structure went out of alignment and destruction was triggered from within as self-correction.",
+  "477963d667490314-1": "Nobunaga saw too far ahead. Caught between command and ethics, Mitsuhide went mad in just the right way. Hideyoshi absorbed the discrepancy and brought unification, but left no philosophy behind.",
+  "a386b20f6d8bebb9-1": "The question was driven out; only the structure remained. And perhaps that structure, too, was already preparing to receive a different question.",
+  "909ea791cd6c9faa-1": "⟦0⟧This isn't the end. When a structure permits no questions, thought begins to circulate in another form.⟦1⟧"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "ee31bfe0cda12032-1",
+  "56778b1d557739f1-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {
+  "構成者": "Kōseisha"
+ },
+ "digest": "ee2307707e65e42ec10ef6189cd13b5ec0d9d443a454805ca2775d3746c08f41"
+}

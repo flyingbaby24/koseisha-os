@@ -237,6 +237,53 @@ def published(r):
     return release(r, rows, stream, data)
 
 
+def publication(r, prior=None):
+    """Read an approved publication independently of the private editing queue."""
+    data = common.read_json(RELEASE / "published" / (r["id"] + ".json"), {})
+    if not data or data.get("source_hash") != r["source_hash"]:
+        return None
+    if prior and "direct" in prior:
+        receipt = common.read_json(RELEASE / (r["id"] + ".json"), {})
+        if receipt.get("digest") != data.get("previous_receipt"):
+            return None
+    if data["digest"] != ed.digest({k: v for k, v in data.items() if k != "digest"}):
+        raise ValueError("English publication digest mismatch: " + r["id"])
+    if data["id"] != r["id"]:
+        raise ValueError("English publication article mismatch")
+    # A future import may extend the glossary or change the model used for
+    # candidates. Reconstruct this approved version with its original locks.
+    rows, stream = src.units(r, data["genre"], data["fixed_terms"])
+    targets = data["units"]
+    if targets.keys() != {row["id"] for row in rows}:
+        raise ValueError("English publication segment mismatch: " + r["id"])
+    segments, markup, texts = [], {}, {}
+    for row in rows:
+        sid = row["id"]
+        value = src.restore(row, targets[sid])
+        if sid in data["display"]:
+            if row["inline"]:
+                raise ValueError("A display override cannot replace inline markup")
+            value = src.E(data["display"][sid], quote=False)
+        markup[sid] = value
+        texts[sid] = visible(value)
+        part = dict(id=sid, source=row["source"], en=texts[sid])
+        if sid in data["aliases"]:
+            part["aliases"] = data["aliases"][sid]
+        segments.append(part)
+    excerpts = [texts[sid] for sid in data["extract_ids"]]
+    title = segments[0]["en"]
+    body = "".join(value if kind == "html" else markup[value] for kind, value in stream[1:])
+    result = dict(
+        direct=dict(title=title, markup=body, segments=segments, notes=data["notes"], state="machine"),
+        en=list(texts.values()), excerpts=excerpts, review="machine",
+        metadata=dict(summary_en=" ".join(excerpts)),
+        previous_abstract_receipt=data.get("previous_abstract_receipt"),
+    )
+    if prior and "direct" not in prior:
+        result["prior_edition"] = prior
+    return result
+
+
 def article_lock(nid):
     return common.import_lock(PRIVATE / (nid + ".lock"))
 

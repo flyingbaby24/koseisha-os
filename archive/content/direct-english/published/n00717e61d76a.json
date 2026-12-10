@@ -1,0 +1,34 @@
+{
+ "id": "n00717e61d76a",
+ "source_hash": "5c5f8fec5b0d2e964d981f35b6b70df15223ed8641a89bdcf321acdfb80044a6",
+ "recipe": "5c0a20fbb404b95e541f5a5ffa6d5a1ef6983a97141607ef3d831e741c2b49f2",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "a30cee4dd5a766c4-1": "Verification of the Process Causing Declining Birthrates",
+  "180b8ca326096f1f-1": "Raw Voice Series: Direct Projection of My Own Thoughts",
+  "8002bcd93aa1c7df-1": "It is said that the cause of declining birthrates is that child-rearing has become high-cost and a luxury item.",
+  "c4e38b0e25cccf09-1": "However, if it's just about high costs, it would only be a luxury item; we need to consider the factors that cause costs in education.",
+  "dad90c60f90b8c7b-1": "Personnel needed to raise people = parents, teachers, facility builders, institutional reformers, facility managers, educational assistants",
+  "4dd191bbc3a94a07-1": "Does that about cover it?",
+  "b54c9fd1c8264326-1": "The cost is high because these living costs are directly added on.",
+  "d81d73ca37334353-1": "Then why do living costs arise?",
+  "a94c6ca9af293005-1": "Because only capital was defined as necessary for living.",
+  "eb347f3ff7bd78ea-1": "In the era without capital, barter sufficed = the value of goods was equal.",
+  "f6ccb96a78357b97-1": "Once capital took on the role of guaranteeing barter, accumulating capital allowed one to maintain exchange opportunities, thereby gaining security.",
+  "8ee48cca4dc0c796-1": "After expanding this security, possessing it itself became a guarantee of life, gradually turning into power over others' lives.",
+  "33416af260536820-1": "Gradually, capital becomes concentrated to maintain power, and people are managed as costs in the form of capital.",
+  "c2e53bc5d90155e7-1": "In other words, those who do not possess capital can no longer manage new costs and thus cannot sustain new life.",
+  "9b02cb59b240f8e1-1": "This is what is known as declining birthrates."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "8002bcd93aa1c7df-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "research",
+ "fixed_terms": {},
+ "digest": "4cb9df3a8b4e3bc0096bfd7914ab7535f2b3e434f62c0d80fd61e71218928fa7"
+}

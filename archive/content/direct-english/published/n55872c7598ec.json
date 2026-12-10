@@ -1,0 +1,43 @@
+{
+ "id": "n55872c7598ec",
+ "source_hash": "6b79de60c31ab8058571b2328fd89f3f88b4c45f5e1e24a72212680f4669d4d2",
+ "recipe": "040f993306108fff03b02eff5867d7d624f7b4c64d9ca2b2ee02693353bd9aac",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "2d81acf6053bb06a-1": "Redefining ⟦0⟧ and ⟦1⟧ as “Forms of the Brain”",
+  "6c893243f9b779b6-1": "◾ ⟦0⟧: a specialization in structuring",
+  "a6ff542e47a38a73-1": "They find order in chaos.",
+  "8e4e1dfc73692074-1": "Their attention scatters because they are taking in a “wider context.”",
+  "6230232980b5984e-1": "Once they have connected pieces of information, they can build them into a system, however complex.",
+  "2a545a2bc12a5519-1": "They are **⟦0⟧the starting point for reconstruction.⟦1⟧**",
+  "091d47abcf409c9e-1": "⟦0⟧ means “those who rearrange the world.”",
+  "92a47e29decc8cd3-1": "◾ ⟦0⟧: emotional amplification",
+  "c9654ca66a912f87-1": "They feel too intensely.",
+  "7807347f647e48be-1": "A sound, a light, a smell, a word: each becomes ⟦0⟧a trigger that shakes their entire world⟦1⟧.",
+  "bec158246065317b-1": "They remember it, play it back, and eventually turn it into an overwhelming act of creation.",
+  "c8de36fd70e89aae-1": "They are **⟦0⟧recorders of sensation.⟦1⟧**",
+  "277862264830d9bf-1": "⟦0⟧ means “those who take in the world too intensely.”",
+  "90a95b6872d23df1-1": "✴ And so",
+  "6e55258a358cf80b-1": "It isn’t a ⟦0⟧disability.⟦1⟧",
+  "a36b632c767b8036-1": "It’s simply a ⟦0⟧difference between brains.⟦1⟧",
+  "d714a826744a0b57-1": "⟦0⟧ puts the world in order,",
+  "fc1f68eafef67e33-1": "and ⟦0⟧ feels the world to the full.",
+  "5565d26c16169f9d-1": "📌 What this classification proposes",
+  "615e0528ea0be407-1": "A person is made up of ⟦0⟧processing speed × form of memory × sensitivity.⟦1⟧",
+  "e1aa53c16a102f32-1": "There is no hierarchy of intelligence, only ⟦0⟧differences in role and perspective⟦1⟧.",
+  "657f94fa58ffb810-1": "Given the words, every brain can find a place to belong.",
+  "b10e23bedab65b9d-1": "Everyone has traits of both ⟦0⟧ and ⟦1⟧; people simply get labeled when those traits are particularly pronounced."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "091d47abcf409c9e-1",
+  "c8de36fd70e89aae-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "3293b421e62685ee4024e22ba1f123408b36326f0f08d471110d317ac27ccb0f"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "n6abb7f56d444",
+ "source_hash": "4b308347247ee5afdaf8a7538d5b26090d8c7eec95f2d29f95eb2a7db9d413cf",
+ "recipe": "3907ac130cf33132084549efa0f68893ca961be240ae5f7d8f876ddb83fcb709",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "639abb70487cec97-1": "Look at Capital Before Policy: To Choose a Party Is to Choose the Route Capital Takes",
+  "c687bc5c3c37b70e-1": "Introduction: Policy Is Only the “Output”",
+  "fdfbf3498cbc1fc7-1": "When many voters choose a party, they look at its ⟦0⟧manifesto⟦1⟧ or its ⟦2⟧campaign promises⟦3⟧. But what those documents describe is the output: what the money will be used for.",
+  "8ccb04305603f4ae-1": "⟦0⟧We’ll help families raise their children.⟦1⟧ ⟦2⟧We’ll increase defense spending.⟦3⟧ ⟦4⟧More money for education.⟦5⟧",
+  "5369d3a2f7b371f0-1": "Every one of these is about where the money goes.",
+  "079491f3250f79c2-1": "But is that really what matters?",
+  "95539d426d28bdc5-1": "⟦0⟧What we ought to ask is this: where are they taking the money from?⟦1⟧",
+  "7f5dbd21da1e66bf-1": "Behind every support measure or policy, there is always an act of ⟦0⟧collection⟦1⟧.",
+  "f2b8d4434f7af8cc-1": "Will they raise the consumption tax?",
+  "060f6b5e6dae58ca-1": "Will they cut corporate tax?",
+  "40424630d28b4228-1": "What will happen to the progressive income tax structure?",
+  "5c4af1b81afeee41-1": "In other words, the substance of a policy is ⟦0⟧who they take from and who they give to⟦1⟧. It is that flow of capital that reveals the thinking built into a party’s structure.",
+  "aed3b6a83222bf53-1": "What Is the Structural Difference Between the Liberal Democratic Party and the ⟦0⟧?",
+  "a6df626ff9df09f3-1": "On the surface, the two parties’ ⟦0⟧support measures⟦1⟧ may seem to point in different directions. Look at them in the following way, though, and something comes into view.",
+  "4f5821cfcda3f805-1": "Liberal Democratic Party: favors established big capital → collects from ordinary people through the consumption tax and channels the money back to large corporations through export tax refunds and corporate tax cuts.",
+  "35412a0ebe2e8891-1": "⟦0⟧: favors redistribution toward an emerging white-collar class → even if only in part, the structure favoring capital is ultimately preserved.",
+  "89920cda73ed9e05-1": "In other words, both parties design the tax system for ⟦0⟧capitalists, the people who benefit⟦1⟧. Ordinary people merely pay at the point of collection and are made to imagine they benefit at the point of spending.",
+  "b33f7fcc4521559d-1": "The Trap in the Table: Reducing the Choice to ⟦0⟧Tax Increase ✖ or ◯⟦1⟧",
+  "91a997cf9bd81082-1": "The grids you often see on ⟦0⟧ and elsewhere, with one axis for ⟦1⟧raise taxes or not⟦2⟧ and another for ⟦3⟧make payments or not⟦4⟧, are easy to read but misleading.",
+  "2230b4edbce11552-1": "They leave it unclear whose taxes are to go up or down, and who is to receive the payments.",
+  "286a197c687a2a6e-1": "Cut corporate taxes → It looks ⟦0⟧good for the economy⟦1⟧ at first glance, but the benefits go to large corporations, and small and medium-sized firms get none.",
+  "698ae412e0768197-1": "Pay for it with the consumption tax → The burden applies across the board, but in practice it weighs more heavily on people with lower incomes."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "5c4af1b81afeee41-1",
+  "2230b4edbce11552-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "criticism",
+ "fixed_terms": {
+  "立憲民主党": "Constitutional Democratic Party"
+ },
+ "digest": "a811450fed0843178d116c1cd380111b0868d8dfb17fdefcb3b6021793a1d765"
+}

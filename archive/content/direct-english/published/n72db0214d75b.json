@@ -1,0 +1,37 @@
+{
+ "id": "n72db0214d75b",
+ "source_hash": "23b857b78668931dd910bbf8cb43655be8d54f8055cb597a15d72fa627f67e14",
+ "recipe": "7773a21ec5acb283c66b3e9301b866a099a8f07735ef2a15d00f80b5599c7789",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "6a10734f1c35d381-1": "A Year Since I Started Posting",
+  "410dc342b022c395-1": "It’s been a year of using ⟦0⟧ simply to keep writing down my own thoughts.",
+  "c418b51bb9390d16-1": "I haven’t written anything particularly attention-grabbing or offered much in the way of useful information. I’ve just kept putting my own sense of dissonance into words on ⟦0⟧. It seems far more people have been reading than I expected, and I’m grateful.",
+  "5fc132621c8b7e1b-1": "I’d like to keep putting that sense of dissonance into words and posting what I write."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "c418b51bb9390d16-1",
+  "5fc132621c8b7e1b-1"
+ ],
+ "aliases": {
+  "6a10734f1c35d381-1": [
+   "sbc9edf60e8a5d0"
+  ],
+  "410dc342b022c395-1": [
+   "s49b86d8c093d1f"
+  ],
+  "c418b51bb9390d16-1": [
+   "s213e8c3b9f80ea"
+  ],
+  "5fc132621c8b7e1b-1": [
+   "s899b78b5239371"
+  ]
+ },
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "notice",
+ "fixed_terms": {},
+ "digest": "b6195ae53397b6ac00936d05862a89d4deac9cd898352b74bdcec47ca60afe2c"
+}

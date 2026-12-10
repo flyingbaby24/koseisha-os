@@ -1,0 +1,54 @@
+{
+ "id": "ne7df3416480f",
+ "source_hash": "f729b1d98f9df7b88ea4bbe1f473f423390fe6a7112bc85172f2098f5127aa57",
+ "recipe": "02ba805515d437106be60be9baad641c656110004ffa7d06dc60901434c7b0c7",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "4e64762f34c1b62f-1": "Profile",
+  "26c15ad6d950c8ef-1": "I’ve led a pretty ordinary life and have never been diagnosed with either ⟦0⟧ or ⟦1⟧.",
+  "2b0adc106bf08f1e-1": "Raising a child made me realize that the way I was working wasn’t sustainable. I went to a psychosomatic medicine clinic, was diagnosed with adjustment disorder, and am currently on leave from my company.",
+  "76d5e62cf58cec1b-1": "I’d only used ⟦1⟧ for things like ⟦0⟧ and simple writing tasks. Then, half for fun, I started asking it about things I often thought about and discovered this was a rather unusual way to use it.",
+  "e0fca2ae48511ef4-1": "This note collects the records of those unusual exchanges.",
+  "210b723d6c2a5bb7-1": "Update",
+  "b71a4cbd742f971a-1": "I’ve since left my job.",
+  "55f56f17055cd70e-1": "I now collect my thinking logs on note, organizing them through conversations with ⟦0⟧, and develop and test small-scale products on ⟦1⟧.",
+  "1da0f8129b876a86-1": "⟦0⟧⟦1⟧⟦2⟧"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "76d5e62cf58cec1b-1",
+  "55f56f17055cd70e-1"
+ ],
+ "aliases": {
+  "4e64762f34c1b62f-1": [
+   "s0ddb45b697f230"
+  ],
+  "26c15ad6d950c8ef-1": [
+   "s9652baea668854"
+  ],
+  "2b0adc106bf08f1e-1": [
+   "sdc2a91aa1f5b01"
+  ],
+  "76d5e62cf58cec1b-1": [
+   "seedecec5b9e090"
+  ],
+  "e0fca2ae48511ef4-1": [
+   "s63051ae22bb1ce"
+  ],
+  "210b723d6c2a5bb7-1": [
+   "s1842a44162b092"
+  ],
+  "b71a4cbd742f971a-1": [
+   "sa00793e72e1f2b"
+  ],
+  "55f56f17055cd70e-1": [
+   "se5ce6285f17b5b"
+  ]
+ },
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "notice",
+ "fixed_terms": {},
+ "digest": "c1b3cdc7ff2b9515473a8ba4a4b678432157f497fc4600663e34be6a5973c29c"
+}

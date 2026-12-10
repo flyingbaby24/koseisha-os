@@ -1,0 +1,42 @@
+{
+ "id": "nd3efe8a06f37",
+ "source_hash": "84440116cfa43de46e238e677741b14cc0731452b0d2b03a9cce7f91f8e6276b",
+ "recipe": "6a19389c01f007a99444adb454919b31d76830431d2a7334b9373b00aabe3d61",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "25fb011de4e3d475-1": "“Picking Out Phrases” Is No Way to Pass Judgment on Others",
+  "3db42a3a93560079-1": "⟦0⟧Picking out phrases⟦1⟧ is a four-character idiom warning against picking out fine points of wording until you lose sight of what matters.",
+  "c290ed2227675cc7-1": "Today, on social media (⟦0⟧) and in the workplace alike,",
+  "f9351cf068f54647-1": "⟦0⟧That person’s always nitpicking,⟦1⟧",
+  "90e8cf425b2dd374-1": "or ⟦0⟧All they ever care about are little details⟦1⟧",
+  "7b0e5209e76e82e5-1": "is often what people mean when they use it to criticize others.",
+  "12be4ad6200c3d5a-1": "But the moment we turn that idiom on someone else, I’d like us to pause for a moment.",
+  "9442d3e2a2b60ed7-1": "⟦0⟧Aren’t we ourselves making a judgment on the strength of just one part of that person?⟦1⟧",
+  "4c7123891cd6f0f4-1": "⟦0⟧They’re just picking out phrases.⟦1⟧",
+  "fa1b116ede327a0a-1": "When I pronounce that verdict, I too may be singling out one moment of their behavior and judging them without seeing the whole.",
+  "7d0ad999772db763-1": "Perhaps, then, the expression was originally meant to be directed at oneself.",
+  "f6fbadc0b2cd6876-1": "Is the thing bothering me right now really important?",
+  "513219df8b9dd17e-1": "Or is it trivial in the larger scheme of things?",
+  "52b1d628a088fcc1-1": "Does this anger have anything to do with what I’m trying to do?",
+  "d103b3942253906b-1": "Does pointing this out move the underlying issue forward?",
+  "9337b71749be63a3-1": "Or has my own attention simply become fixed on a detail?",
+  "f9ac90ce787ef82f-1": "The point isn’t ⟦0⟧don’t look at the details.⟦1⟧",
+  "080cb0023cf4ead1-1": "We need details.",
+  "a7fb6c7af8d1f1f3-1": "But the moment we see only the details and lose sight of our purpose and the whole picture, we fall into the trap of picking out phrases.",
+  "0a537802556dd763-1": "That is why this idiom is no label for judging other people.",
+  "9945b9399b61e3d5-1": "Any one of us can have our attention captured by details.",
+  "a6e01ceaac560537-1": "It’s an expression to keep addressing to ourselves, so that we remember this habit of mind."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "9442d3e2a2b60ed7-1",
+  "a7fb6c7af8d1f1f3-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "799199c44552978af0a43127847738b6d91f75a0cfbce1c8a148c08676026d15"
+}

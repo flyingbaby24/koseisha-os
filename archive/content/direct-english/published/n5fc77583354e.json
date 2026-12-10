@@ -1,0 +1,33 @@
+{
+ "id": "n5fc77583354e",
+ "source_hash": "ba83f35b9c0e20981fe45f20a01223f6630a23bcb9edde23af5e45db7167acab",
+ "recipe": "0b9dd11b4f7f111a408fd58a54b8d89d840376dd3bf08867409f7d40ca7311eb",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "105539830e1fc5a3-1": "On R&D Spending",
+  "a3a17f7ca33a2483-1": "I usually have ChatGPT put my thoughts into words. This is me trying something I’d like to do once in a while: writing down my own voice exactly as it comes out.",
+  "8eb4c640bc8f2bc6-1": "You know why innovation doesn’t happen? Capitalists want to make money, so they keep funding only the research that makes money.",
+  "8770d4dd53d8fdc3-1": "And by research that makes money, I mean stuff like adding a button. Takes hardly any investment, pays for itself in no time.",
+  "69c03eac35ea986a-1": "Look at your TV remote. It keeps getting more functions you never use, doesn’t it?",
+  "768b9cbbdd7ee36a-1": "That’s the fruit of all that research.",
+  "b4cb2659a14e825e-1": "What gets cut, meanwhile, is the work on changing channels with your brain waves, without a remote at all.",
+  "4a28c3997417987a-1": "That eats up a ton of capital, and who knows when it’ll work?",
+  "11d53a593ce38768-1": "Capitalists pass on it because of the opportunity cost.",
+  "58ff816d7953e448-1": "You can tell which one would actually do the world more good, right?",
+  "b9821c3b8dba6296-1": "And here’s the thing: give people a secure living, and even without capital some enthusiast will think, “Wouldn’t that be handy?” and go make it.",
+  "5e90e5f3a20872e5-1": "You lot know what freaks and obsessives can do, don’t you?",
+  "bd7aa5c1ef601eab-1": "That’s what real innovation looks like."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "69c03eac35ea986a-1",
+  "5e90e5f3a20872e5-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "philosophy",
+ "fixed_terms": {},
+ "digest": "2e2de47db41c5a2db4d8e807bf4ab8fbaafde3586a831eda4b0fc08e907b22e0"
+}

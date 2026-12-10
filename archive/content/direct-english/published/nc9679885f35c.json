@@ -1,0 +1,43 @@
+{
+ "id": "nc9679885f35c",
+ "source_hash": "872b405bb4ae9ec3cc7beb56b700387fb5268656273a0f034337aceec411720e",
+ "recipe": "e6442a49ecba4c2cae04a6eaabacf7d40a54f6a6e1fcbc5f00b46b492f200a5a",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "00c70ace59bfdb74-1": "The Household and Child-Rearing as a ⟦0⟧",
+  "ca52911f3c6eec62-1": "—Where are decisions about a token of life made?",
+  "c89af33f37ace3a8-1": "🏡 The household is the smallest unit of ⟦0⟧ organization",
+  "b9e6b4caab895299-1": "⟦0⟧Whether through ⟦1⟧ or ⟦2⟧, once a life has been through its ⟦3⟧,",
+  "1dcd1c47de1a368b-1": "where and how will that “token” be managed?⟦0⟧",
+  "d589a54f86382680-1": "The place where that is decided is the ⟦2⟧ we call the ⟦0⟧household⟦1⟧.",
+  "30149c9c05bc8242-1": "👨‍👩‍👧‍👦 The elements of a family ⟦0⟧",
+  "d4d87ef35f717fa0-1": "🔄 What does decision-making as a ⟦0⟧ look like?",
+  "ae7bd2bdee9a8263-1": "A child’s path in life, principles of education, living environment, language environment…",
+  "4c6f2ee745f1b750-1": "→ All follow the same ⟦0⟧proposal, consent, execution⟦1⟧ structure as ⟦2⟧ governance.",
+  "28bcc95f41e6100d-1": "What if governance breaks down?",
+  "1df8abcb26958086-1": "→ The child token forks (escape / rebellion / deviation).",
+  "1c6b59a04216d1d0-1": "What does stable operation take?",
+  "61c00169acb69f19-1": "→ A shared vision and ongoing requests, comments, and updates.",
+  "e0a3efc61341a1c9-1": "📉 How a family ⟦0⟧ collapses (common ⟦1⟧ scenarios)",
+  "ba7138f4fc15eddb-1": "💡 Conclusion:",
+  "4c6c703dc8108d51-1": "A household is a ⟦0⟧⟦1⟧ for managing a life⟦2⟧,",
+  "387bbfe76ebc73e4-1": "the ⟦2⟧rd phase, following ⟦0⟧ or ⟦1⟧.",
+  "802334cac12759b4-1": "A life that never learned the structure of governance at home",
+  "6b5da207e48ffcc6-1": "will eventually become a ⟦1⟧token of no confidence⟦2⟧ in a social ⟦0⟧ (a state or a company).",
+  "85d96c4533c6383b-1": "📌 Lecture ⟦0⟧ in a phrase:",
+  "3ca02d0e727fa006-1": "⟦0⟧It is ⟦1⟧ or ⟦2⟧ that validates a life,",
+  "4285656b70abca71-1": "but it is the ⟦0⟧ called the family that raises it.⟦1⟧"
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "d589a54f86382680-1",
+  "d4d87ef35f717fa0-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "technical",
+ "fixed_terms": {},
+ "digest": "823d9cd5c3a268e5acb761c1996200228f684e6a0487557864c752795b55c57e"
+}

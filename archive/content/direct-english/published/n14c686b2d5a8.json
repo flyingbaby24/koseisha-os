@@ -1,0 +1,37 @@
+{
+ "id": "n14c686b2d5a8",
+ "source_hash": "7fddcf917831a74e618ad754f48383cbf51c53ed476d2bb142fc7aa5922f44da",
+ "recipe": "cbdbe4886eec66b86bb5f8f24b36ef898019c6c7140cb37b74ac67b13593c730",
+ "staging_commit": "c77863e25cf4367db71ba582965ae124de778e07",
+ "units": {
+  "62d78d3fb3ecdfce-1": "Swaps and Bridges — The Difference, and Why One Is Taboo",
+  "259c68304c29b922-1": "🔄 What’s a swap?",
+  "cd19ddf2f921eed4-1": "⟦0⟧An exchange of tokens “on the same chain.”⟦1⟧",
+  "0fd402b9b0fcc3ee-1": "🧬 The real-world counterpart:",
+  "be86b11bb668d38f-1": "⟦0⟧Changing partners (remarrying or switching to someone else)⟦1⟧",
+  "a1ed861721924f77-1": "Change the egg or sperm to reconnect ⟦0⟧to a different ⟦1⟧ or ⟦2⟧⟦3⟧",
+  "8de8966f9d693eba-1": "✅ Characteristics",
+  "2086eedd4783d698-1": "🌉 What’s a bridge?",
+  "04858879f5baf7c7-1": "⟦0⟧An operation that sends tokens “between different chains.”⟦1⟧",
+  "0fd402b9b0fcc3ee-2": "🧬 The real-world counterpart:",
+  "4b39f7cb1f332dc3-1": "⟦0⟧International adoption / surrogacy / sperm or egg donation / being raised somewhere other than where you were born⟦1⟧",
+  "b4341534742035c5-1": "☠️ Why it’s considered taboo",
+  "bdfc10dca8e8fd25-1": "⚖️ Bridge vs. swap: comparing ways of transferring a life",
+  "91856900fcdbca8a-1": "🔥 Conclusion:",
+  "284b243033859559-1": "⟦0⟧A swap rebuilds a ⟦1⟧; a bridge transfers a ⟦2⟧.⟦3⟧",
+  "b5a7b0dc3b07bf7d-1": "A human life isn’t so slight a thing that you can casually bridge it.",
+  "c7fdc3fdd1e519da-1": "That is precisely why a ⟦0⟧child ⟦1⟧⟦2⟧ is an extraordinarily ⟦3⟧carefully designed contract of existence⟦4⟧."
+ },
+ "display": {},
+ "notes": [],
+ "extract_ids": [
+  "cd19ddf2f921eed4-1",
+  "04858879f5baf7c7-1"
+ ],
+ "aliases": {},
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "genre": "technical",
+ "fixed_terms": {},
+ "digest": "70e791b0579e566bc25d86268efda3b757134bccdf9dfb0ff160871ef2c81f62"
+}

@@ -34,6 +34,16 @@ def translation_note(item):
 
 
 def load(records):
+    selected = legacy_editions(records)
+    for record in records:
+        nid = record["id"]
+        edition = direct.publication(record, selected.get(nid))
+        if edition:
+            selected[nid] = edition
+    return selected
+
+
+def legacy_editions(records):
     selected = {}
     receipts = common.read_json(common.META / "edition-english-receipts.json", {})
     for r in records:
@@ -340,12 +350,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         if polish:
             edited.append(dict(r, title=polish[0], text="\n".join(polish[1:])))
         direct_record = selected.get(nid, {})
-        if direct_record.get("excerpts"):
-            receipt = {"review": direct_record["review"], "candidate": {
-                "title": direct_record["en"][0], "passages": direct_record["excerpts"]
-            }}
-        else:
-            receipt = abstracts.published(r, progress)
+        receipt = abstracts.published(r, progress, direct_record)
         if not receipt:
             continue
         en = receipt["candidate"]
