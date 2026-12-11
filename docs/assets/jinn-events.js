@@ -15,6 +15,8 @@
     !crypto.randomUUID
   )
     return;
+  if (window.jinnEventsInitialized) return;
+  window.jinnEventsInitialized = true;
   const host = location.hostname,
     path =
       document.querySelector('meta[name="jinn-path"]')?.content || "/[other]";
@@ -90,7 +92,7 @@
           "perplexity.ai",
           "claude.ai",
           "gemini.google.com",
-          "zenodo.org",
+          "zenodo.org","note.com","chat.openai.com","copilot.microsoft.com",
           "doi.org",
           "github.com",
         ].includes(h)
@@ -107,7 +109,7 @@
         JSON.stringify({ path, at: now() }),
       );
     } catch {}
-  function send(kind, content = "", seconds = 0, id = uid()) {
+  function send(kind, content = "", seconds = 0, id = uid(), extra = {}) {
     const shop = host === "store.jinn-project.com";
     const route = location.pathname.replace(/\/$/, "") || "/";
     if (
@@ -122,18 +124,34 @@
       seconds,
       id,
       time: now(),
-      referrer,
+      referrer,...extra,
     });
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      headers: { "Content-Type": "text/plain" },
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      keepalive: true,
-    }).catch(() => {});
+    const options = {
+      method: "POST", body, headers: { "Content-Type": "text/plain" },
+      credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+    };
+    // A lost response may already have committed. A single retry uses the original UUID.
+    const retry = () => setTimeout(() => fetch(endpoint, options).catch(() => {}), 1000);
+    fetch(endpoint, options).then(response => {
+      if (response.status === 503) retry();
+    }, retry);
+  }
+  const archive = host === "www.jinn-project.com" && /^\/archive(?:\/|$)/.test(path);
+  function archiveVisit() {
+    if (!archive) return;
+    try {
+      const key = "jinn.archive.visit", at = now();
+      let visit = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (!visit || at - visit.last >= 1200 || at - visit.start >= 1800) {
+        visit = { start: at };
+        send("ka_visit");
+      }
+      visit.last = at;
+      sessionStorage.setItem(key, JSON.stringify(visit));
+    } catch {}
   }
   function session() {
+    archiveVisit();
     if (
       host === "store.jinn-project.com" &&
       !["/", "/products/insole", "/products/zero-flat-insole"].includes(
@@ -145,35 +163,45 @@
       const key = "jinn.session.v1",
         n = now();
       let s = JSON.parse(sessionStorage.getItem(key) || "null");
-      if (!s || n - s.start >= 1800 || n - s.last >= 1200) {
+      const fresh=!s || n - s.start >= 1800 || n - s.last >= 1200;
+      if (fresh) {
         s = { start: n, last: n, id: uid() };
         send("session", "", 0, s.id);
       }
       s.last = n;
       sessionStorage.setItem(key, JSON.stringify(s));
-    } catch {}
+      return fresh?"start":"within";
+    } catch {return "unknown";}
   }
   function current() {
     return document.querySelector('meta[name="jinn-content"]')?.content || "";
   }
-  session();
-  send("page_view", current());
+  // Only a published research card can supply a work ID. Never transmit the fragment itself.
+  const card = host==="www.jinn-project.com" && path.startsWith("/research/") && location.hash
+    ? document.getElementById(location.hash.slice(1)) : null;
+  const work = card?.matches('[data-jinn-view="research"]') ? card.dataset.jinnContent : current();
+  send("page_view", work||"",0,uid(),{arrival:session()||"unknown"});
   let shopRoute = location.pathname;
   addEventListener("jinn-store-route", () => {
     if (location.pathname !== shopRoute) {
       shopRoute = location.pathname;
-      session();
-      send("page_view");
+      send("page_view","",0,uid(),{arrival:session()||"unknown"});
     }
   });
   if (host.startsWith("rights.")) send("rights");
   if (path.includes("/exhibition")) send("exhibition");
   let activeAt = performance.now(),
     lastInput = now();
+  let interaction = false;
   for (const type of ["pointerdown", "keydown", "scroll"])
     addEventListener(
       type,
-      () => {
+      (e) => {
+        if (archive && !interaction && e.isTrusted && type !== "scroll") {
+          interaction = true;
+          archiveVisit();
+          send("ka_interaction");
+        }
         lastInput = now();
       },
       { passive: true },
@@ -199,26 +227,42 @@
     }
   }
   document.addEventListener("submit", (e) => {
-    if (e.target.querySelector('input[type="search"],[name="q"]')) search();
+    const input = e.target.querySelector('input[type="search"],[name="q"]');
+    if (input && (!archive || input.value.trim().length > 0)) search();
   });
   document.addEventListener("change", (e) => {
-    if (e.target.matches('input[type="search"],#search')) search();
+    if (!archive && e.target.matches('input[type="search"],#search')) search();
   });
   document.addEventListener(
     "click",
     (e) => {
-      const b = e.target.closest?.("[data-id]");
-      if (b?.dataset.id && b.dataset.action === "play")
-        send("select", b.dataset.id);
       const a = e.target.closest?.("a[href]");
       if (!a) return;
       let u;
       try {
-        u = new URL(a.href);
+        u = new URL(a.getAttribute("href"), document.baseURI);
       } catch {
         return;
       }
       if (!/^https?:$/.test(u.protocol)) return;
+      const destination=u.hostname==="www.jinn-project.com"?(/^\/archive(?:\/|$)/.test(u.pathname)?"archive":"official"):
+        u.hostname==="portfolio.jinn-project.com"?(/^\/music(?:\/|$)/.test(u.pathname)?"music":"portfolio"):
+        u.hostname==="rights.jinn-project.com"?"rights":u.hostname==="store.jinn-project.com"?"store":"";
+      if (archive) {
+        const targetArticle = /^\/archive\/(?:en\/)?(?:articles|summaries)\/(n[0-9a-f]+)(?:\/|$)/.exec(u.pathname);
+        if (u.origin === location.origin && a.closest("svg.ka-atlas")) {
+          send("ka_atlas_use");
+          return;
+        }
+        if (u.origin === location.origin && targetArticle && u.pathname !== location.pathname) {
+          send("ka_article_link", "knowledge-" + targetArticle[1],0,uid(),{destination});
+          return;
+        }
+        if (u.origin === "https://rights.jinn-project.com" || u.origin === "https://portfolio.jinn-project.com") {
+          send(u.hostname.startsWith("rights.") ? "ka_rights" : /^\/music(?:\/|$)/.test(u.pathname) ? "ka_music" : "ka_portfolio","",0,uid(),{destination});
+          return;
+        }
+      }
       const id =
         a.closest("[data-jinn-content]")?.dataset.jinnContent || current();
       const kind =
@@ -233,7 +277,7 @@
                 : u.hostname === host
                   ? "internal_click"
                   : "external_click";
-      send(kind, id);
+      send(kind,id,0,uid(),destination && ["internal_click","site_transfer"].includes(kind)?{destination}:{});
     },
     { capture: true },
   );
