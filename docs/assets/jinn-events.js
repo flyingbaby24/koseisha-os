@@ -176,7 +176,11 @@
   function current() {
     return document.querySelector('meta[name="jinn-content"]')?.content || "";
   }
-  send("page_view", current(),0,uid(),{arrival:session()||"unknown"});
+  // Only a published research card can supply a work ID. Never transmit the fragment itself.
+  const card = host==="www.jinn-project.com" && path.startsWith("/research/") && location.hash
+    ? document.getElementById(location.hash.slice(1)) : null;
+  const work = card?.matches('[data-jinn-view="research"]') ? card.dataset.jinnContent : current();
+  send("page_view", work||"",0,uid(),{arrival:session()||"unknown"});
   let shopRoute = location.pathname;
   addEventListener("jinn-store-route", () => {
     if (location.pathname !== shopRoute) {
