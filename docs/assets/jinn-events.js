@@ -15,6 +15,8 @@
     !crypto.randomUUID
   )
     return;
+  if (window.jinnEventsInitialized) return;
+  window.jinnEventsInitialized = true;
   const host = location.hostname,
     path =
       document.querySelector('meta[name="jinn-path"]')?.content || "/[other]";
@@ -124,16 +126,32 @@
       time: now(),
       referrer,
     });
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      headers: { "Content-Type": "text/plain" },
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      keepalive: true,
-    }).catch(() => {});
+    const options = {
+      method: "POST", body, headers: { "Content-Type": "text/plain" },
+      credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+    };
+    // A lost response may already have committed. A single retry uses the original UUID.
+    const retry = () => setTimeout(() => fetch(endpoint, options).catch(() => {}), 1000);
+    fetch(endpoint, options).then(response => {
+      if (response.status === 503) retry();
+    }, retry);
+  }
+  const archive = host === "www.jinn-project.com" && /^\/archive(?:\/|$)/.test(path);
+  function archiveVisit() {
+    if (!archive) return;
+    try {
+      const key = "jinn.archive.visit", at = now();
+      let visit = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (!visit || at - visit.last >= 1200 || at - visit.start >= 1800) {
+        visit = { start: at };
+        send("ka_visit");
+      }
+      visit.last = at;
+      sessionStorage.setItem(key, JSON.stringify(visit));
+    } catch {}
   }
   function session() {
+    archiveVisit();
     if (
       host === "store.jinn-project.com" &&
       !["/", "/products/insole", "/products/zero-flat-insole"].includes(
@@ -170,10 +188,16 @@
   if (path.includes("/exhibition")) send("exhibition");
   let activeAt = performance.now(),
     lastInput = now();
+  let interaction = false;
   for (const type of ["pointerdown", "keydown", "scroll"])
     addEventListener(
       type,
-      () => {
+      (e) => {
+        if (archive && !interaction && e.isTrusted && type !== "scroll") {
+          interaction = true;
+          archiveVisit();
+          send("ka_interaction");
+        }
         lastInput = now();
       },
       { passive: true },
@@ -199,26 +223,39 @@
     }
   }
   document.addEventListener("submit", (e) => {
-    if (e.target.querySelector('input[type="search"],[name="q"]')) search();
+    const input = e.target.querySelector('input[type="search"],[name="q"]');
+    if (input && (!archive || input.value.trim().length > 0)) search();
   });
   document.addEventListener("change", (e) => {
-    if (e.target.matches('input[type="search"],#search')) search();
+    if (!archive && e.target.matches('input[type="search"],#search')) search();
   });
   document.addEventListener(
     "click",
     (e) => {
-      const b = e.target.closest?.("[data-id]");
-      if (b?.dataset.id && b.dataset.action === "play")
-        send("select", b.dataset.id);
       const a = e.target.closest?.("a[href]");
       if (!a) return;
       let u;
       try {
-        u = new URL(a.href);
+        u = new URL(a.getAttribute("href"), document.baseURI);
       } catch {
         return;
       }
       if (!/^https?:$/.test(u.protocol)) return;
+      if (archive) {
+        const targetArticle = /^\/archive\/(?:en\/)?(?:articles|summaries)\/(n[0-9a-f]+)(?:\/|$)/.exec(u.pathname);
+        if (u.origin === location.origin && a.closest("svg.ka-atlas")) {
+          send("ka_atlas_use");
+          return;
+        }
+        if (u.origin === location.origin && targetArticle && u.pathname !== location.pathname) {
+          send("ka_article_link", "knowledge-" + targetArticle[1]);
+          return;
+        }
+        if (u.origin === "https://rights.jinn-project.com" || u.origin === "https://portfolio.jinn-project.com") {
+          send(u.hostname.startsWith("rights.") ? "ka_rights" : /^\/music(?:\/|$)/.test(u.pathname) ? "ka_music" : "ka_portfolio");
+          return;
+        }
+      }
       const id =
         a.closest("[data-jinn-content]")?.dataset.jinnContent || current();
       const kind =
