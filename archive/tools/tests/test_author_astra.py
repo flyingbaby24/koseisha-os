@@ -58,3 +58,11 @@ class TestAstra(unittest.TestCase):
             self.run_job('Question 3')
     def test_note_recipe_unchanged(self):
         self.assertEqual(direct.models_for(dict(id='n123456789abc')),(direct.MODEL,direct.REVIEWER))
+    def test_emphasized_ten_thousands(self):
+        row = dict(inline=[dict(tag='strong')],source='8万人')
+        value = '<strong>8 × ten thousand people</strong>'
+        self.assertEqual(direct.display_markup(row,value,'80,000 people'),'<strong>80,000 people</strong>')
+        for html, bad in [(value,'8,000 people'),(value,'80,000 <b>people</b>'),
+                          ('<strong><a>8 × ten thousand people</a></strong>','80,000 people')]:
+            with self.assertRaises(ValueError):
+                direct.display_markup(row,html,bad)

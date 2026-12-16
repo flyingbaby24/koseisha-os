@@ -246,6 +246,22 @@ def published(r):
     return release(r, rows, stream, data)
 
 
+def display_markup(row, value, text):
+    if not row["inline"]:
+        return src.E(text, quote=False)
+    # Fully emphasized Japanese 万 quantities retain their complete original markup.
+    match = re.fullmatch(r"<strong>([^<>]+)</strong>", value)
+    if match and "万" in row["source"]:
+        converted = re.sub(
+            r"\b([0-9]+) × ten thousand\b",
+            lambda m: f"{int(m[1]) * 10000:,}",
+            match[1],
+        )
+        if converted != match[1] and converted == src.E(text, quote=False):
+            return "<strong>" + converted + "</strong>"
+    raise ValueError("A display override cannot replace inline markup")
+
+
 def publication(r, prior=None):
     """Read an approved publication independently of the private editing queue."""
     data = common.read_json(RELEASE / "published" / (r["id"] + ".json"), {})
@@ -270,9 +286,7 @@ def publication(r, prior=None):
         sid = row["id"]
         value = src.restore(row, targets[sid])
         if sid in data["display"]:
-            if row["inline"]:
-                raise ValueError("A display override cannot replace inline markup")
-            value = src.E(data["display"][sid], quote=False)
+            value = display_markup(row, value, data["display"][sid])
         markup[sid] = value
         texts[sid] = visible(value)
         part = dict(id=sid, source=row["source"], en=texts[sid])
