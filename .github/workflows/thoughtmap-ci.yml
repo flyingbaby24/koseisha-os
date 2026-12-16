@@ -85,7 +85,14 @@ jobs:
       - name: API tests
         # No THOUGHTMAP_EMBEDDINGS_PATH: unit CI must never need the 542 MB
         # artifact.
-        run: python -m pytest api/tests -q
+        run: python -m pytest api/tests -q --ignore=api/tests/test_guest_search_cors.py
+
+      - name: SoT Guest boundary in the public application
+        env:
+          THOUGHTMAP_DEPLOYMENT_MODE: public-demo
+          THOUGHTMAP_LIBRARY_ENABLED: "false"
+          THOUGHTMAP_ENCODER_DIR: ./tests/fixtures
+        run: python -m pytest api/tests/test_guest_search_cors.py -q
 
       - name: Root tests
         working-directory: 10_ThoughtMap

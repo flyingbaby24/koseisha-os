@@ -296,7 +296,7 @@ export class SearchScreen {
     this.showTab("results");
     // On a phone, focusing on load can raise the keyboard over the map before
     // anyone asked to type.
-    if (!this.coarsePointer()) {
+    if (window.parent === window && !this.coarsePointer()) {
       this.searchPanel.focus();
     }
   }

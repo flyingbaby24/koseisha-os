@@ -10,6 +10,8 @@ DIST = Path(__file__).resolve().parents[2] / "threejs" / "dist"
 
 
 class FrontendFiles(StaticFiles):
+    allow_collection = False
+
     async def get_response(self, path, scope):
         path = path.replace("\\", "/")
         # Source maps and hidden files are not public frontend assets.
@@ -21,14 +23,20 @@ class FrontendFiles(StaticFiles):
         else:
             response.headers["Cache-Control"] = "no-cache"
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if response.headers.get("content-type", "").startswith("text/html"):
+            ancestors = "'self'" + (" https://thoughtmap.jinn-project.com" if self.allow_collection else "")
+            response.headers["Content-Security-Policy"] = "frame-ancestors " + ancestors
+            response.headers["Referrer-Policy"] = "no-referrer"
         return response
 
 
-def mount_frontend(app: FastAPI, directory: Path = DIST, *, required: bool = False):
+def mount_frontend(app: FastAPI, directory: Path = DIST, *, required: bool = False, allow_collection: bool = False):
     if not (directory / "index.html").is_file():
         if required:
             raise RuntimeError(f"Production frontend missing: {directory / 'index.html'}")
         return
     # Called after all API routes. No SPA catch-all: this UI has no path router,
     # and an unknown API/asset URL must remain a 404 rather than receive HTML.
-    app.mount("/", FrontendFiles(directory=directory, html=True), name="frontend")
+    frontend = FrontendFiles(directory=directory, html=True)
+    frontend.allow_collection = allow_collection
+    app.mount("/", frontend, name="frontend")

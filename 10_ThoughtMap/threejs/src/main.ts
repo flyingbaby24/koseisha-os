@@ -1,4 +1,6 @@
 import "./styles/main.css";
+import "./styles/collection.css";
+import { connectCollection } from "./app/CollectionBridge";
 
 import { ThoughtMapApiClient } from "./api/ThoughtMapApiClient";
 import { DeploymentController } from "./app/DeploymentController";
@@ -41,7 +43,10 @@ function main(): void {
   // What this deployment offers, and whether it is ready. Neither blocks the
   // UI: search is usable while both are still in flight.
   const deployment = new DeploymentController(screen.state, client);
-  void deployment.loadFeatures().then(() => screen.enableLibraryIfAvailable());
+  void deployment.loadFeatures().then(() => {
+    screen.enableLibraryIfAvailable();
+    connectCollection(screen);
+  });
   void deployment.start();
 
   if (!viewport) {

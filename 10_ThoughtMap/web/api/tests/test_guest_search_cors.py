@@ -132,8 +132,13 @@ class ProductionGuestCORSTests(unittest.TestCase):
     def test_off_scope_redirect_is_not_cors_open_or_automatically_followed(self):
         for method in ("GET", "OPTIONS"):
             response = self.client.request(method, "/search/", headers={"Origin": SOT_PUBLIC_ORIGIN, "Access-Control-Request-Method": "GET"}, follow_redirects=False)
-            self.assertEqual(response.status_code, 307)
-            self.assertTrue(response.headers["location"].endswith("/search"))
+            # With the production UI mounted, StaticFiles owns unmatched paths.
+            if any(getattr(route, "name", "") == "frontend" for route in main.app.routes):
+                self.assertEqual(response.status_code, 404 if method == "GET" else 405)
+                self.assertNotIn("location", response.headers)
+            else:
+                self.assertEqual(response.status_code, 307)
+                self.assertTrue(response.headers["location"].endswith("/search"))
             self.assert_denied(response)
         self.assertEqual(self.lookup.call_count, 0)
 

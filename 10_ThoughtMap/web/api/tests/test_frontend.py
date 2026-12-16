@@ -30,6 +30,14 @@ class FrontendTests(unittest.TestCase):
             self.assertIn("text/html", response.headers["content-type"])
             self.assertEqual(response.headers["cache-control"], "no-cache")
 
+    def test_shared_host_is_opt_in_for_public_deployment_only(self):
+        app = FastAPI()
+        mount_frontend(app, self.dist, required=True, allow_collection=True)
+        for path in ("/", "/index.html"):
+            self.assertEqual(self.client.get(path).headers["content-security-policy"], "frame-ancestors 'self'")
+            self.assertEqual(TestClient(app).get(path).headers["content-security-policy"],
+                             "frame-ancestors 'self' https://thoughtmap.jinn-project.com")
+
     def test_hashed_asset(self):
         response = self.client.get("/assets/index-abc123.js")
         self.assertEqual(response.status_code, 200)

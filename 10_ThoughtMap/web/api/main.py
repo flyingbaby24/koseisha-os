@@ -492,4 +492,7 @@ def delete_default_saved(doc_id: str, response: Response) -> DeleteSavedDocument
 
 from .frontend import mount_frontend
 
-mount_frontend(app, required=os.environ.get("RENDER") == "true")
+mount_frontend(
+    app, required=os.environ.get("RENDER") == "true",
+    allow_collection=settings.deployment_mode == "public-demo" and not settings.library_enabled,
+)
