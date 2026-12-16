@@ -290,14 +290,14 @@
         "ja": "ThoughtMap"
       },
       "description": {
-        "en": "Use one work to find another. Follow shared features across writing, music and film.",
-        "ja": "作品そのものを検索の言葉に。文章・音楽・映像から、別の作品や作者との接点をたどります。"
+        "en": "Explore 63,891 texts across ten axes of thought, then compare writing, music and film.",
+        "ja": "63,891件の文章を思想10軸で読み解き、音楽・映像・文章の接点をたどります。"
       },
       "area": "research",
       "status": "public",
       "url": {
-        "en": "https://koseisha-os.onrender.com/",
-        "ja": "https://koseisha-os.onrender.com/"
+        "en": "https://thoughtmap.jinn-project.com/?lang=en",
+        "ja": "https://thoughtmap.jinn-project.com/?lang=ja"
       },
       "thumbnail": null,
       "listed": true,
@@ -336,8 +336,8 @@
         }
       ],
       "action": {
-        "en": "Open legacy edition",
-        "ja": "従来版を開く"
+        "en": "Open ThoughtMap",
+        "ja": "ThoughtMapを開く"
       }
     },
     {
