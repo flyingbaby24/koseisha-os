@@ -341,6 +341,44 @@
       }
     },
     {
+      "id": "embedding",
+      "name": {
+        "en": "Embedding Interactive Guide",
+        "ja": "Embedding 体験ガイド"
+      },
+      "description": {
+        "en": "How close are two ideas? Compare words and sentences, turn a 3D map and see how AI finds a passage to answer a question.",
+        "ja": "言葉の意味は、どうやって距離になるのか。文章を比べ、立体地図を回し、AI が資料を探す仕組みを体験します。"
+      },
+      "area": "research",
+      "status": "public",
+      "url": {
+        "en": "research/embedding/",
+        "ja": "research/embedding/index-ja.html"
+      },
+      "thumbnail": "research/embedding/assets/cover.svg",
+      "listed": true,
+      "publishedAt": "2026-12-16",
+      "updatedAt": null,
+      "checkedAt": "2026-12-16",
+      "related": [
+        {
+          "id": "map",
+          "reason": {
+            "en": "The guide uses book vectors and coordinates from ThoughtMap to show how works relate.",
+            "ja": "ThoughtMap の書籍ベクトルと地図を使い、作品同士の近さを体験できます。"
+          },
+          "evidence": "research/embedding/#ch5"
+        }
+      ],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Explore the guide",
+        "ja": "ガイドを開く"
+      }
+    },
+    {
       "id": "atlas",
       "name": {
         "en": "Stratagems Atlas",

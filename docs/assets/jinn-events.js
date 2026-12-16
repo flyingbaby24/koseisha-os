@@ -219,6 +219,65 @@
   document.addEventListener("visibilitychange", () => {
     activeAt = performance.now();
   });
+  // Only fixed event names leave the guide. No text, coordinates, titles or work IDs.
+  const guide = host === "www.jinn-project.com" &&
+    ["/research/embedding/", "/research/embedding/index-ja.html"].includes(path);
+  if (guide) {
+    const seen = new Set();
+    let pending = "", timer;
+    // The middle of a tall section remains visible even after its title has passed.
+    function observeChapter() {
+      const centre = innerHeight / 2;
+      const chapter = document.hidden ? "" : Array.from(
+        document.querySelectorAll("#guide main > section[id^=ch]"),
+      ).find((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= centre && rect.bottom > centre;
+      })?.id || "";
+      if (chapter === pending) return;
+      pending = chapter;
+      clearTimeout(timer);
+      if (!/^ch[1-6]$/.test(chapter) || seen.has(chapter)) return;
+      timer = setTimeout(() => {
+        observeChapter();
+        if (pending !== chapter || seen.has(chapter)) return;
+        seen.add(chapter);
+        send("guide_chapter_" + chapter.slice(2));
+      }, 650);
+    }
+    for (const name of ["load", "pageshow", "scroll", "resize"])
+      addEventListener(name, observeChapter, { passive: true });
+    document.addEventListener("visibilitychange", observeChapter);
+    new ResizeObserver(observeChapter).observe(document.getElementById("guide"));
+    observeChapter();
+    function demo(e) {
+      if (!e.isTrusted) return;
+      const area = e.target.closest("#cloud, #converter, #retrieval, #lab, #story, #uses, #library");
+      if (!area) return;
+      const chapter = area.closest("section")?.id || "ch0";
+      if (/^ch[0-5]$/.test(chapter)) send("guide_demo_" + chapter.slice(2));
+    }
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button:not(:disabled),summary") && !e.target.closest("a")) demo(e);
+    }, true);
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("select,input[type=checkbox],input[type=range]")) demo(e);
+    }, true);
+    // One gesture, including a tap on a point, irrespective of pointermove frequency.
+    document.addEventListener("auxclick", (e) => {
+      const link = e.target.closest("a[href]");
+      if (e.button === 1 && link?.origin === "https://thoughtmap.jinn-project.com")
+        send(link.hash === "#research" ? "guide_map_research" : "guide_map_collection");
+    }, true);
+    const gestures = new Set();
+    document.addEventListener("pointerdown", (e) => {
+      if (e.isPrimary && e.button === 0 && e.target.matches("#guide canvas")) gestures.add(e.pointerId);
+    }, true);
+    document.addEventListener("pointercancel", (e) => gestures.delete(e.pointerId), true);
+    document.addEventListener("pointerup", (e) => {
+      if (gestures.delete(e.pointerId) && e.target.matches("#guide canvas")) demo(e);
+    }, true);
+  }
   let lastSearch = 0;
   function search() {
     if (now() - lastSearch >= 3) {
@@ -245,6 +304,10 @@
         return;
       }
       if (!/^https?:$/.test(u.protocol)) return;
+      if (guide && u.origin === "https://thoughtmap.jinn-project.com") {
+        send(u.hash === "#research" ? "guide_map_research" : "guide_map_collection");
+        return;
+      }
       const destination=u.hostname==="www.jinn-project.com"?(/^\/archive(?:\/|$)/.test(u.pathname)?"archive":"official"):
         u.hostname==="portfolio.jinn-project.com"?(/^\/music(?:\/|$)/.test(u.pathname)?"music":"portfolio"):
         u.hostname==="rights.jinn-project.com"?"rights":u.hostname==="store.jinn-project.com"?"store":"";

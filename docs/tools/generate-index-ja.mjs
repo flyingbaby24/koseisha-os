@@ -1,3 +1,4 @@
+import { writeEmbeddingWorker } from "./embedding-worker.mjs";
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,3 +40,4 @@ fs.writeFileSync(path.join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UT
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.join('\n')}
 </urlset>\n`);
+writeEmbeddingWorker(docs);

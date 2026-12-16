@@ -273,3 +273,6 @@ a.project-card:hover { border-color:var(--signal); }
 .paper-entry p,.paper-body { margin-block:.65rem; }
 .paper-entry summary { cursor:pointer; color:var(--signal); padding-block:.4rem; }
 @media (max-width:760px) { .work-item:has(> .paper-card) { grid-template-columns:minmax(0,1fr); } }
+
+.doors .guide-doors { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; flex-shrink:1; text-transform:none; }
+.guide-doors .text-link { white-space:nowrap; letter-spacing:.01em; }

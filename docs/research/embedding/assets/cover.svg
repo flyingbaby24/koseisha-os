@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="#ded9ff" opacity=".19"/></pattern>
+    <g id="field" fill="currentColor">
+      <circle r="17" fill-opacity=".32" stroke="currentColor" stroke-width="1.5"/><circle r="9"/>
+      <circle cx="-31" cy="31" r="7"/><circle cx="-38" cy="-20" r="4"/><circle cx="4" cy="-40" r="3"/>
+      <circle cx="63" cy="-9" r="5"/><circle cx="28" cy="-22" r="7"/><circle cx="52" cy="-36" r="2"/>
+      <circle cx="30" cy="14" r="6"/><circle cx="65" cy="37" r="4"/><circle cx="-9" cy="31" r="3"/>
+      <circle cx="-10" cy="59" r="6"/><circle cx="18" cy="45" r="4"/><circle cx="-63" cy="22" r="5"/>
+      <circle cx="-61" cy="-33" r="3"/><circle cx="-90" cy="0" r="2"/><circle cx="40" cy="-54" r="4"/>
+      <path d="M-61 -33L-38 -20L-63 22L-31 31L-10 59L18 45L30 14L65 37L63 -9L28 -22L40 -54L4 -40L-38 -20L-31 31L0 0L30 14L28 -22L-38 -20M4 -40L0 0L-10 59M30 14L63 -9" stroke="currentColor" stroke-opacity=".55" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#272337" d="M0 0H640V360H0z"/><path fill="url(#grid)" d="M0 0H640V360H0z"/>
+  <g stroke="#d2c9fb" stroke-opacity=".44"><ellipse cx="320" cy="180" rx="241" ry="95" transform="rotate(-15 320 180)"/><ellipse cx="320" cy="180" rx="216" ry="109" transform="rotate(19 320 180)"/><path stroke-dasharray="5 6" d="M219 117L435 147L309 246Z"/></g>
+  <use href="#field" transform="translate(219 117) rotate(-15)" color="#c2a7ff"/>
+  <use href="#field" transform="translate(435 147) rotate(42)" color="#ffb385"/>
+  <use href="#field" transform="translate(309 246) rotate(13)" color="#68d4ec"/>
+</svg>
