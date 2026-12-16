@@ -109,7 +109,18 @@
         "catalog": "https://portfolio.jinn-project.com/music/catalog.json",
         "lyrics": "https://portfolio.jinn-project.com/music/lyrics/manifest.json"
       },
-      "links": [],
+      "links": [
+        {
+          "label": {
+            "en": "ThoughtMap",
+            "ja": "ThoughtMap"
+          },
+          "url": {
+            "en": "research/thoughtmap/",
+            "ja": "research/thoughtmap/index-ja.html"
+          }
+        }
+      ],
       "action": {
         "en": "Listen to the archive",
         "ja": "楽曲を聴く"
@@ -158,6 +169,16 @@
           "url": {
             "en": "https://portfolio.jinn-project.com/library/",
             "ja": "https://portfolio.jinn-project.com/ja/library/"
+          }
+        },
+        {
+          "label": {
+            "en": "ThoughtMap",
+            "ja": "ThoughtMap"
+          },
+          "url": {
+            "en": "research/thoughtmap/",
+            "ja": "research/thoughtmap/index-ja.html"
           }
         }
       ],
@@ -238,7 +259,18 @@
       "checkedAt": "2026-12-03",
       "related": [],
       "sources": {},
-      "links": [],
+      "links": [
+        {
+          "label": {
+            "en": "ThoughtMap",
+            "ja": "ThoughtMap"
+          },
+          "url": {
+            "en": "research/thoughtmap/",
+            "ja": "research/thoughtmap/index-ja.html"
+          }
+        }
+      ],
       "action": {
         "en": "Read the business overview",
         "ja": "事業紹介を読む"
@@ -258,8 +290,8 @@
         "ja": "ThoughtMap"
       },
       "description": {
-        "en": "An open-source research platform for finding and comparing writing by meaning, and exploring the semantic profiles used in games.",
-        "ja": "作品を意味から検索・比較するオープンソースの研究基盤。作品間の関係を読み解き、意味プロファイルをゲームにも応用しています。"
+        "en": "Use one work to find another. Follow shared features across writing, music and film.",
+        "ja": "作品そのものを検索の言葉に。文章・音楽・映像から、別の作品や作者との接点をたどります。"
       },
       "area": "research",
       "status": "public",
@@ -304,8 +336,8 @@
         }
       ],
       "action": {
-        "en": "Launch ThoughtMap",
-        "ja": "ThoughtMapを開く"
+        "en": "Open legacy edition",
+        "ja": "従来版を開く"
       }
     },
     {
