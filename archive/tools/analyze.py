@@ -26,7 +26,7 @@ def matcher(term: str):
     return lambda text: text.count(key)
 
 
-def analyze(articles: list[dict], taxonomy: dict, overrides: dict, papers: list[dict], songs: dict) -> dict:
+def analyze(articles: list[dict], taxonomy: dict, overrides: dict, papers: list[dict], songs: dict, retained=None) -> dict:
     """articles: [{id,title,text,links,published_local}] sorted by date. Returns derived metadata."""
     settings = taxonomy["classification"]
     n_docs = max(len(articles), 1)
@@ -107,12 +107,24 @@ def analyze(articles: list[dict], taxonomy: dict, overrides: dict, papers: list[
                 chosen.append({"id": tid, "score": None, "keywords": [], "basis": "manual"})
         article_topics[a["id"]] = chosen
 
+    # Classification membership is stable for identical source/taxonomy pairs.
+    # Weights are corpus-relative and the graph still needs fresh links both ways.
+    for aid, cached in (retained or {}).items():
+        article_topics[aid] = [dict(t, score=None) for t in cached["topics"]]
+        weights = {e["id"]: e for e in article_concepts[aid]}
+        article_concepts[aid] = [
+            weights.get(e["id"], dict(e, terms=[], weight=round(
+                (math.log1p(e["count"]) + 1.5 * e["in_title"]) * concept_idf[e["id"]], 3) or 1.0))
+            for e in cached["concepts"]
+        ]
+
     # ---- article-to-article links written by the author
     links_out = {a["id"]: [] for a in articles}
     links_in = {a["id"]: [] for a in articles}
     for a in articles:
         for url in a["links"]:
-            match = NOTE_LINK.match(url)
+            match = NOTE_LINK.match(url) or re.match(
+                r"(?:https://www\.jinn-project\.com)?/archive/(?:en/)?articles/((?:n[0-9a-f]{6,20}|j[0-9a-f]{32}))(?:/|$)", url)
             if match and match.group(1) in by_id and match.group(1) != a["id"] and match.group(1) not in links_out[a["id"]]:
                 links_out[a["id"]].append(match.group(1))
                 links_in[match.group(1)].append(a["id"])

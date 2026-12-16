@@ -299,7 +299,7 @@ def render_article(
         )
         if toc:
             toc = f'<nav class="ka-toc" aria-label="目次"><h2>目次</h2><ol>{toc}</ol></nav>'
-        public_markup = markup.replace('src="archive-media:', 'src="../../../media/')
+        public_markup = markup.replace('src="archive-media:', 'src="../../../media/').replace('href="archive-media:', 'href="../../../media/')
         body = f'<article class="ka-article"><header><h1>{E(r["title"])}</h1><p>原文の体裁整理版 · 構造検証済み</p><nav class="ka-chips">{nav}</nav></header>{toc}<div id="article-body" class="ka-body">{public_markup}</div></article>'
         b.page(
             f"articles/{nid}/formatted/index.html",

@@ -132,13 +132,15 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
         review.update(owner_choices)
     access_cache = common.read_json(private / "note_access.json", {})
     manifest = common.read_json(common.CONTENT / "manifest.json", {"schema": SCHEMA, "articles": {}})
-    known = manifest.get("articles", {})
+    # Author-managed entries survive even a complete note import with --on-missing remove.
+    managed = {k for k, v in manifest.get("articles", {}).items() if v.get("managed")}
+    known = {k: v for k, v in manifest.get("articles", {}).items() if k not in managed}
 
     for item in items:
         item["source_hash"] = common.sha256_bytes((item["title"] + "\n" + item["raw_html"]).encode("utf-8"))
         item["zip_sha256"] = export["zip_sha256"]
 
-    candidates = [i for i in items if i["status"] == "publish" and i["post_type"] == "post" and wxr.ID_PATTERN.match(i["id"])]
+    candidates = [i for i in items if i["id"] not in managed and i["status"] == "publish" and i["post_type"] == "post" and wxr.ID_PATTERN.match(i["id"])]
     candidate_ids = {i["id"] for i in candidates}
     private_items = [i for i in items if i["id"] not in candidate_ids]
 
@@ -207,6 +209,17 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
         elif common.sha256_file(target) != digest:
             media_update.append(name)
 
+    # WXR generates fresh name UUIDs on paragraphs and figures. A new ZIP is
+    # retained byte-for-byte, but identical normalized records keep their signed hash.
+    for item in public:
+        key = item["id"]
+        if key in known and known[key]["source_hash"] != item["source_hash"]:
+            old = common.read_json(common.ARTICLES / (key + ".json"), {})
+            normalized = article_record(item)
+            if (old.get("source_hash") == known[key]["source_hash"] and
+                    all(old.get(k) == v for k, v in normalized.items()
+                        if k not in {"source_hash", "access_basis"})):
+                item["source_hash"] = old["source_hash"]
     public_ids = {i["id"] for i in public}
     new = sorted(i["id"] for i in public if i["id"] not in known)
     updated = sorted(i["id"] for i in public if i["id"] in known and known[i["id"]]["source_hash"] != i["source_hash"])
@@ -233,7 +246,7 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
     if missing and on_missing == "remove":
         remove |= set(missing)
 
-    kept_ids = (set(known) - remove) | public_ids
+    kept_ids = (set(known) - remove) | public_ids | managed
     still_referenced = set(referenced)
     for kept in kept_ids - public_ids:
         article = common.read_json(common.ARTICLES / f"{kept}.json", {})
@@ -245,7 +258,7 @@ def build_plan(export: dict, private: pathlib.Path, assume_public: bool, verify:
         status_counts[item["status"]] = status_counts.get(item["status"], 0) + 1
 
     return {
-        "export": export, "items": items, "public": public, "quarantined": quarantined, "private_items": private_items,
+        "managed": sorted(managed), "export": export, "items": items, "public": public, "quarantined": quarantined, "private_items": private_items,
         "manifest": manifest, "duplicates": duplicates, "problems": problems, "file_hash": file_hash,
         "new": new, "updated": updated, "unchanged": unchanged, "missing": missing, "unpublished": unpublished_detail,
         "remove": sorted(remove), "blocking": blocking, "media_add": media_add, "media_update": media_update,

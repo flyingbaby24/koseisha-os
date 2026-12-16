@@ -1,0 +1,16 @@
+{
+ "id": "n6e2bd968b452",
+ "hash": "d78afb37baba32544bdf204424adeaf302d2dd7c83189a23490f5929213cf662",
+ "signature": "d4cb91169f4394af7b938983264d3a4a340f10e98003228b162e0013f59e6260",
+ "candidate": {
+  "title": "Social Infrastructure Does Not Need Platforms",
+  "passages": [
+   "But if we judge it as social infrastructure, isn’t the sheer volume of information it circulates that needs correcting a problem in itself?",
+   "If we were going to make digital information systems part of our social infrastructure, we should first have asked what information we actually needed."
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "The question concerns circulation of material requiring correction. The second sentence reflects on a past choice.",
+ "digest": "a9a2ae48abb4e0e6ea1cfaa6302d2201f7f124e334bf796a6757020e4052663f"
+}

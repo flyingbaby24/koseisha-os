@@ -40,7 +40,7 @@ def manifest():
 
 def article(nid):
     approved = manifest().get(nid)
-    if not approved or not re.fullmatch(r"n[0-9a-f]{6,20}", nid):
+    if not approved or not re.fullmatch(r"(?:n[0-9a-f]{6,20}|j[0-9a-f]{32})", nid):
         raise ValueError("Article is outside the public manifest")
     r = common.read_json(common.ARTICLES / (nid + ".json"))
     if (

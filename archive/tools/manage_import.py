@@ -75,7 +75,7 @@ def blocks_import(plan):
 
 
 def check_privacy(plan):
-    allowed = {i["id"] for i in plan["public"]}
+    allowed = {i["id"] for i in plan["public"]} | set(plan.get("managed", []))
     published = common.read_json(common.CONTENT / "manifest.json")["articles"]
     if set(published) != allowed:
         raise ValueError("選択した公開対象と生成結果が一致しません。")
@@ -144,7 +144,7 @@ class Manager:
         self.eligible = set()
         self.busy = False
         root.title("Knowledge Archive | ZIP取り込み")
-        root.geometry("960x660")
+        root.geometry("1100x700")
         root.protocol("WM_DELETE_WINDOW", self.close)
         box = ttk.Frame(root, padding=14)
         box.pack(fill="both", expand=True)
@@ -154,6 +154,8 @@ class Manager:
         bar.pack(fill="x", pady=8)
         from edition_gui import EditionManager
         ttk.Button(bar, text="原文整理・英訳管理", command=lambda: EditionManager(root)).pack(side="right")
+        from author_gui import AuthorWindow
+        ttk.Button(bar, text="直接登録・下書き・版管理", command=lambda: AuthorWindow(root)).pack(side="right", padx=5)
         self.choose = ttk.Button(bar, text="ZIPを選ぶ", command=self.pick)
         self.choose.pack(side="left")
         self.on = ttk.Button(bar, text="選択行を公開対象にする", command=lambda: self.mark(True))

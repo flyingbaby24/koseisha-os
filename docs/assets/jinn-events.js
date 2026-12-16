@@ -249,7 +249,7 @@
         u.hostname==="portfolio.jinn-project.com"?(/^\/music(?:\/|$)/.test(u.pathname)?"music":"portfolio"):
         u.hostname==="rights.jinn-project.com"?"rights":u.hostname==="store.jinn-project.com"?"store":"";
       if (archive) {
-        const targetArticle = /^\/archive\/(?:en\/)?(?:articles|summaries)\/(n[0-9a-f]+)(?:\/|$)/.exec(u.pathname);
+        const targetArticle = /^\/archive\/(?:en\/)?(?:articles|summaries)\/((?:n[0-9a-f]+|j[0-9a-f]{32}))(?:\/|$)/.exec(u.pathname);
         if (u.origin === location.origin && a.closest("svg.ka-atlas")) {
           send("ka_atlas_use");
           return;

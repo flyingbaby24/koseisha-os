@@ -1,0 +1,16 @@
+{
+ "id": "n834a2597177f",
+ "hash": "357410fe28a4b07ae33e40a2dce28776d2da52705f5444b1902d1a00a8405544",
+ "signature": "172198a3a9b77a7827c446e7a37a80729d0209ba0c7850dac72edceb16c972da",
+ "candidate": {
+  "title": "If We Care About Children’s Future, We Must Redress the Inequality Caused by AI Regulation",
+  "passages": [
+   "How, then, can we say with certainty that banning AI and going back to the traditional order of learning will benefit children?",
+   "If we truly care about children’s future, we must address the risks of using AI and, above all, remedy the inequality caused by taking away the opportunity to use it."
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "The opportunity is explicitly taken away. Kept the challenge to certainty and the emphasis on inequality.",
+ "digest": "0170af90b595d470da2ff89637dff6f1e5bb0e74e469e7f8dc5c4a361cc5a398"
+}

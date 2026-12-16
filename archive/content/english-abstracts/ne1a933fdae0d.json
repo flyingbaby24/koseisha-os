@@ -1,0 +1,16 @@
+{
+ "id": "ne1a933fdae0d",
+ "hash": "55484273a139fad19dfdf8fdfe1a601de991d4faea7955470f2c98cda9f5d9e5",
+ "signature": "4419c5410d12f9bb1ce944be179e83e6530b116e9c3474c57eb9c24b76fefb61",
+ "candidate": {
+  "title": "The Crawler Economy",
+  "passages": [
+   "Using information creates economic value.",
+   "The crawler economy turns the uniqueness of information into an asset."
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "The title names a type of economy. Both sentences retain their stated causal direction.",
+ "digest": "108832fc9882bd05c16927410cac3652ef4deee554ec4801163fd8b39d46fb1c"
+}

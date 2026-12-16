@@ -189,6 +189,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
             body = entry["markup"].replace(
                 'src="archive-media:', 'src="../../../media/'
             )
+            body = body.replace('href="archive-media:', 'href="../../../media/')
             description = meta.get("summary_en") or entry["title"]
             abstract = ""
             if d.get("excerpts"):
@@ -294,7 +295,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
 {versions(nid, "../../../", ja is not None)}<section><h2>{"Abstract" if is_en else "要旨"}</h2><p>{E(desc)}</p></section>
 <div id="article-body" class="ka-body" lang="{lang}">{editions.body(r, d[lang], "../../../", lang, literary=d["literary"])}</div>{notes}
 <details><summary>{"Reading notes" if is_en else "論旨を読む"}</summary>{outline}<p>{terms}</p></details>{compare}
-<p><a href="../../../en/glossary/">概念辞典 / Concept dictionary</a> · <a href="../../../en/guide/">思想系列 / Reading guide</a> · <a href="{E(r["source_url"])}">note</a></p></article>'''
+<p><a href="../../../en/glossary/">概念辞典 / Concept dictionary</a> · <a href="../../../en/guide/">思想系列 / Reading guide</a> · <a href="{E(r["source_url"])}">{"Archive" if r.get("managed") else "note"}</a></p></article>'''
             ld = {
                 "@context": "https://schema.org",
                 "@type": "Article",

@@ -36,5 +36,33 @@
    "approved_by_owner": 895
   },
   "problems": 0
+ },
+ {
+  "imported_at": "20261216T033505216957Z",
+  "zip_sha256": "56e457240ec14a00a3667e3cd33d8701e2ece396b114f20d54e8d425cd561a56",
+  "exported_at": "Wed, 16 Dec 2026 12:12:03 +0900",
+  "items_in_xml": 1012,
+  "public_in_export": 911,
+  "published_total": 911,
+  "quarantined": 0,
+  "not_public_in_export": 101,
+  "new": 16,
+  "updated": 0,
+  "unchanged": 895,
+  "removed": 0,
+  "missing_from_export_kept": 0,
+  "access": {
+   "approved_by_owner": 911
+  },
+  "problems": 0
+ },
+ {
+  "imported_at": "20261216T034155519931Z",
+  "source": "Owner-approved Archive originals",
+  "new": 92,
+  "published_total": 1003,
+  "access": {
+   "approved_by_owner": 92
+  }
  }
 ]

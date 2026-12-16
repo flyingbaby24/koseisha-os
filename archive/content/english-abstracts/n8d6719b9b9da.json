@@ -1,0 +1,16 @@
+{
+ "id": "n8d6719b9b9da",
+ "hash": "ff8976aa60f1331f94772f4f816192d08c93f24511729e6822df4bfb55524002",
+ "signature": "96a3b5b4e928e99a7b935d8cdfa492374f53818400c33261877bc0c4b40ab742",
+ "candidate": {
+  "title": "Can AI Music Be a Genre in Its Own Right?",
+  "passages": [
+   "Even so, the term “AI music” tends to bring to mind tracks that come straight out of particular generative services, or the creative culture of releasing those tracks.",
+   "To understand how AI music spreads, a better parallel than the emergence of Vocaloid culture might be the way production technologies such as synthesizers, samplers and DAWs made their way into existing musical genres."
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "Corrected an extra mention of Vocaloid as a production tool. It is the alternative comparison, distinct from the three technologies.",
+ "digest": "e4abc42c98d0d5994360314073db9cd0bfc7ff34caf772796ecd045c5290f19c"
+}

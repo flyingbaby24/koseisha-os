@@ -1,0 +1,16 @@
+{
+ "id": "n64d2f379d2e0",
+ "hash": "e30801cb60f18ae9c650398067578f881cc9dbadf16eab1943ea46db3314d380",
+ "signature": "5d950851d204199a11939868a62de7abdfb60798b22287b1eecf0bbc6b04a1e8",
+ "candidate": {
+  "title": "When Did SNS Become SCS?",
+  "passages": [
+   "A system in which connections between individuals give rise to communities.",
+   "As communities grow more tightly knit and hierarchies emerge, won’t people who want to connect freely with others leave?"
+  ]
+ },
+ "review": "quality",
+ "reviewer": "Codex",
+ "note": "Kept the acronyms, the causal direction and the question.",
+ "digest": "05376f2c45e076f562b856c7b7d116b9eb6e311579f109ebe1056d0b29ebc7d4"
+}

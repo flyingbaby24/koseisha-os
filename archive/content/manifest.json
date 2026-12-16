@@ -25,6 +25,13 @@
    "modified": "2025-12-01T10:18:49Z",
    "access_basis": "approved_by_owner"
   },
+  "n00c690da1c63": {
+   "source_hash": "38ca2c79baefc8c06dac16f8515d6fa32e84a0793a6491c6b1aa4e13705c417c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n012dd8b48db4": {
    "source_hash": "9a9f4ee848c18ff79f214d2a5be5fe05800e70de414e7894d17a32d2cb83f6a3",
    "published": "2025-06-02T01:33:30Z",
@@ -55,6 +62,13 @@
    "modified": "2026-03-20T00:29:10Z",
    "access_basis": "approved_by_owner"
   },
+  "n01e333313642": {
+   "source_hash": "38ae31e9d065042ee72b338881455b534e99261fb62f99e1e8dc4a721f84ae44",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n01f3a19a29ea": {
    "source_hash": "072ade0df23b16912bfd15f326874250ec131b2afa79857d0e7351e9c31d415a",
    "published": "2026-01-24T23:32:31Z",
@@ -78,6 +92,13 @@
    "published": "2026-02-21T21:51:52Z",
    "modified": "2026-02-21T21:51:52Z",
    "access_basis": "approved_by_owner"
+  },
+  "n038ac15131e5": {
+   "source_hash": "fe2a2bdb5940552c04537a4aed3400549fbf2613b8f7efaaaf4fa7cd20cd9809",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n03ba67c6c6cd": {
    "source_hash": "d9144cf9a6076f1032f82e24434f9b3b370d67780e1ec49e295d4986e6e37e6c",
@@ -163,6 +184,13 @@
    "modified": "2026-10-14T01:16:47Z",
    "access_basis": "approved_by_owner"
   },
+  "n0683e80e3858": {
+   "source_hash": "5864cde9db22e6ed80462a1912e41ded0585223c3cc047e27635e5265b34080a",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n06a56245a652": {
    "source_hash": "25d204a9663e31a34bcf6bbe7eeb2882aca38b373c59676f2e01be828f217cf3",
    "published": "2026-09-04T23:14:18Z",
@@ -198,6 +226,13 @@
    "published": "2026-06-04T00:54:37Z",
    "modified": "2026-06-04T00:54:37Z",
    "access_basis": "approved_by_owner"
+  },
+  "n08efc81f6dd7": {
+   "source_hash": "b73f1e9b7451f7d3f8ad7c0610f72670e15e1d7c23d8470108d1c86ba082a90c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n0904aea8dc92": {
    "source_hash": "eee02a9c37522b4f097e30b31cd93894be4ca4d8b8f5251f686ea91a9419cd0a",
@@ -258,6 +293,13 @@
    "published": "2026-12-02T01:42:05Z",
    "modified": "2026-12-02T01:42:05Z",
    "access_basis": "approved_by_owner"
+  },
+  "n0a808e44743d": {
+   "source_hash": "2e49373081cc6c02084f327abe4da5181cee6e4ce01b2dbd0a9e2666f4624bd1",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n0a863650415f": {
    "source_hash": "a1e8868bff16d7d43fef033335ca0ae4900e35f78cab55279831e98f49eebc55",
@@ -355,6 +397,13 @@
    "modified": "2025-10-22T05:27:00Z",
    "access_basis": "approved_by_owner"
   },
+  "n0f7e07402f2f": {
+   "source_hash": "0c6bd1a5bb7256445d6f93079177d4b6230efbcf48f58d39b80c186e09b538b7",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n0fbae85a13f1": {
    "source_hash": "c6c80ddb07aa4179c3e358c61154e6d27ddf9607a44540094472b282874966ae",
    "published": "2025-06-05T04:22:32Z",
@@ -397,11 +446,25 @@
    "modified": "2026-06-08T06:31:28Z",
    "access_basis": "approved_by_owner"
   },
+  "n117136ce85aa": {
+   "source_hash": "0d5b7ff656fa2dda72d2ad18b1aaa9887aaa017e4d9e52844bcb0be1660c4b10",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n117198da6fad": {
    "source_hash": "f7dbeeaded4ce09ffaeec101ea004764e1eb41a0c6e471854b7137b45ceb3519",
    "published": "2026-05-16T23:01:41Z",
    "modified": "2026-05-16T23:01:41Z",
    "access_basis": "approved_by_owner"
+  },
+  "n11c3ed81f2e5": {
+   "source_hash": "e2c497ef4087d2db9048dc20fa83878309402ff1519da8b3c5a9a5ce9daf8ca3",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n11e77d6ee641": {
    "source_hash": "f96f3a3ea41de5f0d000d50926275ad99f066e81699ccf68716bc49965cb062b",
@@ -510,6 +573,13 @@
    "published": "2026-10-28T01:05:07Z",
    "modified": "2026-10-28T01:05:07Z",
    "access_basis": "approved_by_owner"
+  },
+  "n1681e7b01a24": {
+   "source_hash": "8cee7309a61ce2167c2d5aa9695c4c13269de305680d950e2472a6bda4ccc0c4",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n16caa9139e3a": {
    "source_hash": "23aff41aa92a9e957e1368c1c5120853cb5b6f801369aa9a2a3c3b3b656b99f0",
@@ -715,6 +785,13 @@
    "modified": "2026-06-29T01:01:15Z",
    "access_basis": "approved_by_owner"
   },
+  "n20204a4d2c74": {
+   "source_hash": "8c9bcda9f60efa426cb1e28c2a3dc93592b0b316fda3cebb58ab96dc97e5094f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n203119e84592": {
    "source_hash": "9e8f3ce752cabd1491e14fdcf4a5cdc7cd8d54180ac118e9f9c60a85a5d0ac00",
    "published": "2026-10-19T00:28:48Z",
@@ -774,6 +851,13 @@
    "published": "2026-06-29T01:05:08Z",
    "modified": "2026-06-29T01:05:08Z",
    "access_basis": "approved_by_owner"
+  },
+  "n231c070de959": {
+   "source_hash": "3ba97f530f944df377eddb149a775197319dd0918bab870ec1e3850e3dc07003",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n23688a477294": {
    "source_hash": "8def4b7afb63436fad388083dc53cbac8195cc1b54984ca10c1492794d3d8423",
@@ -985,6 +1069,13 @@
    "modified": "2026-04-18T22:30:14Z",
    "access_basis": "approved_by_owner"
   },
+  "n2b3d09c5c5a2": {
+   "source_hash": "e5b025794a4d621080926af62972be467b6bf1781e37bc10d7ac6d121fae0d54",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n2b6c680c6e22": {
    "source_hash": "68ac1bdd6c62942909404837a98020383d403d54f6bae53bac9e98473529e8e7",
    "published": "2025-04-27T01:44:16Z",
@@ -1057,11 +1148,25 @@
    "modified": "2025-06-12T05:39:02Z",
    "access_basis": "approved_by_owner"
   },
+  "n30d5f4747fcb": {
+   "source_hash": "3f84a7e086f495c53ef30b9d192ec9fc80155de29baf1b22db8de0fe911fbf3a",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n30d7d18011e1": {
    "source_hash": "9d3fb105bff02a11367575e9165bfe2793b7265bdbe5041f0d5d3050209ed9e9",
    "published": "2026-03-06T04:35:17Z",
    "modified": "2026-03-06T04:35:17Z",
    "access_basis": "approved_by_owner"
+  },
+  "n30f507788912": {
+   "source_hash": "94e956423fd7d90f94a9ac56317b178580609de71337e7c5b21579815f73aeb1",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n3147ceb9ed14": {
    "source_hash": "a0973c6b09f964939905ea3846ffbc3ac894df29b94d1b1251af978c6a7e9ac3",
@@ -1123,6 +1228,13 @@
    "modified": "2025-12-11T22:23:02Z",
    "access_basis": "approved_by_owner"
   },
+  "n332898574f56": {
+   "source_hash": "961a864c5c70ec3fcde635b3f6d88e057fc8c69c459c29a5fd5b60ce0efdee11",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n333013a345b7": {
    "source_hash": "80cdd2edb27db37bee03a8aaa45ac454ad29bd6de39b20517394565974a42866",
    "published": "2026-10-28T01:05:26Z",
@@ -1140,6 +1252,13 @@
    "published": "2026-06-21T00:25:56Z",
    "modified": "2026-06-21T00:25:56Z",
    "access_basis": "approved_by_owner"
+  },
+  "n341bab192b06": {
+   "source_hash": "24088ab3540cff46f206bcb70175b2e8efa795e0b5821a2bfd370471602a41bd",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n345cdf35ba22": {
    "source_hash": "296beb5f394d0ee1c3ca076a46f10455348ce28d782925c51f8d66c40dd89223",
@@ -1207,6 +1326,12 @@
    "modified": "2026-06-02T01:12:57Z",
    "access_basis": "approved_by_owner"
   },
+  "n3694cc38ddd3": {
+   "source_hash": "2408a764e26364b4a483225f512f99439149edba84ea2d676390b8e485e9360a",
+   "published": "2026-12-14T00:50:47Z",
+   "modified": "2026-12-14T00:50:47Z",
+   "access_basis": "approved_by_owner"
+  },
   "n36b77456c623": {
    "source_hash": "df8ebf03582a311372867ac2c396f88fc63f63d5887b4ff4a4502e33fe5c5d61",
    "published": "2025-05-14T04:33:31Z",
@@ -1255,6 +1380,13 @@
    "modified": "2026-11-14T01:27:36Z",
    "access_basis": "approved_by_owner"
   },
+  "n3900bb845381": {
+   "source_hash": "284f2cbc87e43d5eddc45b163d3dad38c300931859315609b798b273ce59e4da",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n3917bcb9f35a": {
    "source_hash": "5b9125dfc41bf052ba716ab6642d147f5373a0c19d435f872fa330914128360a",
    "published": "2026-05-14T23:25:28Z",
@@ -1266,6 +1398,13 @@
    "published": "2026-03-30T22:47:47Z",
    "modified": "2026-03-30T22:47:47Z",
    "access_basis": "approved_by_owner"
+  },
+  "n3a00b47ec5ef": {
+   "source_hash": "2006eb942f6e23ebff7914c2c9719d2d54610683c4c71a004559fd018e2e5f40",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n3a6b8fccf7f9": {
    "source_hash": "b46662299f4d4d0f72e633e61ffc68203bbb0a7066bc14e57e983f981fea8e74",
@@ -1339,6 +1478,12 @@
    "modified": "2025-05-12T06:59:54Z",
    "access_basis": "approved_by_owner"
   },
+  "n3d784b0808f0": {
+   "source_hash": "969e87f7e4bd1a48d2bd5fd356061619ffa1e7105a10f9cef35cf043e5ffc753",
+   "published": "2026-12-10T02:04:02Z",
+   "modified": "2026-12-10T02:04:02Z",
+   "access_basis": "approved_by_owner"
+  },
   "n3d8226a26683": {
    "source_hash": "6f57c501ab1d06a7060e037bb8d253cc20590d01eaa5c7ecc18e5c0e7d325806",
    "published": "2026-09-24T01:36:09Z",
@@ -1405,6 +1550,13 @@
    "modified": "2025-06-02T21:10:36Z",
    "access_basis": "approved_by_owner"
   },
+  "n3fa333334dda": {
+   "source_hash": "1c60379cc67d3c908f5f9e9174c215c4484e389249e9441b896b5249e29dd961",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n3fbc1a8844d5": {
    "source_hash": "d5995c707eecd53f18e7697d35861cb916ef2f029f1a66a4c7fc6f8b15c8b042",
    "published": "2026-12-08T01:21:44Z",
@@ -1453,11 +1605,25 @@
    "modified": "2026-07-15T01:26:39Z",
    "access_basis": "approved_by_owner"
   },
+  "n41778e87bc8f": {
+   "source_hash": "95dc97ed76a0765c53c53b0f97e5ed71c537323ff93ae717a30d770a5786750d",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n41b1f55bec69": {
    "source_hash": "0a041ab02b2f7057e8e0efd85aff5d8212e31fd1518fb5fb813ce344940466d8",
    "published": "2026-04-20T22:30:58Z",
    "modified": "2026-04-20T22:30:58Z",
    "access_basis": "approved_by_owner"
+  },
+  "n41d523757b1c": {
+   "source_hash": "6048baf52f3ec87518a4d58c8f52f163f7a49e1b8bf68c89768aedcd057b5aa7",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n41e2b85b4a25": {
    "source_hash": "25f1de6971bd289b8dc2ad1f40ffff33fc393a63c6f1b0771b703e47bde1b4ca",
@@ -1517,6 +1683,12 @@
    "source_hash": "60018e7ebf170b7b40703b97cef311d2fba77bd9c7e133b852433fa81b53be4e",
    "published": "2026-02-04T00:44:40Z",
    "modified": "2026-02-04T00:44:40Z",
+   "access_basis": "approved_by_owner"
+  },
+  "n43f3409e03dc": {
+   "source_hash": "b81a08bf59b1341f921af6d3ac8fd4fca658b286be1ccd638593436a8d2e289a",
+   "published": "2026-12-12T23:26:31Z",
+   "modified": "2026-12-12T23:26:31Z",
    "access_basis": "approved_by_owner"
   },
   "n443deb47967b": {
@@ -1609,10 +1781,37 @@
    "modified": "2026-03-03T22:40:27Z",
    "access_basis": "approved_by_owner"
   },
+  "n481d553cc7a4": {
+   "source_hash": "ebba7d383ef143909196013cde9234c7c0309f7daea3f909166ba4adf61f9ff7",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n486b5512a866": {
+   "source_hash": "770cdf720ad904ba8e1699ffabb26baac31a8fee6c904c205790d26bc9bd693f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n48789f06a523": {
    "source_hash": "bbae9cfcb22e0a60135cede220a73b99a11d985313eb84c135afc17f54696c58",
    "published": "2025-04-28T21:04:42Z",
    "modified": "2025-04-28T21:04:42Z",
+   "access_basis": "approved_by_owner"
+  },
+  "n48af02a488ad": {
+   "source_hash": "46715be24f122e966d8af4f9762d0a3339be722a556a3af3fcfcc7b598d6a90b",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n48b6da44830c": {
+   "source_hash": "098231d18608795a9e0af5abecbc4e1aed2229dabd3e5c6ea93b0de4ac7f09a9",
+   "published": "2026-12-12T01:29:17Z",
+   "modified": "2026-12-12T01:29:17Z",
    "access_basis": "approved_by_owner"
   },
   "n4931b6960ec0": {
@@ -1632,6 +1831,20 @@
    "published": "2026-02-24T02:51:01Z",
    "modified": "2026-02-24T02:51:01Z",
    "access_basis": "approved_by_owner"
+  },
+  "n49c6993a5ae8": {
+   "source_hash": "679b8d74f6e916ce439f1437dee225f93d5f351dce5040e9375efb0afc40ff92",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n49cfa51d5787": {
+   "source_hash": "d74c614367e383c08e2c42003388fd7f2d4e1b0945f42e692673d53d888ac9f4",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n49dba94bbd86": {
    "source_hash": "0e8d2932766d64547dfb4a40a859a6158cba3a882ebdfa8c8edd8d8b38ca09b9",
@@ -1692,6 +1905,13 @@
    "published": "2026-06-13T23:12:20Z",
    "modified": "2026-06-13T23:12:20Z",
    "access_basis": "approved_by_owner"
+  },
+  "n4da49535ed5a": {
+   "source_hash": "c49e6a93609e6561fc07613232482e3d9ef3e7c143bc7977a5ef3c9d6bcdf310",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n4dfad3d8e6f4": {
    "source_hash": "2e4d829a781a37dcf9907a61563c4f8e567f053018cc7400ea798593fa487800",
@@ -1909,6 +2129,13 @@
    "modified": "2026-11-22T02:36:22Z",
    "access_basis": "approved_by_owner"
   },
+  "n57b35bcfb15a": {
+   "source_hash": "472f516677be0b7cab94111982254a35e894a01b29098bb0bfc288e742aa3885",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n5806d8db8bb7": {
    "source_hash": "6b91755bddf4db999b4a376a5651a91f21fedaf2776a5d3d9dd89000703018e6",
    "published": "2025-06-20T03:20:37Z",
@@ -1957,6 +2184,12 @@
    "modified": "2025-06-01T08:54:02Z",
    "access_basis": "approved_by_owner"
   },
+  "n5996371c816d": {
+   "source_hash": "7605953d5a1eb535aa8ea6498bc41e84dd0d5f772daf402582b10267f8412937",
+   "published": "2026-12-16T02:16:32Z",
+   "modified": "2026-12-16T02:16:32Z",
+   "access_basis": "approved_by_owner"
+  },
   "n59d5696f1371": {
    "source_hash": "082962773705cf9dd4cdd33d22853ecbb890fe1154644ff5e5b31a5dd43ae5a6",
    "published": "2025-05-03T06:48:43Z",
@@ -1987,6 +2220,27 @@
    "modified": "2026-03-22T22:30:08Z",
    "access_basis": "approved_by_owner"
   },
+  "n5c5f8a3796d3": {
+   "source_hash": "b3e22cf51bce3760645de412e6652fa0b8936300dbb3d12c3da5ef27dd3dec72",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n5c8c68e482b9": {
+   "source_hash": "cb3829c37c87f0633d611340adfbc36ae5e29322b0492effa72f37cbade85643",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n5cbac8d253af": {
+   "source_hash": "0e914fb48a33abf97227939241f96942993a6980026980906d7520cd3c78ec97",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n5d024b5dcb3d": {
    "source_hash": "8c7479730644d25da77acfbc2a7706927e188c9bd1e858e2acdfa446a3ccc558",
    "published": "2026-07-18T02:02:48Z",
@@ -1998,6 +2252,20 @@
    "published": "2026-04-23T22:40:30Z",
    "modified": "2026-04-23T22:40:30Z",
    "access_basis": "approved_by_owner"
+  },
+  "n5df7deca6dd2": {
+   "source_hash": "0469b57244f5d80a777ad97bcc6476d8e757916c0ab843bdcff4efd1a9498333",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n5e74002f2910": {
+   "source_hash": "19d36446f2c27c8f08a6c4d1092d196214e47cac46e3276be8a2e13eb6ac7cca",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n5ea8403e9812": {
    "source_hash": "ca7ac96304182b553847b3c119f6fa41f45beeac10a1a3378a766a36919a8d9a",
@@ -2053,6 +2321,13 @@
    "modified": "2026-05-30T23:34:46Z",
    "access_basis": "approved_by_owner"
   },
+  "n6071bfbd0720": {
+   "source_hash": "d4cd758c9a96fa2384a64501ae9833dadb2a43a598c77a71a4e65a200598e99f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n60af418e1303": {
    "source_hash": "644be99e354531912eed210d17b86720c9a0a89d38b6757237523c4c60236f59",
    "published": "2026-11-04T04:12:24Z",
@@ -2064,6 +2339,13 @@
    "published": "2026-08-06T00:02:56Z",
    "modified": "2026-08-06T00:02:56Z",
    "access_basis": "approved_by_owner"
+  },
+  "n61b66d325b55": {
+   "source_hash": "e584fb5986ddd63d13025bea997990333d63dcfe2324526f7527084271cc9f2b",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n61c1c9b7540d": {
    "source_hash": "bd31012e124cc1ad7794fb6f7c6b877ccd3d23d977d4e527f2362f026181e9bc",
@@ -2113,6 +2395,13 @@
    "modified": "2025-05-27T23:16:04Z",
    "access_basis": "approved_by_owner"
   },
+  "n641966ee9c8e": {
+   "source_hash": "913444754708f0df2620b9fffc0c724a124c1e724c549d5cf5fb24a027f9e8b8",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n643cf3deeac6": {
    "source_hash": "8b57f43a648642e63ba0c149725fd070adc9cdb8f8ca88e92d693c24cc635860",
    "published": "2026-08-27T01:23:42Z",
@@ -2125,10 +2414,29 @@
    "modified": "2026-07-05T00:22:31Z",
    "access_basis": "approved_by_owner"
   },
+  "n64d2f379d2e0": {
+   "source_hash": "e30801cb60f18ae9c650398067578f881cc9dbadf16eab1943ea46db3314d380",
+   "published": "2026-12-12T01:29:47Z",
+   "modified": "2026-12-12T01:29:47Z",
+   "access_basis": "approved_by_owner"
+  },
   "n65cb27991386": {
    "source_hash": "fe6bc9b8a074e31200a26cffc3d38effdb6374441d78a948649ab8c084c57d00",
    "published": "2026-07-15T01:27:04Z",
    "modified": "2026-07-15T01:27:04Z",
+   "access_basis": "approved_by_owner"
+  },
+  "n660905d0d85e": {
+   "source_hash": "fb7bdfa7b68514f4a19f4d33b22e91cbc56a3a72167bf839a1d6869cc1a584b1",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n664312254e07": {
+   "source_hash": "6540b72f819015e1332f0f3e4d62199e9f8d525db325f62e4638f4a5d3dcea98",
+   "published": "2026-12-15T01:29:32Z",
+   "modified": "2026-12-15T01:29:32Z",
    "access_basis": "approved_by_owner"
   },
   "n66456fc1bda9": {
@@ -2173,6 +2481,13 @@
    "modified": "2026-07-24T00:42:12Z",
    "access_basis": "approved_by_owner"
   },
+  "n671dd53e3512": {
+   "source_hash": "e6a13dbb7dc34dbeda47ae40d0bf4602d7a2de5cb7cc29d6e0c01bc0fb037d84",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n67573914b193": {
    "source_hash": "2bbb0aed008aaeeee1bb801e78edda07d1e527478a7fd92578ba2e7fd844d968",
    "published": "2026-01-25T22:07:18Z",
@@ -2214,6 +2529,13 @@
    "published": "2026-02-06T21:48:11Z",
    "modified": "2026-02-06T21:48:11Z",
    "access_basis": "approved_by_owner"
+  },
+  "n68c7b36f934a": {
+   "source_hash": "ee1061139ff17417799ef6fd2fa3fe0e0a5d00df5985a5ddb75d6aa9b7325a5b",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n68f56994c9a3": {
    "source_hash": "11963c3b3c95f73e800deb66653df2d24ad7baa10f2bd81206a599322b321be1",
@@ -2262,6 +2584,13 @@
    "published": "2025-05-23T23:42:45Z",
    "modified": "2025-05-23T23:42:45Z",
    "access_basis": "approved_by_owner"
+  },
+  "n6b15a7ba0022": {
+   "source_hash": "240c614706becb2f1c71ec2c7267477216368300078fd5aaa78fa43503e66f44",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n6b7e91df97c4": {
    "source_hash": "0db7b2a51bd4a4ecf38c575af1f3e743def4222861e5b69856ae3b263641a490",
@@ -2317,6 +2646,12 @@
    "modified": "2026-05-06T23:35:43Z",
    "access_basis": "approved_by_owner"
   },
+  "n6e2bd968b452": {
+   "source_hash": "d78afb37baba32544bdf204424adeaf302d2dd7c83189a23490f5929213cf662",
+   "published": "2026-12-11T01:47:31Z",
+   "modified": "2026-12-11T01:47:31Z",
+   "access_basis": "approved_by_owner"
+  },
   "n6e4d5d17a6a8": {
    "source_hash": "fe652388a444a3d00599bc1ac7cce85d97a65868ba3440b85c1c7bb8d046dd67",
    "published": "2026-07-25T23:10:16Z",
@@ -2346,6 +2681,13 @@
    "published": "2026-07-25T23:10:42Z",
    "modified": "2026-07-25T23:10:42Z",
    "access_basis": "approved_by_owner"
+  },
+  "n6f868c540897": {
+   "source_hash": "7b0a50282d06e798c33ade9dae412ef3c6af18ef8e4697ef5fb1bf522cc3d464",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n70710c261f2a": {
    "source_hash": "367c03b4fd2d5471f16341427aac7f306c17543298a3cde188e180f85ce45923",
@@ -2473,6 +2815,20 @@
    "modified": "2026-01-28T09:11:29Z",
    "access_basis": "approved_by_owner"
   },
+  "n75870067fb51": {
+   "source_hash": "10332c8af29f0592b458d26fef5472796cd5e45c69cffd358b0b20be4a9756f1",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "n75c3267064c7": {
+   "source_hash": "012caa31464e30f19add24d089574acff6b93eb4d1aa1f0ead6649a4f0b17909",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n75e22f31568e": {
    "source_hash": "2a2c5d2d844515569b46d3e1e1d23041d2a63f0e573716ceebc672bd0f317878",
    "published": "2026-03-13T23:10:18Z",
@@ -2502,6 +2858,13 @@
    "published": "2026-10-15T02:02:36Z",
    "modified": "2026-10-15T02:02:36Z",
    "access_basis": "approved_by_owner"
+  },
+  "n76732f2f6bee": {
+   "source_hash": "113dba96ad0df0f452411fc60d064487805ac0035b85a723dbf7e25b757a3ebf",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n771bd2cedaf0": {
    "source_hash": "2ae8a3fed51a2a2ce4a4093861429b4a779964784ae9aecfefbf44b6ff2736f7",
@@ -2587,6 +2950,13 @@
    "modified": "2026-03-11T22:40:45Z",
    "access_basis": "approved_by_owner"
   },
+  "n79df6a99f1c1": {
+   "source_hash": "823e6f07312c6dc88cda091c5c93eefafb71d7950e1b1892b3868455a1ec9f50",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n7a07861dd385": {
    "source_hash": "b58b8f2c77cf5ad6dbcf916b0db25f3460547c4fa2ea857dcdd71dd5003d858b",
    "published": "2025-05-03T03:40:48Z",
@@ -2665,11 +3035,25 @@
    "modified": "2026-10-18T00:21:19Z",
    "access_basis": "approved_by_owner"
   },
+  "n7ca941e85f28": {
+   "source_hash": "949876604e27872621a98921c44047ab7e9f66313682121e80a1d60312a12395",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n7cd4258430e5": {
    "source_hash": "73a90f28f5e82539b571ebe0ac81f3e167799397c33f8372c8221d9396f07ede",
    "published": "2025-06-03T03:35:06Z",
    "modified": "2025-06-03T03:35:06Z",
    "access_basis": "approved_by_owner"
+  },
+  "n7cf5037e39a8": {
+   "source_hash": "edd8fccc1707c4793bde59b4696da3bc50ca64a5399da74237dfbfc24de24c21",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n7d27b744e533": {
    "source_hash": "bdea512f56c094b4d1b3dd67726d0dc0e68a647e829e06ec48e27349e9cf809f",
@@ -2749,6 +3133,13 @@
    "modified": "2026-04-18T22:29:43Z",
    "access_basis": "approved_by_owner"
   },
+  "n8158c446f98a": {
+   "source_hash": "cce3cb0f702a7f27c23de245f9296d84f1157908e702d542c265038bc6c294d1",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n81b1095edd9c": {
    "source_hash": "72fb00f220339a3c75d8ed6a0315783000609fdb9180b26dc12789dad7ef52c6",
    "published": "2025-06-09T22:31:21Z",
@@ -2791,11 +3182,24 @@
    "modified": "2025-05-24T22:22:38Z",
    "access_basis": "approved_by_owner"
   },
+  "n834a2597177f": {
+   "source_hash": "357410fe28a4b07ae33e40a2dce28776d2da52705f5444b1902d1a00a8405544",
+   "published": "2026-12-15T01:28:55Z",
+   "modified": "2026-12-15T01:28:55Z",
+   "access_basis": "approved_by_owner"
+  },
   "n8359a2406e3d": {
    "source_hash": "ea965caeb974d995d8630c796c70a0876d90029451b650c9d8f291166b4006d1",
    "published": "2026-06-20T00:10:18Z",
    "modified": "2026-06-20T00:10:18Z",
    "access_basis": "approved_by_owner"
+  },
+  "n8391b6d9ff0e": {
+   "source_hash": "975035dc06fa1245b8aab96c502f82df08900e4e888bb62e83ed691702a94473",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n83dd37116f51": {
    "source_hash": "dd3db6632fcba95efeb184e155ae9e911ee4aca44234b38a7f66af2f2c23fffa",
@@ -2833,6 +3237,13 @@
    "modified": "2026-07-06T00:57:41Z",
    "access_basis": "approved_by_owner"
   },
+  "n8596cf15a69f": {
+   "source_hash": "3c81303b63a28c4da209fc827e81a6ebbe09410d16acadef702bcb9b9f3a2c55",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n8601783986cb": {
    "source_hash": "dadb4c17793627213fda69e58716a35f0cde8768c4e57b30c73d1356c5cad9b2",
    "published": "2026-07-09T01:42:55Z",
@@ -2850,6 +3261,13 @@
    "published": "2026-02-27T22:25:27Z",
    "modified": "2026-02-27T22:25:27Z",
    "access_basis": "approved_by_owner"
+  },
+  "n861b72aed9d8": {
+   "source_hash": "b4dffc0c4ccf87140e0a3da5162cab1297c44bc906cf44b4d49494944da2288d",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n86d6820e4fd0": {
    "source_hash": "155c6eabcc064a945a6bf0a96087f45aaf90238f50c6c0a732729a7e16aba175",
@@ -2965,11 +3383,24 @@
    "modified": "2025-06-07T07:11:42Z",
    "access_basis": "approved_by_owner"
   },
+  "n8ba677871f4d": {
+   "source_hash": "2e1772de01eb2cb84283e9d14cc4bd41b82e804cb125a4cf08d403b657e1a382",
+   "published": "2026-12-10T02:03:23Z",
+   "modified": "2026-12-10T02:03:23Z",
+   "access_basis": "approved_by_owner"
+  },
   "n8be840ef028b": {
    "source_hash": "e926b28005dc5daab87bd5ea9cfafa3bbda60d0f53bd9b0ae709a83a271f28d9",
    "published": "2026-07-04T01:18:17Z",
    "modified": "2026-07-04T01:18:17Z",
    "access_basis": "approved_by_owner"
+  },
+  "n8c5e2222c1fb": {
+   "source_hash": "d0e02d96bf9c674f1077fdbaf11c2482d30b65d2d90417b3c6fa534514841125",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n8c92e1fbab76": {
    "source_hash": "a7a66b25dccda12334adaab0918a662ba987005f77a25ee311f9ae86c982e4ee",
@@ -2995,10 +3426,23 @@
    "modified": "2026-09-30T01:44:41Z",
    "access_basis": "approved_by_owner"
   },
+  "n8d3fdb27f093": {
+   "source_hash": "5641511b63d64ce6e4a8216f4d168250e0ae0b05c3871669dc5d4dd6030f4c17",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n8d64f3c60540": {
    "source_hash": "981c12af847a917cfa48152ed5451638721bc9f2885f52e4fb0e73473e043b61",
    "published": "2026-08-13T00:35:43Z",
    "modified": "2026-08-13T00:35:43Z",
+   "access_basis": "approved_by_owner"
+  },
+  "n8d6719b9b9da": {
+   "source_hash": "ff8976aa60f1331f94772f4f816192d08c93f24511729e6822df4bfb55524002",
+   "published": "2026-12-16T02:17:02Z",
+   "modified": "2026-12-16T02:17:02Z",
    "access_basis": "approved_by_owner"
   },
   "n8dc545313a2b": {
@@ -3023,6 +3467,12 @@
    "source_hash": "a530ade1de55fe1b3ff6785884d43dfd2c55a104de78453ece30266d6598b52c",
    "published": "2025-06-06T23:52:16Z",
    "modified": "2025-06-06T23:52:16Z",
+   "access_basis": "approved_by_owner"
+  },
+  "n8f78347ae662": {
+   "source_hash": "72c84522131aaa8bb0de7fa4c180f81fd0089d596cf2904f8c87ac7831b9c673",
+   "published": "2026-12-09T00:14:51Z",
+   "modified": "2026-12-09T00:14:51Z",
    "access_basis": "approved_by_owner"
   },
   "n8f7dde67585e": {
@@ -3163,6 +3613,13 @@
    "modified": "2026-02-02T00:47:11Z",
    "access_basis": "approved_by_owner"
   },
+  "n96b5a1b3ad92": {
+   "source_hash": "193fb13f7d2b21f083b7687ff47f85a7cf908a518f470417128a1ead78f91fea",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n96ccff224c1b": {
    "source_hash": "2efe291505a3cfe13ce35a3252b9a7189dfa7ee45c48c3ff505e84fd0a7bc88a",
    "published": "2026-11-05T00:51:56Z",
@@ -3174,6 +3631,13 @@
    "published": "2026-08-05T01:48:48Z",
    "modified": "2026-08-05T01:48:48Z",
    "access_basis": "approved_by_owner"
+  },
+  "n97955e0916e7": {
+   "source_hash": "e02bfe4ada959680ee3118601ea55d22bc9388fed9b0ae465635e4734bcb94fb",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n97a1c4732e3a": {
    "source_hash": "7b2c5ca26df754a775db09dbe4384d4f381c3b3971c27933836c96c7cbd25a04",
@@ -3216,6 +3680,13 @@
    "published": "2026-04-01T23:10:37Z",
    "modified": "2026-04-01T23:10:37Z",
    "access_basis": "approved_by_owner"
+  },
+  "n98dd0581e2b3": {
+   "source_hash": "66cf4058847455b204f78bb183252a9bf6817cbbab67b03d2e8beb3d21ff6b7f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n99435a076f52": {
    "source_hash": "c520334b20cf2a16435c2865436ac0b8884045280f21ae38b61214d62d9dabcf",
@@ -3319,6 +3790,13 @@
    "modified": "2025-06-09T21:47:31Z",
    "access_basis": "approved_by_owner"
   },
+  "n9db09db55ddd": {
+   "source_hash": "652c8b57b920b4008779031eb91f2ec0e97a9d2edded9bb1c24317240509d967",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "n9e13b9506ee9": {
    "source_hash": "969173b5c65c5cdd5638629bb16d30731aa82683b1838aafe06f65d911d7cdf4",
    "published": "2025-06-01T00:31:49Z",
@@ -3330,6 +3808,13 @@
    "published": "2026-04-26T22:54:27Z",
    "modified": "2026-04-26T22:54:27Z",
    "access_basis": "approved_by_owner"
+  },
+  "n9e9c081a6120": {
+   "source_hash": "e4546dee694cdb96c0988e96af89492a4726f30c58cece7575cde1d4a131503e",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "n9eb392f5c696": {
    "source_hash": "a490061ee8601cd06b7e85576ebb2b2633704d1186918d3c5e80003024ecf3a4",
@@ -3378,6 +3863,13 @@
    "published": "2025-05-06T00:30:23Z",
    "modified": "2025-05-06T00:30:23Z",
    "access_basis": "approved_by_owner"
+  },
+  "na1a335b086ae": {
+   "source_hash": "6674b1a3bc571abfa089d3d15b8b250b3125fdbf4ea37fd06587bd2d75eb16e9",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "na1cc9a3ed89b": {
    "source_hash": "0126b93a02aad8c2391773f6748b04490e8817e7952d4aa87bf00ac56bb3ad79",
@@ -3451,6 +3943,20 @@
    "modified": "2026-06-10T02:00:02Z",
    "access_basis": "approved_by_owner"
   },
+  "na41e125b9230": {
+   "source_hash": "062c99b392458031aad6b7947235428826468fe8790173bde23dec217ca62fcf",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "na4271328de17": {
+   "source_hash": "d48edd1ffe0ae8b9cf1764de0691839399a56a1234bdd006e73844a11756e30d",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "na4353db407e7": {
    "source_hash": "ecdc4cfe635069f257b1b7e3ba700f7685432ed5bdc7a3494ed78c2bc9cefa21",
    "published": "2026-10-23T02:16:20Z",
@@ -3504,6 +4010,13 @@
    "published": "2026-02-22T22:35:16Z",
    "modified": "2026-02-22T22:35:16Z",
    "access_basis": "approved_by_owner"
+  },
+  "na7914cb4a2cf": {
+   "source_hash": "9a3ec174d1c97efea48288bc733311fae03a8eab4a6f3b783a5846e6300599b6",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "na799135b1a65": {
    "source_hash": "28b0b699c70dfad4e612cb541a3dd9310d32d3b9eda3e3ad68ce5362128738dd",
@@ -3577,6 +4090,13 @@
    "modified": "2026-07-19T23:30:41Z",
    "access_basis": "approved_by_owner"
   },
+  "nabe5ade7ffdd": {
+   "source_hash": "fe9ddb083b93f0816d4abd6877f38aed904ce2aa0ff735e71ef820ea722df767",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nac1df14649b7": {
    "source_hash": "5f22acdfe023d5859bbc25125632e82ef33779a13ff1c8d0330508f32603b00f",
    "published": "2026-02-06T01:36:36Z",
@@ -3606,6 +4126,13 @@
    "published": "2025-05-09T02:24:57Z",
    "modified": "2025-05-09T02:24:57Z",
    "access_basis": "approved_by_owner"
+  },
+  "nacfd5a966b20": {
+   "source_hash": "b07f0903b19d99463bd6607f9c9bb3fbabf4616f3d31110f5f13ab62dcf655f8",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nad135c902aa0": {
    "source_hash": "c644022c660d60209bf3a19ccb5b153052a084f7aaa3dcbe46716c5e0c5960f3",
@@ -3691,11 +4218,25 @@
    "modified": "2026-10-12T02:59:46Z",
    "access_basis": "approved_by_owner"
   },
+  "nb0c3e30b1447": {
+   "source_hash": "a3ab7e132d269ff47eb23a71ca2bb6d158b7bf4048ccc1baf4eaaf9e7c806d92",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nb0cc7acb9266": {
    "source_hash": "1640937535ece650b3adbdb2e785783e20fdb34f440560ac564cc3c363bc85bc",
    "published": "2026-04-10T23:46:19Z",
    "modified": "2026-04-10T23:46:19Z",
    "access_basis": "approved_by_owner"
+  },
+  "nb29fa713716d": {
+   "source_hash": "e1c76a6917389e29f45d7675c785d88fd5c9c8bcf63d04909589a1c49af0c69c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nb2b085e2e05e": {
    "source_hash": "2fc8eddea100674b15e7bb8c15fa1944387aa4a5bc09a1f561e8f22894d49a09",
@@ -3805,6 +4346,13 @@
    "modified": "2026-08-17T00:52:59Z",
    "access_basis": "approved_by_owner"
   },
+  "nb8a186391413": {
+   "source_hash": "7ffee62e866afb5d02fba2d191fbb0fbc38f21260c41cc16064d77359167f00c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nb8b5306e56f2": {
    "source_hash": "3c2add9d2871165c4819b27d23cd18906e0e51565cf545195011b8be31b33c7d",
    "published": "2025-06-16T05:53:44Z",
@@ -3865,6 +4413,13 @@
    "modified": "2026-10-31T05:01:44Z",
    "access_basis": "approved_by_owner"
   },
+  "nbc65c13e2a21": {
+   "source_hash": "799de50ab55f001f8d9258fb253b920a0062046bc78e276c0066366de6225137",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nbc8684e681ba": {
    "source_hash": "6586cf34d7b634a348a6519042b5ec6bdfe5a9ef97fe6c8bd0948f1ebfc4af30",
    "published": "2026-04-08T23:26:18Z",
@@ -3889,11 +4444,25 @@
    "modified": "2026-04-05T22:33:47Z",
    "access_basis": "approved_by_owner"
   },
+  "nbd9dfe6ec0b7": {
+   "source_hash": "8f9cd82cb15065f93ee4f429ade2b2afa5f210c3b5ee5cd72408796647ac8932",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nbdb4cb7c8998": {
    "source_hash": "9ec2e028c936ffe55a1cce1c882d3cb2d87aad61243c068dd8fb5ab714c140ac",
    "published": "2026-02-28T22:53:06Z",
    "modified": "2026-02-28T22:53:06Z",
    "access_basis": "approved_by_owner"
+  },
+  "nbdd389eeb75f": {
+   "source_hash": "5ca6d30829650f870cea27d67ecf725d9fceee15b74df6de6bae6f8fcf900f8f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nbe5931e78b83": {
    "source_hash": "27ee56743d64fe2dc0f743b59d2b05606cdb05ddf62d0f15df15fb5cf890a3b7",
@@ -3924,6 +4493,13 @@
    "published": "2026-08-08T23:31:17Z",
    "modified": "2026-08-08T23:31:17Z",
    "access_basis": "approved_by_owner"
+  },
+  "nbfb87a0cea39": {
+   "source_hash": "d231a35acd851f65a31baa1b437354f32f80091b70a26ffd4e9d5c2d8fe09bd0",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nbfd0950b69f9": {
    "source_hash": "2189d8e11a86897bf1180225ab361f207c451ed534b672edc934aff68387b89b",
@@ -4104,6 +4680,13 @@
    "published": "2026-02-15T21:54:55Z",
    "modified": "2026-02-15T21:54:55Z",
    "access_basis": "approved_by_owner"
+  },
+  "nc6c9c44db5fc": {
+   "source_hash": "341d3e569295597708b67720e5cdbe5eb8ac64191d5943012cb9d099214fe1c7",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nc734353a4820": {
    "source_hash": "23e84dcde262414fedaf9fc5d466ee5436fd2e37d4883209c9fa6642ded97fef",
@@ -4297,6 +4880,13 @@
    "modified": "2026-11-13T01:41:37Z",
    "access_basis": "approved_by_owner"
   },
+  "nd00357fca801": {
+   "source_hash": "0dd41a9d193c2586f28f66231b43e8dea9e616418d0567eaccb444270717f03d",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nd0b69e083315": {
    "source_hash": "59c4eab8fe4f7f1148f1eb1018047c1b31381fedd62194a511888ce4ea3955ce",
    "published": "2026-10-06T01:47:33Z",
@@ -4332,6 +4922,13 @@
    "published": "2026-03-16T23:15:03Z",
    "modified": "2026-03-16T23:15:03Z",
    "access_basis": "approved_by_owner"
+  },
+  "nd1b7e1c2d585": {
+   "source_hash": "2e1c07fc5e6bc091827cdda818574d562bad3f5eb3eb45feed44b801d86bdf94",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nd1e2fc6a80eb": {
    "source_hash": "c74966b70c9fb79494a310227030f185678b7fb4c81d7afd30059da413da8113",
@@ -4423,6 +5020,13 @@
    "modified": "2026-08-12T23:52:47Z",
    "access_basis": "approved_by_owner"
   },
+  "nd3fc47f0a37b": {
+   "source_hash": "c409aaf6d1c5e0dc573fe5dc0d5b35f2cb48f40437cfa6ddb8ea19908840709f",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nd405bd1f9c83": {
    "source_hash": "573612abe28f3d4366fa0cf11bfaf7701f9414abb77eb7dbabf87a284da2db87",
    "published": "2025-06-05T00:35:38Z",
@@ -4464,6 +5068,13 @@
    "published": "2026-02-21T00:14:16Z",
    "modified": "2026-02-21T00:14:16Z",
    "access_basis": "approved_by_owner"
+  },
+  "nd5360ef510ef": {
+   "source_hash": "775b321d38a226b436897d4f16b42d2407275075ce4b12b698be8411e6bf9ad8",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nd537d96b316c": {
    "source_hash": "fd3f41a503926d69bbc8bb05c604c248881aaa76da945adef1953df51012edaa",
@@ -4512,6 +5123,13 @@
    "published": "2026-08-03T00:39:09Z",
    "modified": "2026-08-03T00:39:09Z",
    "access_basis": "approved_by_owner"
+  },
+  "nd7a97c4c5afa": {
+   "source_hash": "fa70156b50464d3f3d021498f0023966f2bf22b7253aad0cde02abcf7b3406eb",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nd7bc8240be95": {
    "source_hash": "1c8cdd12f3fbc199d8954857a666bc54ba3b234d0c1bbb5b06520877c72a4cfa",
@@ -4645,6 +5263,20 @@
    "modified": "2026-08-24T01:07:57Z",
    "access_basis": "approved_by_owner"
   },
+  "ndf1ec725b317": {
+   "source_hash": "d0dc0210ca0522113be0c0d1550f88cfde9ce576272aa8112cf75c6d6adcb1f9",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "ndfc27ea43d5a": {
+   "source_hash": "1147c8987e875ec7ad44c30292092d01b7b82a8274b7d83be795502f52564b2c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "ne04b1c17fe2d": {
    "source_hash": "5704c110797151cc6746e05034a4d09e83d48d04a2ec40e8c3baba8b37ffec2b",
    "published": "2026-05-03T22:37:39Z",
@@ -4673,6 +5305,12 @@
    "source_hash": "1c2283b94de3a0bd4349db0b52bb873446f4ddfaea3c48edc7f3d5f951bbb8b5",
    "published": "2026-06-03T01:53:06Z",
    "modified": "2026-06-03T01:53:06Z",
+   "access_basis": "approved_by_owner"
+  },
+  "ne1a933fdae0d": {
+   "source_hash": "55484273a139fad19dfdf8fdfe1a601de991d4faea7955470f2c98cda9f5d9e5",
+   "published": "2026-12-12T23:26:47Z",
+   "modified": "2026-12-12T23:26:47Z",
    "access_basis": "approved_by_owner"
   },
   "ne1d14dbcf88a": {
@@ -4711,11 +5349,24 @@
    "modified": "2026-11-10T01:24:29Z",
    "access_basis": "approved_by_owner"
   },
+  "ne2ab0762c586": {
+   "source_hash": "5e654682b41d342cf979e4094a5cce430a7e3bc0745af324307785b15de85ce6",
+   "published": "2026-12-09T00:15:28Z",
+   "modified": "2026-12-09T00:15:28Z",
+   "access_basis": "approved_by_owner"
+  },
   "ne33f4a076804": {
    "source_hash": "383b5094f1a1b309c5c4fed2a5df6271d224d6e04982ab82b0eab48c5378e02d",
    "published": "2026-04-17T22:58:22Z",
    "modified": "2026-04-17T22:58:22Z",
    "access_basis": "approved_by_owner"
+  },
+  "ne3632403b67f": {
+   "source_hash": "bcef72fd36b74ea52d499f85713a2326812d936d339da0582fffc51055273815",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "ne39f77ad0a99": {
    "source_hash": "98f87f9f6a85b5eeef005b520f8de670fbeaf43ac1c4bb12034990470beb13c1",
@@ -4801,6 +5452,20 @@
    "modified": "2026-02-19T00:35:24Z",
    "access_basis": "approved_by_owner"
   },
+  "ne6db2ca621ab": {
+   "source_hash": "f7798e90855482a29362fdc6c1ef296df6282c2691b1be7bacb45ff47a5ca20d",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
+  "ne7790c231105": {
+   "source_hash": "b28caf487edddcf26380e976b91d1f6ffea5183291bffd998a9405745a22ab73",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "ne78d8d9fe5f4": {
    "source_hash": "8cfa612107699a631442e16a201bbe760145be29bcb744c0453f78c5754fc669",
    "published": "2026-07-03T02:00:49Z",
@@ -4885,6 +5550,13 @@
    "modified": "2025-05-29T08:11:39Z",
    "access_basis": "approved_by_owner"
   },
+  "nead160c3f94b": {
+   "source_hash": "26f78711592b23a6b301081aea9fdd8d655031f90b901f3dabe4fa65936a2f70",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "neb0626a29b33": {
    "source_hash": "f37e9eb7d5036325cba8a99c13b0cff41b6915f1156119ac1984e31ac929a371",
    "published": "2026-06-13T00:09:18Z",
@@ -4908,6 +5580,13 @@
    "published": "2025-04-21T03:16:34Z",
    "modified": "2025-04-21T03:16:34Z",
    "access_basis": "approved_by_owner"
+  },
+  "nec2be3511787": {
+   "source_hash": "4f44de560244d6cbac29789b7081c5fbb56e472793b9d10131b6c0e1f7c755fd",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nec4e1d2feda5": {
    "source_hash": "605b3e65f5fcfc9c541b974d69f6193503fbad483e7eb5262458d895e260c8f8",
@@ -4987,6 +5666,13 @@
    "modified": "2026-04-03T22:35:12Z",
    "access_basis": "approved_by_owner"
   },
+  "nf07097ad3ef2": {
+   "source_hash": "ad3027b43e09e49ca03c4578fa1c60655da8bbf288f31dd7ea6d517f17cd449c",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nf09551b6c5a4": {
    "source_hash": "53a7cd2e71c3c7a7c27ef9015c10a751c6dc257d36bf48dea597ee03588e110b",
    "published": "2025-05-04T06:24:31Z",
@@ -5004,6 +5690,13 @@
    "published": "2025-05-11T00:30:32Z",
    "modified": "2025-05-11T00:30:32Z",
    "access_basis": "approved_by_owner"
+  },
+  "nf12608907989": {
+   "source_hash": "91fa8cb7128fbd8a6d17b1e9403f528eb1492e7298650e8b00e67323b7370b57",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nf135ee8eac92": {
    "source_hash": "050e38f2ee92240cc368aef387ccb2d96558640e755abeb1c16cf8920982162f",
@@ -5029,6 +5722,13 @@
    "modified": "2025-12-07T04:59:25Z",
    "access_basis": "approved_by_owner"
   },
+  "nf22be5bec7c3": {
+   "source_hash": "e6d0431b12dcef45536af4a67b7c99705393b91a2a2df5c4799ca715db209e49",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nf249ead2ec5f": {
    "source_hash": "0af6b96f936913a4bfc68b9c4884086257dc34207034937c114e5ab589552e7a",
    "published": "2026-10-05T02:06:09Z",
@@ -5046,6 +5746,13 @@
    "published": "2026-08-29T02:51:01Z",
    "modified": "2026-08-29T02:51:01Z",
    "access_basis": "approved_by_owner"
+  },
+  "nf2ce7546a38c": {
+   "source_hash": "cf57580adb31abeb857d522c2ca7ec6f616f4b8f8556307c0e934eb886c40c09",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nf3522029e49b": {
    "source_hash": "deda7e1c98025c3f056b87ac64c32739d2fb374e47365e559282f1c8745f6579",
@@ -5076,6 +5783,19 @@
    "published": "2026-07-02T01:28:18Z",
    "modified": "2026-07-02T01:28:18Z",
    "access_basis": "approved_by_owner"
+  },
+  "nf468a4514254": {
+   "source_hash": "1cd0da01a4030b69c52e4485cfd6fa84fd43f329c21d2c2287076e496da93837",
+   "published": "2026-12-11T01:48:04Z",
+   "modified": "2026-12-11T01:48:04Z",
+   "access_basis": "approved_by_owner"
+  },
+  "nf4881b7d1300": {
+   "source_hash": "0c4318fa872d0612288c819df9d8b4dce4e2f75bc435b175f4f2bef1f8f0f571",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nf4a078fb0b0e": {
    "source_hash": "5428f9fe06259414704ba02df833c5517b96861bf11f0fb5a1099411f2990226",
@@ -5155,6 +5875,12 @@
    "modified": "2026-04-19T22:15:23Z",
    "access_basis": "approved_by_owner"
   },
+  "nf727640c218d": {
+   "source_hash": "ace21effd76b8e49abbd6330af5ba08a136527c03f7869633df4deeec4af6e0c",
+   "published": "2026-12-14T00:50:27Z",
+   "modified": "2026-12-14T00:50:27Z",
+   "access_basis": "approved_by_owner"
+  },
   "nf731fec0c8f5": {
    "source_hash": "e200234df49b74e54b08ae867a19cec2d09192e5dbfc1c600a1f57c0e72e95da",
    "published": "2026-10-21T01:32:36Z",
@@ -5220,6 +5946,13 @@
    "published": "2026-08-22T23:50:43Z",
    "modified": "2026-08-22T23:50:43Z",
    "access_basis": "approved_by_owner"
+  },
+  "nf97be749c125": {
+   "source_hash": "7a76815ee56d00bc600fd7e2cff39ad52f86a2959bd4c18dc01bd8f8e1e7c4cd",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
   },
   "nf997275c9156": {
    "source_hash": "bc74b5323ac6bc4e06e2518ec6831bf79fd46df6e4c924e2bae9e85d02d016dd",
@@ -5341,6 +6074,13 @@
    "modified": "2026-06-12T00:30:06Z",
    "access_basis": "approved_by_owner"
   },
+  "nfd953ad27fc8": {
+   "source_hash": "946ce3ecd81590b4c2d9ce1254dfead14833d9f8d4469944d3360f87088c5061",
+   "published": "2026-12-16T03:40:00Z",
+   "modified": "2026-12-16T03:40:00Z",
+   "access_basis": "approved_by_owner",
+   "managed": "archive"
+  },
   "nfdc53f55b049": {
    "source_hash": "af71538821ac6b686de2b0339f222c5cc0424955d03b19706760257150a575d3",
    "published": "2026-07-19T23:30:18Z",
@@ -5373,8 +6113,8 @@
   }
  },
  "source": {
-  "zip_sha256": "3fac6ea6efbf07ec38bb45a5f79bb1b14b0a8dd728ebb0664a3c3306c27b3771",
-  "exported_at": "Tue, 08 Dec 2026 10:25:16 +0900",
-  "imported_at": "20261208T053027757146Z"
+  "zip_sha256": "56e457240ec14a00a3667e3cd33d8701e2ece396b114f20d54e8d425cd561a56",
+  "exported_at": "Wed, 16 Dec 2026 12:12:03 +0900",
+  "imported_at": "20261216T033505216957Z"
  }
 }

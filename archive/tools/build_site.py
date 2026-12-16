@@ -246,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
         paper.setdefault("id", "doi-" + "".join(ch if ch.isalnum() else "-" for ch in (paper.get("doi") or paper.get("url") or paper["title"]).lower()))
     manifest = common.read_json(common.CONTENT / "manifest.json", {"articles": {}})
 
+    if manifest.get("private_only") or any(v.get("access_basis") == "private_candidate" for v in manifest["articles"].values()):
+        raise SystemExit("A private candidate manifest cannot be published")
     articles = []
     for note_id in manifest.get("articles", {}):
         record = common.read_json(common.ARTICLES / f"{note_id}.json")
@@ -261,7 +263,12 @@ def main(argv: list[str] | None = None) -> int:
     if extra:
         raise SystemExit(f"article files not in the manifest: {sorted(extra)[:5]}")
 
-    analysis = analyze(articles, taxonomy, overrides, papers, songs)
+    previous = common.read_json(common.META / "classification.json", {}).get("articles", {})
+    def fingerprint(r):
+        return edition_pages.editions.digest([r["source_hash"], taxonomy, overrides.get("articles", {}).get(r["id"])])
+    signatures = {r["id"]:fingerprint(r) for r in articles}
+    retained = {key:entry for key,entry in previous.items() if key in signatures and entry.get("fingerprint") == signatures[key]}
+    analysis = analyze(articles, taxonomy, overrides, papers, songs, retained)
     by_id = {r["id"]: r for r in articles}
     topics = {t["id"]: t for t in taxonomy["topics"]}
     concepts = {c["id"]: c for c in taxonomy["concepts"]}
@@ -274,6 +281,7 @@ def main(argv: list[str] | None = None) -> int:
     common.write_json(common.META / "classification.json", {
         "note": "build_site.py が生成する派生メタデータ。直接編集せず taxonomy.json / overrides.json を修正してください。",
         "articles": {r["id"]: {
+            "fingerprint": signatures[r["id"]],
             "topics": [{"id": t["id"], "basis": t["basis"], "keywords": t["keywords"]} for t in analysis["topics"][r["id"]]],
             "concepts": [{"id": c["id"], "count": c["count"], "in_title": c["in_title"]} for c in analysis["concepts"][r["id"]]],
         } for r in articles}}, compact=False)
@@ -290,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         nid = r["id"]
         permalink = base_url() + f"articles/{nid}/"
         canonical = r["source_url"] if CFG["canonical"] == "note" else permalink
-        body_html = r["html"].replace(f'src="{MEDIA_SCHEME}', f'src="{a}media/')
+        body_html = r["html"].replace(f'src="{MEDIA_SCHEME}', f'src="{a}media/').replace('href="archive-media:', f'href="{a}media/')
         t_list = [topics[t["id"]] for t in analysis["topics"][nid]]
         c_list = [concepts[c["id"]] for c in analysis["concepts"][nid]]
         toc_items = [h for h in r["headings"] if h["level"] in (1, 2, 3)]
@@ -351,6 +359,11 @@ def main(argv: list[str] | None = None) -> int:
               "author": {"@type": "Person", "name": CFG["author"]["name"], "url": CFG["author"]["url"]},
               "publisher": org, "isPartOf": {"@type": "CollectionPage", "@id": base_url(), "name": "Jinn Project Knowledge Archive"},
               "sameAs": r["source_url"], "keywords": [t["ja"] for t in t_list] + [c["ja"] for c in c_list]}
+        first = f'<a href="{E(r["source_url"])}" rel="noopener noreferrer" target="_blank">{T("noteの元記事", "Original on note")} ↗</a>'
+        if r.get("managed"):
+            first = "Jinn Project Knowledge Archive"
+            ld.pop("sameAs", None)
+            cite = cite.split(" （初出: ")[0]
         if image:
             ld["image"] = image
         body = f"""<nav class="ka-crumbs" aria-label="Breadcrumb"><a href="{a}">Knowledge Archive</a> / <a href="{a}timeline/{local_date(r)[:4]}/#m{local_date(r)[5:7]}">{local_date(r)[:7]}</a></nav>
@@ -364,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
 <aside class="ka-after">
 <section class="ka-record" aria-labelledby="rec-h"><h2 id="rec-h">{T("この記事の記録", "Record")}</h2>
 <dl><dt>{T("永続URL", "Permanent URL")}</dt><dd><a href="{E(permalink)}">{E(permalink)}</a></dd>
-<dt>{T("初出", "First published")}</dt><dd><a href="{E(r["source_url"])}" rel="noopener noreferrer" target="_blank">{T("noteの元記事", "Original on note")} ↗</a></dd>
+<dt>{T("初出", "First published")}</dt><dd>{first}</dd>
 <dt>{T("記事ID", "Article ID")}</dt><dd><code>{nid}</code></dd>
 <dt>{T("引用", "Cite")}</dt><dd><span id="cite-text">{E(cite)}</span> <button type="button" class="ka-btn" data-copy="#cite-text" data-done-ja="コピーしました" data-done-en="Copied">{T("引用情報をコピー", "Copy citation")}</button></dd></dl>
 <p class="ka-note">{T("本文は原文のまま収録しています。テーマと概念は後から付与した分類で、原文の一部ではありません。", "The text is preserved as written. Topics and concepts are classification added afterwards, not part of the text.")}</p>
@@ -547,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
     # ---------- home
     first, last = (local_date(articles[0]), local_date(articles[-1])) if articles else ("", "")
     home = f"""<section class="ka-hero"><p class="kicker"><i aria-hidden="true"></i>Jinn Project</p><h1>Knowledge Archive</h1>
-<p class="ka-lead">{T("Jinn Projectの文章・思想・研究を収蔵する公開アーカイブです。noteに発表した記事を原文のまま保存し、テーマ、年表、概念地図、全文検索からたどれます。広告、ランキング、ログインはありません。", "The open archive of Jinn Project’s writing, thought and research. Articles first published on note are preserved as written and can be reached by topic, timeline, concept map and full-text search. No ads, no rankings, no login.")}</p>
+<p class="ka-lead">{T("Jinn Projectの文章・思想・研究を収蔵する公開アーカイブです。記事の原文と承認済みの英訳を収録し、テーマ、年表、概念地図、全文検索からたどれます。広告、ランキング、ログインはありません。", "The open archive of Jinn Project’s writing, thought and research. Originals and approved translations can be reached by topic, timeline, concept map and full-text search. No ads, no rankings, no login.")}</p>
 <form class="ka-search" role="search" action="search/" method="get"><label class="sr-only" for="q">{T("検索語", "Search terms")}</label><input id="q" name="q" type="search" placeholder="構成者　capitalism　資本主義 AI"><button class="ka-btn" type="submit">{T("検索", "Search")}</button></form>
 <dl class="ka-figures"><div><dt>{T("収蔵記事", "Articles")}</dt><dd>{len(articles)}</dd></div><div><dt>{T("収録期間", "Period")}</dt><dd>{first} — {last}</dd></div><div><dt>{T("テーマ", "Topics")}</dt><dd>{sum(1 for m in topic_members.values() if m)}</dd></div><div><dt>{T("概念", "Concepts")}</dt><dd>{len(active)}</dd></div></dl></section>
 <section aria-labelledby="doors-h"><h2 id="doors-h">{T("たどり方", "Ways in")}</h2><ul class="ka-cards">

@@ -16,7 +16,7 @@ const bodyOf = html => html.slice(html.indexOf('id="article-body">'), html.index
 
 test('every published article has exactly one page under its permanent ID', () => {
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ids) assert.match(id, /^n[0-9a-f]{6,20}$/);
+  for (const id of ids) assert.match(id, /^(?:n[0-9a-f]{6,20}|j[0-9a-f]{32})$/);
   const articleDir = path.join(out, 'articles');
   const dirs = fs.existsSync(articleDir) ? fs.readdirSync(articleDir).sort() : [];
   assert.deepEqual(dirs, [...ids].sort(), 'no page without a manifest entry, no entry without a page');
@@ -30,7 +30,7 @@ test('article pages keep the stored text, carry metadata and contain no active c
     const record = JSON.parse(read(`archive/content/articles/${id}.json`));
     const html = fs.readFileSync(pagePath(id), 'utf8');
     const body = bodyOf(html);
-    assert.ok(body.includes(record.html.replaceAll('src="archive-media:', 'src="../../media/')), `${id}: body differs from the stored text`);
+    assert.ok(body.includes(record.html.replaceAll('src="archive-media:', 'src="../../media/').replaceAll('href="archive-media:', 'href="../../media/')), `${id}: body differs from the stored text`);
     assert.doesNotMatch(body, /<script|<iframe|<style|<object|<embed|<form|\son[a-z]+\s*=|javascript:|\sstyle=/i, id);
     assert.ok(!record.title.includes('�') && !record.html.includes('�'), `${id}: replacement character`);
     assert.ok(html.includes(`<link rel="canonical" href="${config.canonical === 'note' ? record.source_url : `https://www.jinn-project.com/archive/articles/${id}/`}">`), id);
