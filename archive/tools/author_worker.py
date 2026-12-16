@@ -9,8 +9,9 @@ import author
 import common as c
 import editions as ed
 
-def worker(n,v,embed=False):
-    r=author.revision(n,v)['record']
+def worker(n,v):
+    revision=author.revision(n,v)
+    r=revision['record'].copy()
     dest=author.folder(n)/str(v)
     area=dest/'processing'
     # Only this subprocess sees this one-record input. Never point a site builder here.
@@ -27,30 +28,20 @@ def worker(n,v,embed=False):
     import edition_tracks as tr,edition_direct as direct,edition_abstracts as ab
     import analyze,sanitize
     tr.SELECTION=area/'extracts.json'
-    if embed:
-        from edition_relations import analyze as vectors
-        encoder=Path(os.environ.get('JINN_ENCODER','D:/AI/Shared/Models/Embedding/paraphrase-multilingual-MiniLM-L12-v2-onnx'))
-        vectors([n],encoder,prepare=True)
-        tr.select_extracts([n],area/'embedding')
-        return
     r['text']=sanitize.html_to_text(r['html'])
     tags=analyze.analyze([r],c.read_json(meta/'taxonomy.json'),{},[],{})
     kind,rows,_,_=direct.prepare(r)
     info=dict(topics=tags['topics'][n],concepts=tags['concepts'][n],genre=kind)
-    py=Path(os.environ.get('JINN_EMBED_PYTHON','D:/AI/JinnHarness/backend/.venv/Scripts/python.exe'))
-    if py.exists():
-        subprocess.run([py,'-B','-X','utf8',__file__,n,str(v),'embed'],check=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    selection=c.read_json(tr.SELECTION,{}).get(n)
-    if selection:info['selection']=selection
+    selection=None
     info['summary']=tr.summary(r,kind,selection,rows)
     ed.atomic(dest/'analysis.json',info)
     progress={n:dict(hash=r['source_hash'],genre=kind,summary=info['summary'])}
     if not info['summary']:raise ValueError('日本語の要旨に使える本文がありません')
-    from edition_gui import ensure_ollama
-    ensure_ollama()
-    ab.generate([r],progress)
-    ab.validate([r],progress)
-    result=direct.run(n,candidate_only=True)
+    import author_astra
+    if not author_astra.authorized(dest,revision):
+        ed.atomic(dest/'job.json',dict(status='日本語処理済・英訳は送信待ち'))
+        return
+    result=author_astra.run(dest,revision,r,progress)
     ed.atomic(dest/'job.json',dict(status='要確認' if result=='review' else '対照済・承認待ち',
              full=result,abstract=ab.read(r,progress)['status']))
     # A source may have been published while translation was running.
@@ -75,7 +66,9 @@ def drain():
                         pending.append((d.name,ids[-1],path))
                 if not pending:return
                 for n,v,path in pending:
-                    ed.atomic(path,dict(status='処理中',start=time.time()))
+                    ticket=c.read_json(path,{})
+                    ticket.update(status='処理中',start=time.time())
+                    ed.atomic(path,ticket)
                     try:
                         subprocess.run([sys.executable,'-B','-X','utf8',__file__,n,str(v)],check=True,
                                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
@@ -88,4 +81,4 @@ def drain():
 
 if __name__=='__main__':
     if len(sys.argv)==1:drain()
-    else:worker(sys.argv[1],int(sys.argv[2]),len(sys.argv)>3)
+    else:worker(sys.argv[1],int(sys.argv[2]))

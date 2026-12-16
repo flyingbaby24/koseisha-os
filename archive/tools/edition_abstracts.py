@@ -27,7 +27,7 @@ def inputs(r, progress):
 
 
 def signature(r, src):
-    return ed.digest([VERSION, r["source_hash"], src, direct.MODEL, ed.glossary(r)])
+    return ed.digest([VERSION, r["source_hash"], src, direct.models_for(r)[0], ed.glossary(r)])
 
 
 def complete(src, candidate):
@@ -98,7 +98,7 @@ def read(r, progress):
         signature=proof,
         source=src,
         status="pending",
-        model=direct.MODEL,
+        model=direct.models_for(r)[0],
     )
 
 
@@ -119,6 +119,8 @@ def store_if_current(r, progress, candidate, expected):
 def generate(records, progress, force=False):
     pending = {}
     for r in records:
+        if direct.is_authored(r):
+            continue
         state = read(r, progress)
         if force or not complete(state["source"], state.get("candidate")):
             pending[r["id"]] = (r, state)
@@ -194,6 +196,8 @@ def generate(records, progress, force=False):
 def validate(records, progress):
     items = {}
     for r in records:
+        if direct.is_authored(r):
+            continue
         d = read(r, progress)
         if (
             d["status"] not in {"quality", "owner"}

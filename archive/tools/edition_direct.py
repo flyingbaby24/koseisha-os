@@ -30,6 +30,16 @@ def visible(markup):
     return "".join(v for k, v, _ in src.SourceHTML(markup).tokens if k == "text")
 
 
+def is_authored(r):
+    return bool(re.fullmatch(r"j[0-9a-f]{32}", r["id"]))
+
+
+def models_for(r):
+    if is_authored(r):
+        return "gpt-6.3-astra", "gpt-6.2-astra"
+    return MODEL, REVIEWER
+
+
 def prepare(r):
     kind = seg.genre(r, common.read_json(ed.POLICY))
     terms = ed.glossary(r)
@@ -38,7 +48,7 @@ def prepare(r):
     names = common.read_json(common.META / "edition-names.json", {})
     fixed = {name: forms[0] for name, forms in names.items() if name in terms and forms}
     rows, stream = src.units(r, kind, fixed)
-    recipe = ed.digest([RECIPE, MODEL, REVIEWER, kind, terms, fixed])
+    recipe = ed.digest([RECIPE, *models_for(r), kind, terms, fixed])
     return kind, rows, stream, recipe
 
 
@@ -222,15 +232,14 @@ def published(r):
     _, rows, stream, recipe = prepare(r)
     if (
         data.get("recipe") != recipe
-        or data.get("reviewer") != REVIEWER
-        or data.get("model") != MODEL
+        or (data.get("model"), data.get("reviewer")) != models_for(r)
         or data.get("digest")
         != ed.digest({k: v for k, v in data.items() if k != "digest"})
     ):
         return None
     if not (
         reviewed(data)
-        or qualified()
+        or (not is_authored(r) and qualified())
         or all(u.get("state") == "owner" for u in data["units"].values())
     ):
         return None
@@ -295,6 +304,8 @@ def run(nid, stop=lambda: False, retry=False, *, candidate_only=True):
 
 def _run(nid, stop, retry, candidate_only):
     r = ed.article(nid)
+    if is_authored(r):
+        raise ValueError("直接登録の翻訳は登録画面の処理再開でこの版の送信を確認してください")
     kind, rows, stream, recipe = prepare(r)
     path = PRIVATE / (nid + ".json")
     state = common.read_json(path, {})

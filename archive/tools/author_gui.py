@@ -193,13 +193,17 @@ class AuthorWindow:
             return False
         return True
 
+    def consent(self, count=1):
+        return box.askyesno('Astra で翻訳・原文対照',f'今回の{count}件の題名と本文をChatGPTログインのAstraに送信しますか？\n添付ファイル本体は送りません。公開は別の操作です。\n「いいえ」でも非公開で保存し、日本語要旨と分類を作成します。',default='no',parent=self.w)
+
     def save(self):
         fields=self.snapshot()
+        send=self.consent()
         n=self.id
         expected=self.latest if n else None
         def process():
             key,v=a.save(*fields,n=n,expected=expected)
-            a.enqueue(key,v)
+            a.enqueue(key,v,astra=send)
             return key,v
         def done(value):
             self.refresh()
@@ -212,13 +216,14 @@ class AuthorWindow:
     def bulk(self):
         paths=fd.askopenfilenames(parent=self.w,filetypes=[('Markdown','*.md *.markdown *.txt')])
         if not paths:return
+        send=self.consent(len(paths))
         def process():
             errors=[]
             for name in paths:
                 f=Path(name)
                 try:
                     n,v=a.save(*a.split_title(f.read_text('utf-8-sig'),f.stem))
-                    ed.atomic(a.folder(n)/str(v)/'job.json',dict(status='待機'))
+                    a.enqueue(n,v,astra=send,launch_now=False)
                 except Exception as exc:errors.append(f.name+' '+str(exc))
             if len(errors)<len(paths):a.launch()
             return errors
@@ -232,7 +237,7 @@ class AuthorWindow:
         if self.saved():webbrowser.open(a.preview(self.id,self.v).as_uri())
 
     def resume(self):
-        if self.saved():a.enqueue(self.id,self.v);self.status.set('処理待ちに追加しました。')
+        if self.saved():a.enqueue(self.id,self.v,astra=self.consent());self.status.set('処理待ちに追加しました。')
 
     def analysis(self):
         if not self.saved():return

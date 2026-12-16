@@ -149,10 +149,10 @@ def launch():
         return subprocess.Popen([sys.executable,'-B','-X','utf8',str(Path(__file__).with_name('author_worker.py'))],
             stdin=subprocess.DEVNULL,stdout=f,stderr=f,cwd=c.REPO,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)).pid
 
-def enqueue(n,v):
+def enqueue(n,v,astra=False,launch_now=True):
     rev=revision(n,v)
-    ed.atomic(folder(n)/str(v)/'job.json',dict(status='待機',digest=rev['digest']))
-    return launch()
+    ed.atomic(folder(n)/str(v)/'job.json',dict(status='待機',digest=rev['digest'],astra=astra))
+    if launch_now:return launch()
 
 def attach_public_cache(n,v):
     rev=revision(n,v)

@@ -37,6 +37,9 @@ def open_status(parent):
     if not pool:
         messagebox.showinfo('note候補','非公開の候補が見つかりません。',parent=parent)
         return
+    if (pool.parent/'astra/events.jsonl').is_file():
+        from astra_status import open_astra
+        return open_astra(parent,pool)
     area=pool/'_archive_private/edition-work'
     root=tk.Toplevel(parent)
     root.title('note 差分の翻訳・確認状況')
