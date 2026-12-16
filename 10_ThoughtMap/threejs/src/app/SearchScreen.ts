@@ -48,6 +48,14 @@ export class SearchScreen {
   private readonly root: HTMLElement;
   private readonly centre: HTMLElement;
   private readonly dock: HTMLElement;
+  private readonly guide: HTMLAnchorElement;
+
+  setGuideLanguage(ja: boolean): void {
+    this.guide.lang = this.guide.hreflang = ja ? "ja" : "en";
+    this.guide.textContent = ja ? "Embeddingとは？ ↗" : "What is embedding? ↗";
+    this.guide.href =
+      "https://www.jinn-project.com/research/embedding/" + (ja ? "index-ja.html" : "");
+  }
   private readonly notice: HTMLElement;
   private noticeTimer: ReturnType<typeof setTimeout> | null = null;
   /** The phone layout's panel; inert on tablets and desktops. */
@@ -170,6 +178,17 @@ export class SearchScreen {
       ),
       hintText("for-touch", "Drag to orbit · Pinch to zoom · Tap to select"),
     );
+
+    // Open the bilingual explainer separately to keep the current search and view.
+    const locale = new URLSearchParams(globalThis.location?.search).get("lang");
+    const ja = (locale || globalThis.navigator?.language || "en").toLowerCase().startsWith("ja");
+    const guide = document.createElement("a");
+    guide.className = "tm-embedding-guide";
+    this.guide = guide;
+    this.setGuideLanguage(ja);
+    guide.target = "_blank";
+    guide.rel = "noopener noreferrer";
+    hint.append(guide);
 
     // Camera controls are adopted into this dock (`adoptMapControls`), so they
     // sit under the visible map at every width instead of under the panels.

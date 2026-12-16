@@ -1967,6 +1967,16 @@ summary:focus-visible,
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
+.tm-embedding-guide {
+  display: inline-block;
+  pointer-events: auto;
+  margin-inline-start: 0.75em;
+  padding-block: 4px;
+  font-size: 12px;
+  color: #b9dcff;
+  text-underline-offset: 3px;
+}
+
 .tm-map-hint .for-touch {
   display: none;
 }
@@ -2592,7 +2602,7 @@ summary:focus-visible,
     display: none;
   }
 
-  .tm-map-hint {
+  .tm-map-hint span {
     display: none;
   }
 

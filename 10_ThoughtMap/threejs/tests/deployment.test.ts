@@ -364,3 +364,23 @@ describe("Personal Library feature gate", () => {
     screen.dispose();
   });
 });
+
+describe("Embedding Guide navigation", () => {
+  it.each(["en", "ja"])("keeps the map open and follows the %s locale", (lang) => {
+    const mount = document.createElement("div");
+    const previous = location.href;
+    try {
+      history.replaceState(null, "", "?lang=" + lang);
+      new SearchScreen(mount);
+      const link = mount.querySelector<HTMLAnchorElement>(".tm-embedding-guide")!;
+      expect(link.target).toBe("_blank");
+      expect(link.rel).toContain("noopener");
+      expect(link.textContent).toContain(lang === "ja" ? "Embeddingとは？" : "What is embedding?");
+      expect(link.href).toBe(
+        "https://www.jinn-project.com/research/embedding/" + (lang === "ja" ? "index-ja.html" : ""),
+      );
+    } finally {
+      history.replaceState(null, "", previous);
+    }
+  });
+});

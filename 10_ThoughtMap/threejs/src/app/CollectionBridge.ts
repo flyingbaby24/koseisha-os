@@ -79,6 +79,7 @@ export function connectCollection(screen: SearchScreen) {
       if (!data.rows.every((r:unknown)=>Array.isArray(r) && r.length===4 && r.every(t=>typeof t==="string") && /^[0-9a-f]{24}$/.test(r[0] ?? ""))) return;
       rows=data.rows;
       en=data.en===true;
+      screen.setGuideLanguage(!en);
       last=null;
       render();
       window.parent.postMessage({type:"tm:linked"},collection);
