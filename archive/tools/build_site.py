@@ -537,6 +537,14 @@ def main(argv: list[str] | None = None) -> int:
         atlas_edges += [{"source": "article:" + r["id"], "target": "paper:" + l["id"], "type": "paper_" + l["basis"], "evidence": l.get("reason") or l.get("concepts")} for l in analysis["papers"][r["id"]]]
         atlas_edges += [{"source": "article:" + r["id"], "target": "song:" + l["id"], "type": "song_" + l["basis"], "evidence": l.get("reason") or l["title"]} for l in analysis["songs"][r["id"]]]
     emit_json("data/atlas.json", {"version": 1, "generator": "archive/tools/build_site.py", "topics": [{"id": t["id"], "ja": t["ja"], "en": t["en"]} for t in taxonomy["topics"]], "nodes": atlas_nodes, "edges": atlas_edges})
+    # Consumers compare these publication keys locally. No private submission metadata.
+    changes = [
+        {"article_id": r["id"], "updated_at": r["modified"], "source_hash": r["source_hash"],
+         "url": base_url() + "articles/" + r["id"] + "/"}
+        for r in articles if r.get("managed") == "markdown"
+    ]
+    if changes:
+        emit_json("data/thoughtmap-updates.json", {"version": 1, "articles": changes})
     relation_edges = edition_pages.publish_relations(sys.modules[__name__], articles)
 
     # ---------- search

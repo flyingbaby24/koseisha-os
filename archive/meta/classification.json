@@ -53317,6 +53317,87 @@
      "in_title": false
     }
    ]
+  },
+  "j2310160dbac54ffca2748163fdbfceaa": {
+   "fingerprint": "291ca77d5ee0f23cd29813c6058319cf793f847dce13105c6f1d95f3e03ab5c4",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "利益"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "データ",
+      "SNS"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "作品",
+      "表現"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "生成AI",
+      "AI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "learning",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 2,
+     "in_title": false
+    }
+   ]
   }
  }
 }
