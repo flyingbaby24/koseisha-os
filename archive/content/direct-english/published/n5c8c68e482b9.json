@@ -1,0 +1,138 @@
+{
+ "id": "n5c8c68e482b9",
+ "source_hash": "cb3829c37c87f0633d611340adfbc36ae5e29322b0492effa72f37cbade85643",
+ "recipe": "bfa05d974268ed922fd714cd5ddf415a93b30861e8b5ee09587738eee0930974",
+ "genre": "philosophy",
+ "units": {
+  "768df4fb7af3b682-1": "Passive Information Acquisition and Active Information Acquisition",
+  "cb55276dce744c8e-1": "⟦0⟧—Redefining Local Media⟦1⟧",
+  "3a32fdc855f4019f-1": "⟦0⟧. The Advertising Economy That Pollutes the Information Space",
+  "c9e0961c4759755d-1": "Online media are making the experience of acquiring information worse for users in order to secure advertising revenue.",
+  "65e2d04ba560062c-1": "Ads that cover the screen, ads that follow you as you scroll, ads that break up the text. The equivalent in physical space would be going around scrawling graffiti on walls all over town and thrusting signs in front of passersby.",
+  "1bce202715daba71-1": "Advertising was originally supposed to deliver information about products and services to people who needed it. Yet in today's advertising economy, the very act of stealing people's attention is monetized.",
+  "c86418fc424f489b-1": "The pollution of the information space by ⟦0⟧ is regarded as a problem, but shouldn't the pollution of the information space by the advertising industry be discussed in the same way?",
+  "d692abf93fcdd539-1": "Ironically, this deterioration in the browsing environment is making it increasingly rational to acquire information through ⟦0⟧.",
+  "ce8a48e939197033-1": "⟦0⟧. Media That Have Lost Their Distinctiveness",
+  "acf0e8f43617518f-1": "Newspapers and news outlets once derived their value from their respective reporting capabilities and distinctive perspectives.",
+  "20197e9ccab73825-1": "Compelling editorials, expert analysis, original reporting, the discovery of local culture. These give readers a reason to choose that outlet.",
+  "67169b7544a342f6-1": "But if their content consists mainly of articles distributed by news agencies, celebrity gossip, and topics discussed on ⟦0⟧ platforms, media outlets become more interchangeable.",
+  "67a10c5cd27ee5c7-1": "If an outlet publishes information available anywhere and users are made to see large numbers of ads to read it, it is only natural for them to choose another way to acquire information.",
+  "2da61dc0dcb77803-1": "A vicious cycle can arise in which media outlets that have lost their distinctiveness try to supplement their revenue through advertising, further diminishing their usefulness.",
+  "4e6d0e0a0bf6901b-1": "⟦0⟧. Why Do Regional Media Cover National News?",
+  "7c645e1b18c13c6c-1": "Newspapers were once a comprehensive means of acquiring information for households.",
+  "ed9be32498fdfbc7-1": "There was value in being able to keep abreast of international affairs, domestic politics, the economy, sports, and local matters by subscribing to a single newspaper.",
+  "a41bee3c23ebb1eb-1": "But now that the internet is widespread, is there still a need to maintain that role?",
+  "a7a76ef5f93821d5-1": "If you want to know what's happening nationally, you can look it up yourself.",
+  "72419fc8bd375286-1": "Regional newspapers do not necessarily need to cover national news exhaustively, nor do regional television stations necessarily need to devote lengthy broadcasts to snowfall in Tokyo.",
+  "640febce84d46df3-1": "Information broadcast nationwide and information that people across the country need are two different things.",
+  "df6fa8036831a912-1": "The phenomenon of local Tokyo news being treated as national news can be explained in part by the geographical concentration of the means of disseminating information rather than by the importance of the information itself.",
+  "3914b1ca4fea59e0-1": "⟦0⟧. Passive Information Acquisition and Active Information Acquisition",
+  "cd2c8e093591fef1-1": "Broadly speaking, there are two forms of information acquisition.",
+  "2afe312f5178715d-1": "⟦0⟧⟦1⟧⟦2⟧",
+  "67e702fd370ad9f9-1": "Receiving information in the course of everyday life without searching for it yourself.",
+  "6bc5eaadc1896fe3-1": "⟦0⟧⟦1⟧⟦2⟧",
+  "542fd8569bb8d61a-1": "Searching for and acquiring information based on your own interests and needs.",
+  "436a17180a9d9662-1": "The two serve different purposes.",
+  "c3fe856d5b611128-1": "Isn't the information worth acquiring passively essentially information related to the area in which you go about your daily activities?",
+  "2037055499fbc52b-1": "Changes at nearby facilities, local cultural activities, new initiatives by local businesses, road and traffic conditions, and the like—if you don't know these things exist, you can't even search for them.",
+  "ecfc9d395463aed9-1": "That is precisely what makes them worth learning about passively.",
+  "67f0734615d5dbb2-1": "As for culture, research, and social conditions in distant places, you can actively seek out information when you take an interest in them.",
+  "7a69bab886a435d1-1": "Exceptions, of course, include information about disasters, institutional changes, and other matters that affect your life even if they are widespread.",
+  "0027e704a0ae0dd2-1": "What matters is the relationship between the information and your own actions, rather than geographical distance itself.",
+  "dc0191e01f74234d-1": "⟦0⟧. A Reversal in Information Acquisition",
+  "fd338c20ff625d2b-1": "In today's information environment, this relationship has been reversed.",
+  "8407dbc9571104d9-1": "You passively receive news of extramarital affairs involving celebrities you've never met and of firestorms that erupt far away on ⟦0⟧ platforms.",
+  "9a2e0774054ee573-1": "Yet you can only learn about artists and researchers working within walking distance or companies pursuing interesting ventures if you seek them out yourself.",
+  "5ac67f6a0ee1b2e7-1": "The scope of information acquisition has expanded to encompass the entire world.",
+  "03d89af9f0f7c2e8-1": "But at the same time, aren't we seeing the area in which we live in less and less detail?",
+  "49aeefd370dfdc89-1": "The problem lies not in a lack of information technology but in the design of information distribution and the economic structure behind it.",
+  "f88a6a1fff34eba4-1": "⟦0⟧. Redefining Local Media",
+  "9de01510e4235d18-1": "Regional newspapers, local magazines, and local programs need not be scaled-down versions of national media.",
+  "ab3d9142becbbd06-1": "They should simply specialize in unearthing, documenting, and critically examining information unique to the region.",
+  "f51612216b2961d7-1": "Local businesses, researchers, artists, creators, history, culture, public administration, industry. There are countless subjects to cover.",
+  "5938a54ef8b518ce-1": "Specializing in a region, however, means more than simply introducing restaurants, tourist attractions, and events.",
+  "11bfc2c979a1339d-1": "⟦0⟧Information for consuming a region and information for understanding a region are two different things.⟦1⟧",
+  "7beb57784da26fb9-1": "Nor do local residents necessarily have a strong interest in local culture.",
+  "4de580161797da8d-1": "That is precisely why specializing in a region must not be confused with limiting readership to that region.",
+  "196ae4d4cf70481c-1": "There is no reason someone overseas who studies Osaka's culture shouldn't read Osaka's local media.",
+  "0985aa5f60bcde17-1": "They can limit their reporting to the region while distributing their information worldwide.",
+  "6487c7396c1a8d12-1": "Kansai retains relatively strong traditions of its own in broadcasting, language, commerce, and the arts. Such distinctive regional cultural spheres could also serve as a foundation for a decentralized information economy.",
+  "331032ecf72216fb-1": "⟦0⟧. From the Mass Market to Distinct Markets",
+  "43a88e4fe218acd2-1": "Providing comprehensive coverage of information from across the country, attracting large numbers of readers, and running large numbers of ads.",
+  "b1b4abd56a64d1de-1": "This is not the only model for a media business.",
+  "50e90bec25acaaa8-1": "One could also envisage a small-scale business model that limits the scope of coverage, reconsiders publication frequency and print runs, and delivers highly distinctive information to those who need it.",
+  "48b82983bd35786c-1": "Of course, scaling down alone does not guarantee profitability. But creating a distinct market through distinctive information gives readers a clearer reason to subscribe than competing for the mass market with interchangeable information.",
+  "20322437185884f6-1": "The same holds true for creative markets such as music and art.",
+  "c3b62b6a77e961eb-1": "If providers sacrifice their distinctiveness to maximize exposure to a mass audience, eventually even the need for those particular providers disappears.",
+  "d748769df1cf86b5-1": "⟦0⟧. Connecting to the Crawler Economy",
+  "e58e98428a0a85d4-1": "As acquiring information through ⟦0⟧ becomes more widespread, the criteria for assessing the value of media may also change.",
+  "4a8def703a40d3d2-1": "In the traditional advertising economy, keeping people on a site and getting them to expend their attention contributed to revenue.",
+  "23141e5d1af5fda5-1": "In the ⟦0⟧, by contrast, what matters is how distinctive the information is, how easy it is to retrieve, how well it is structured, and how reliable it is.",
+  "98a59c002cc3441b-1": "If local media function as knowledge archives that accumulate original, firsthand information, they could become an information resource consulted even from outside the region.",
+  "95989910b6b8b776-1": "Being consulted and generating revenue are separate issues, but there is at least the possibility of linking economic activity to efforts to increase the value of the information itself rather than obstructing browsing with ads.",
+  "5da43ee4af2de8df-1": "Conclusion",
+  "ad45ea2dcf01914b-1": "There is no need to acquire information from across the country passively.",
+  "2e7ef784302c7c40-1": "If you want to know, you can seek it out yourself.",
+  "dd76d62325c0261a-1": "The information worth acquiring passively is information connected to your own life and activities.",
+  "be42cf18db5bb188-1": "Local media can evolve from outlets that bring information from across the country to the region into outlets that unearth local information and bring it to local residents and the world.",
+  "c80112d4c9372285-1": "Open up information acquisition on a global scale and rebuild the passive distribution of information around the areas in which people live.",
+  "beb4f57df1955489-1": "Decentralizing information sources rather than aggregating information.",
+  "4e2d3ab2c4d07a4a-1": "Creating information value rather than capturing attention.",
+  "ddc4e954804ccdb1-1": "Might that be one way to break free of excessive dependence on the advertising economy and rebuild local culture and the local economy?"
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "436a17180a9d9662-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Two ways of acquiring information",
+     "headers": [
+      "Aspect",
+      "Passive information gathering",
+      "Active information gathering"
+     ],
+     "rows": [
+      [
+       "Scope",
+       "Everyday surroundings and range of activity",
+       "The entire world"
+      ],
+      [
+       "Purpose",
+       "Recognizing changes in the environment",
+       "Pursuing interests and resolving questions"
+      ],
+      [
+       "Value",
+       "A connection to action",
+       "Deeper knowledge and understanding"
+      ],
+      [
+       "Suitable media",
+       "Local media and notifications",
+       "Search, AI and specialist media"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "aliases": {},
+ "fixed_terms": {},
+ "extract_ids": [
+  "67a10c5cd27ee5c7-1",
+  "48b82983bd35786c-1"
+ ],
+ "models": [
+  "gpt-6.3-astra",
+  "gpt-6.2-astra"
+ ],
+ "review_digest": "07e9a54006ea0647f22a52a8a97463e3a02045258856c9bffeefbd2b78b3669a",
+ "verified_pairs": "b546c1306786d1e2adb22eb75b751d0a2fced4ae65ecb4f3938f5928ede301f0",
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "staging_commit": "e2ce86fc0548e8f8bbe6e31e69ad4eedb112751d",
+ "digest": "1726e68cb8886f02430b4d9230661b0dcd0f60cf742983bf9113594590b1981f"
+}

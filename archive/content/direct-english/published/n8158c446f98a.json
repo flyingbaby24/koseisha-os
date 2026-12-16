@@ -1,0 +1,167 @@
+{
+ "id": "n8158c446f98a",
+ "source_hash": "cce3cb0f702a7f27c23de245f9296d84f1157908e702d542c265038bc6c294d1",
+ "recipe": "3b69d763065cdb0aa1dc62dc400d4cde810d127fd44f68ea510cc3088ae5f87b",
+ "genre": "philosophy",
+ "units": {
+  "fc6070d54c4630f1-1": "Information Metabo",
+  "fcd20b7a62d573a9-1": "⟦0⟧— The Internet Has Become a Feeding Machine⟦1⟧",
+  "e89642840e410e3d-1": "In a society where information has grown abundant, has human thought grown richer?",
+  "14ecad9b3f3bc0e7-1": "Every day, we encounter vast amounts of information, read the news, watch videos, and look over other people's opinions.",
+  "1530d02c7d05d967-1": "Yet when asked what we wanted to know, what we discovered, or what we thought about, we find, to our surprise, that nothing remains.",
+  "c325216a227a9516-1": "We are taking in information.",
+  "39dcfba0a6f980d7-1": "But are we metabolizing it?",
+  "4fe42a27782bf659-1": "I would like to call this condition ⟦0⟧information metabo⟦1⟧.",
+  "d335c190b383fac0-1": "■ Recommendations Were a Gateway to Exploration",
+  "bfa7430b388a456e-1": "Originally, recommendations provided a starting point for exploration.",
+  "17fae2c507026a9d-1": "Someone recommends a record to you at a record store.",
+  "8f271408c478517b-1": "From there, you look up the musicians, explore the record label's releases, and encounter genres you never knew existed.",
+  "f07d873d6d05bbef-1": "The recommended work is not where exploration ends. It is where a new exploration begins.",
+  "33d09225fcc1493b-1": "Recommendations served to support users' own initiatives.",
+  "7e441e8c3388ecad-1": "On today's ⟦0⟧ platforms, however, the first piece of information you encounter is recommended to you, as is the next, and the one after that.",
+  "5d007561eac0ceb3-1": "Instead of setting exploration in motion, recommendations bring it to a close.",
+  "c10e0b569e3610df-1": "This is no longer a matter of making recommendations.",
+  "c27fc28ffc006383-1": "It is feeding.",
+  "bc81050105f6b3b4-1": "■ A Feeding Machine Called ⟦0⟧",
+  "281f098673a3a854-1": "Some time ago, I wrote a song called ⟦0⟧⟦1⟧⟦2⟧.",
+  "0721e092355f24d5-1": "In it, I portrayed people who go on passively consuming information.",
+  "61519353a27148a6-1": "⟦0⟧ hunger, no question, no taste to define",
+  "c61b896114b399ab-1": "No hunger, no questions, no defining one's own tastes.",
+  "23400ce06fecadd1-1": "We do not seek information because a desire has arisen. Instead, the information we are supplied with shapes our desires.",
+  "021de2a411ace954-1": "Before we even consider what we want to know, we are given something.",
+  "165c2ce705a10551-1": "We take it in, react to it, and are given the next piece of information based on that reaction.",
+  "a8f68553a1956222-1": "It is less a ⟦0⟧ than a ⟦1⟧.",
+  "b5f2133a11286e27-1": "What is more, this feeding machine optimizes consumption behavior, not the nutritional status of those it feeds.",
+  "3930640304ebda8b-1": "■ Information Metabolic Syndrome",
+  "976da86084e89c9e-1": "When we compare eating with information intake, today's information environment becomes truly intriguing.",
+  "14d1f930852da26f-1": "Even when we take in vast amounts of information, our thinking does not necessarily grow richer.",
+  "ae738b67759c980a-1": "On the contrary, increasing our intake can even cost us the time to scrutinize information and the opportunity to think for ourselves.",
+  "6f7c9f98571208d3-1": "Information overload and information malnutrition can coexist.",
+  "5e310db31a46bca0-1": "We are full, yet undernourished.",
+  "9888e0448d887b10-1": "This is information metabo.",
+  "45a4ebcc2f10fc41-1": "Of course, this is not a medical diagnosis. It is a metaphor for thinking about the relationship between information intake and independent thought.",
+  "1f5d77cab2baf844-1": "■ The Companies Doing the Feeding Call Intake Success",
+  "49208f7f533faf2b-1": "The issue here is the criteria used to evaluate the feeding machine.",
+  "603d5ab14d33a0ed-1": "Time spent, play counts, click-through rates, response rates, retention rates.",
+  "59f860978bd563f2-1": "These can serve as measures of how much information has been consumed.",
+  "a5b5586d52a5680a-1": "But they do not directly measure what the people who consumed it understood, what questions they came away with, or how their values changed.",
+  "cf100d5ce47d6588-1": "In terms of eating, it is like measuring how much people ate and how long they kept eating, then calling that an improvement in their health.",
+  "0de1060d300afae4-1": "Moreover, for businesses that generate revenue from advertising or time spent on their services, it is not necessarily desirable for users to get the information they need and leave the service satisfied.",
+  "bc8ac0c1f84f2c2c-1": "Bringing a user's information intake to an appropriate conclusion conflicts with the commercial success of the feeding machine.",
+  "e7952442ede859ec-1": "The progression of information metabo is thus counted as an improvement in engagement.",
+  "b97ea73eb588d1ad-1": "■ The Strange Notion of Information Freshness",
+  "ca94d475525ee31d-1": "A feeding machine requires a continuous supply.",
+  "ad1a94f99e247346-1": "And so the notion of freshness is extended even to creative works.",
+  "f87917a686c874e8-1": "A song released yesterday is new, and a song from ten years ago is old.",
+  "1ab4ae78a78874ac-1": "But for someone who heard that ten-year-old song for the first time today, isn't it new music?",
+  "2aa2e3c0d582b70e-1": "Creative works are not perishable foods.",
+  "8c902788dfa039ee-1": "The date and time of release are part of a work's history, not an expiration date on its value.",
+  "952329a5b7159ae3-1": "Nevertheless, creators are expected to keep supplying new works, and audiences consume the new information supplied to them in rapid succession.",
+  "446a3c8e3b3c776f-1": "The creative works themselves are not deteriorating.",
+  "aa2fc9e40b2fc187-1": "The feeding machine is taking older works off the list of things it supplies.",
+  "1eeede408c79f5db-1": "■ Whose Problem Is Discretionary Time?",
+  "e59a5f9226b1abf5-1": "Whenever the supply of information and creative works increases, someone invariably raises the issue of discretionary time.",
+  "4d3057f7ffe5b995-1": "There is a limit to how much time people can spend.",
+  "7edc1216ef37e53c-1": "So, the argument goes, we need to restrict the supply.",
+  "96b32ca06d5227e8-1": "But why must people be made to consume every piece of information in existence right now?",
+  "69e3102eb10854ac-1": "Just because a library's collection grows does not mean its patrons have to read every book.",
+  "72fc4ee450b16bd5-1": "There is nothing wrong with information that will be needed ten years from now having been in storage for the past ten years.",
+  "706b49d89815a5fb-1": "It is the businesses that turn current consumption into revenue that need to compete for people's discretionary time.",
+  "06b32067ac71646a-1": "Information itself is under no such constraint.",
+  "d2a92378854aefc6-1": "Aren't the limits of the feeding machine's processing capacity being recast as a problem for information providers?",
+  "261753b94699ea94-1": "■ Social Infrastructure That Promotes Information Metabo",
+  "95e8c72532d1c290-1": "Using a feeding machine for entertainment is a matter of personal choice.",
+  "a97a18b8aeb1b606-1": "But things change when we treat that machine as the infrastructure through which information circulates in society.",
+  "dd40134e3d55cbb6-1": "People come to see the selected information as though it were all the information circulating in society.",
+  "9f9da51e099d2770-1": "Recommended works are spoken of as though they represented the whole of culture.",
+  "b3f28c5e6f9e6fbd-1": "Information that is not presented is treated as though it did not exist.",
+  "2a418595c1c8067a-1": "And we mistake the biases shaped by the feeding machine for trends in society itself.",
+  "20109b61dbacb9a8-1": "Information metabo ceases to be merely a matter of individual information consumption habits.",
+  "5ea3f4e3c07cef5d-1": "It becomes a problem in which society’s collective perceptions depend on what the feeding machine supplies.",
+  "77898e2f4177bbec-1": "■ The Act of Seeking Information for Yourself",
+  "e278801dfc8177f1-1": "This is not a problem we can solve simply by reducing our information intake.",
+  "fc8531bd9d68b9f8-1": "What matters is not how much we take in but how we relate to information.",
+  "c69e1ee4e215d00e-1": "Having questions.",
+  "9bf8cb6941cd6465-1": "Searching on your own.",
+  "42d8d06d83bfab55-1": "Comparing different pieces of information.",
+  "59bcc0574c3521d3-1": "Encountering even things you cannot understand.",
+  "23b1f5f70935fdfe-1": "Drawing new questions from the information you have taken in.",
+  "1d7162aa96193112-1": "Acquiring information and metabolizing it are different things.",
+  "fe5e2833b0fe0a2e-1": "One advantage of personal websites and independent archives is that they have no need to make people consume information immediately.",
+  "224ff7d5ffb93068-1": "The information is there, and people or ⟦0⟧ can retrieve it when they need it.",
+  "d3b5ace715bc0f62-1": "They keep information available for exploration rather than steering consumption through recommendations.",
+  "b8713684d487e7a3-1": "That alone makes for a very different approach to designing how information circulates.",
+  "0965c402ff72f420-1": "■ ⟦0⟧",
+  "550c3919c6d2cbdf-1": "⟦0⟧⟦1⟧⟦2⟧ closes with these lines.",
+  "a2c03b3817713791-1": "⟦0⟧? no one checks the data.",
+  "ad15a33c42affbf8-1": "⟦0⟧ full—the age of ⟦1⟧.",
+  "b85f3e3b23e8a157-1": "Did we get any nourishment?",
+  "fc05927bb947fe8f-1": "No one checks the data.",
+  "bf2ad50773357d2d-1": "Information is overflowing.",
+  "c5a3c1e62810ea81-1": "Our intake is increasing, too.",
+  "4fd088ebb2c8a278-1": "Yet the question of whether this has enriched human thought has been left behind.",
+  "1ddf43027be715f5-1": "The internet, which developed to overcome a shortage of information, has turned into a machine that encourages overconsumption of information and an unbalanced information diet.",
+  "dcf2baa7f011ed22-1": "And the companies doing the feeding speak about the value and quality of information and instruct creators on how to supply it.",
+  "a345cabb5e06d16a-1": "The very machine that promotes information metabo is even dispensing nutritional advice.",
+  "0911951bbe640c61-1": "Might it be time to step away from the feeding machine and choose our own meals?",
+  "88ceaa6a7fee1ca3-1": "⟦0⟧Continuing to eat information is one thing. Having our thinking grow richer is another.⟦1⟧"
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "976da86084e89c9e-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Diet and information intake",
+     "headers": [
+      "Physical problem",
+      "Problem in the information environment"
+     ],
+     "rows": [
+      [
+       "Overeating",
+       "Consuming vast amounts of information without purpose"
+      ],
+      [
+       "An unbalanced diet",
+       "Repeatedly consuming the same values and ideas"
+      ],
+      [
+       "Malnutrition",
+       "Insufficient exposure to unfamiliar knowledge and forms of expression"
+      ],
+      [
+       "Indigestion",
+       "Spreading information without understanding it"
+      ],
+      [
+       "Lack of exercise",
+       "Less self-directed exploration and thought"
+      ],
+      [
+       "A dulled sense of taste",
+       "Dependence on increasingly strong stimuli"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "aliases": {},
+ "fixed_terms": {},
+ "extract_ids": [
+  "20109b61dbacb9a8-1",
+  "fc8531bd9d68b9f8-1"
+ ],
+ "models": [
+  "gpt-6.3-astra",
+  "gpt-6.2-astra"
+ ],
+ "review_digest": "ba48310794598edd938d3fa8e475ac9a55bdc80dc102eb9480c82248f2b6df2b",
+ "verified_pairs": "f32df1433e3171fe15742c372dab8c0ca2f9230c8d761b448e35db5f5b51f0ae",
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "staging_commit": "e2ce86fc0548e8f8bbe6e31e69ad4eedb112751d",
+ "digest": "3d5343b3537a6a9c1bd53149cb5b9514ac31aeab554b27d2125f60c1f97168d0"
+}

@@ -1,0 +1,72 @@
+{
+ "id": "nabe5ade7ffdd",
+ "source_hash": "fe9ddb083b93f0816d4abd6877f38aed904ce2aa0ff735e71ef820ea722df767",
+ "recipe": "565e9f2ad52725032e3b4508ad8ab42770e90ec05fc223f5b996028667b3d3e7",
+ "genre": "philosophy",
+ "units": {
+  "3edf242cd2d21ed2-1": "Peaches Are Yummy",
+  "edef0c40075b0452-1": "This ⟦0⟧ takes **⟦1⟧⟦2⟧A Theory of Philosophy-Driven ⟦3⟧s⟦4⟧⟦5⟧**",
+  "950fb206ad4ce42d-1": "and recasts it as an “allegorical fairy tale of ideas” that even children can understand.",
+  "152450d7801e3675-1": "Peaches symbolize relationships, kindness, and the circulation of rewards,",
+  "5c0732a27c28b8ca-1": "and the story depicts the “structure of sharing” that emerges after we bring our questions together.",
+  "20a0087889134262-1": "This is more than just a fairy tale. It is ⟦0⟧a sketch of a structure for reweaving the world through co-creation⟦1⟧.",
+  "1a4dd753cde55ce6-1": "So let's make them together and share them",
+  "7cabb08ef40e69b2-1": "When everyone took a bite of an apple",
+  "76411d1a5229a885-1": "—Why is that? How come? What is there to be thankful for?—",
+  "efd71a81622230d0-1": "and those questions began to go through their minds,",
+  "7c60fea02a5558a6-1": "before anyone knew it,",
+  "061e293bd7d201c2-1": "peaches began to grow beside everyone.",
+  "a9fc4f122549da01-1": "Peaches are yummy even when you eat them all by yourself, but",
+  "e4398e84539f00ab-1": "when we all share a bite together,",
+  "0d6be20117787767-1": "they taste like the cheeks of cheeks.",
+  "e6b0346f3981e2fa-1": "So when the peaches grow,",
+  "31a20255f26dfcf8-1": "people call out, ⟦0⟧Let's all eat them together!⟦1⟧",
+  "14d789e907fb585d-1": "and little by little, there are more and more people like that.",
+  "a29ca0417cfcca12-1": "Taking a bite of an apple every day",
+  "a43147574bc78117-1": "⟦0⟧Would you share that apple of yours with me?⟦1⟧",
+  "9b7ed8fddba3249d-1": "the children who called out those words",
+  "3a7fe1179bee6068-1": "the grown-ups who took those words to heart",
+  "280b6ff8e4b622cb-1": "those little arrangements and acts of kindness",
+  "fcc3520c01859007-1": "sprout and grow into peaches",
+  "09444252813bcee9-1": "The picture of a world like that",
+  "5aa2911dc9c9d452-1": "will someday, like the taste of peaches,",
+  "51efc126403d1201-1": "spread across everyone's tongue",
+  "90ab56e944d7d694-1": "To start with, even just a little is fine",
+  "5ba71a333dbe80ae-1": "stop letting ⟦0⟧eating⟦1⟧ fall by the wayside",
+  "1b07ab5f10b1b006-1": "give up ⟦0⟧I'll give you some if you give me some⟦1⟧",
+  "7c4421a6ddf6c902-1": "⟦0⟧When it grows, I'll share it⟦1⟧",
+  "eaa6e3e7782d1c35-1": "That kind of kindness",
+  "286801873a9eed49-1": "will gradually make this world taste like peaches",
+  "cdad9303d71e0ed4-1": "✅ A final little recap",
+  "004ff9c17cea602e-1": "⟦0⟧If you want peaches even yummier than apples,",
+  "649bababb317d6ce-1": "let's take a bite of an apple, make peaches together, and share them with each other.⟦0⟧",
+  "37c9faf6b13382ce-1": "⟦0⟧Because those peaches are sure to taste like kindness.⟦1⟧"
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "e4398e84539f00ab-1",
+   "text": "The unusual word くばりついて seems to echo both sharing something out and biting into it. “Share a bite” is one possible reading."
+  },
+  {
+   "id": "5ba71a333dbe80ae-1",
+   "text": "The Japanese uses すたる, usually “to fall out of use,” in an unusual construction here. The English follows that sense, though the intended wording is uncertain."
+  }
+ ],
+ "aliases": {},
+ "fixed_terms": {},
+ "extract_ids": [
+  "0d6be20117787767-1",
+  "14d789e907fb585d-1"
+ ],
+ "models": [
+  "gpt-6.3-astra",
+  "gpt-6.2-astra"
+ ],
+ "review_digest": "3b29510f69c8cf772da35915c377e6732a30a8db4cd8b487e119a166a57ee5ed",
+ "verified_pairs": "17243584d672ffec650c549cc0c87c4565f6125891f6f0b3559ec2a308859db9",
+ "previous_receipt": null,
+ "previous_abstract_receipt": null,
+ "staging_commit": "e2ce86fc0548e8f8bbe6e31e69ad4eedb112751d",
+ "digest": "0883f668c75187a3c0ebef7f45ac4375d6960325bc2dc206f0b56b534e041a12"
+}

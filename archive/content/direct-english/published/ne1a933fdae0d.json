@@ -1,0 +1,548 @@
+{
+ "id": "ne1a933fdae0d",
+ "source_hash": "55484273a139fad19dfdf8fdfe1a601de991d4faea7955470f2c98cda9f5d9e5",
+ "recipe": "8e59834746353398a87258a1401517dfd8cf1047261bb0ea05523c8c48e667ed",
+ "genre": "criticism",
+ "units": {
+  "a55b3974b2cba6e1-1": "The Crawler Economy ",
+  "ed580f60187a4723-1": "— The Shift from an Advertising Economy to an Information Asset Economy",
+  "3d39ad0af2672f3b-1": "Introduction",
+  "0aec882850309bbf-1": "Economic activity on the internet has long been built around human attention.",
+  "67ce3b634b360ef0-1": "Play counts, page views, follower counts, time spent, engagement.",
+  "d9d95342adbe9dd7-1": "These metrics are used to assess the value of information, and advertising expenditure and capital are allocated on the basis of that assessment.",
+  "6113cbf68b0160e6-1": "With the spread of generative ⟦0⟧, however, humans are no longer the only ones acquiring information.",
+  "47e624163c44d003-1": "⟦0⟧ and crawlers collect information, organize it, make connections between items, and refer to it as needed.",
+  "ec18c6a559947cec-1": "Even information that humans have not viewed directly can be used by machines.",
+  "41ecbbf5adda8d92-1": "This change is more than simply an evolution in the means of acquiring information.",
+  "bbf04cb72e33a12a-1": "⟦0⟧It means that both who discovers the value of information and the basis on which capital is allocated may change.⟦1⟧",
+  "6577e89689d36dc5-1": "In this article, I define the ⟦0⟧⟦1⟧⟦2⟧ as an economic structure in which the discovery, acquisition, consultation, and use of information by machines set in motion a process through which capital flows back to the creators of information assets.",
+  "8eca4869813bf1a7-1": "⟦0⟧. How the Advertising Economy Has Shaped the Assessment of Value",
+  "7732490d6f7f0199-1": "In today's advertising economy, the value of information itself is conflated with the recognition it has gained.",
+  "72e2fd73a6813492-1": "Creating an outstanding work and making a large number of people aware of it are inherently different abilities.",
+  "93781fc15f5c74d7-1": "In the advertising economy, however, it is the latter that determines economic success.",
+  "5f178d887aaa9872-1": "It is not enough for creators simply to create works. They must also invest time and capital in promotion, interaction with others, community building, attracting followers, and other activities.",
+  "74b4cb1d1a8f2b6d-1": "The result is a structure with the following characteristics.",
+  "d4a4b1248b3def7a-1": "The ability to gain recognition is valued more highly than the ability to create.",
+  "6bef3d41b249d181-1": "Existing popularity and authority generate new opportunities for exposure.",
+  "5229c510452addb9-1": "Advertising expenditure becomes necessary to secure opportunities for exposure.",
+  "f3a2d5e6b9b89e0c-1": "Adapting to established models of success becomes more rational than pursuing originality.",
+  "bbb6e324a9140867-1": "More capital is concentrated in the hands of those who circulate value than in the hands of those who create it.",
+  "95109166bbb3718d-1": "Advertising does, of course, serve to help people discover unfamiliar products and works.",
+  "9ac42f4ca2949cb4-1": "However, if investment in advertising is skewed toward competition to capture existing demand, the amount of knowledge and the number of works available to society as a whole will not necessarily increase.",
+  "c9c991600cabbd74-1": "⟦0⟧Capital is consumed in the competition to make people aware of value rather than in the creation of value.⟦1⟧",
+  "0676d862650fb096-1": "⟦0⟧. The Limits of Human Discovery of Value",
+  "c57df3ca8697f6d9-1": "Human judgments of value depend on a variety of external indicators.",
+  "b8c16a18b7c62d20-1": "For music, the indicators are play counts. For research, they are institutional affiliation and peer review history. For products, they are brands and reviews, and for creators, follower counts.",
+  "e75ed1874a3a1fe2-1": "While these indicators provide information that aids judgments of value, they can also serve as a substitute for assessing the information itself.",
+  "668dc5a0ede426cd-1": "Given the vast amount of information in modern society, it is unrealistic for humans to examine every piece of information directly and judge its value.",
+  "58e782b2db1ac3bd-1": "It therefore becomes rational to choose what has already been evaluated.",
+  "132f7943385322dd-1": "New value, however, does not necessarily emerge from within existing systems of evaluation.",
+  "27cbc681973bbf1f-1": "Knowledge that is still unknown, forms of expression that do not fit existing categories, technologies with no precedent for commercial success.",
+  "d88d171737e80565-1": "For humans to find value in such information on their own initiative and invest capital in it entails substantial search costs and uncertainty.",
+  "4c847535f510f145-1": "The problem is less that humans have lost their abilities than that human-centered mechanisms for discovering value can no longer keep pace with the growing volume of information.",
+  "9eee1c6551bc7014-1": "⟦0⟧. The Emergence of Machine Demand for Information",
+  "c8bcc668895b0607-1": "The advent of ⟦0⟧ and crawlers is giving rise to a form of demand for information distinct from the demand for human attention.",
+  "01c21773309d58a1-1": "Crawlers discover and retrieve publicly available information.",
+  "63cb628854f29179-1": "The information retrieved may be used to build search indexes, develop systems of knowledge, generate answers, conduct research, support learning, and more.",
+  "75585418470a9b83-1": "Here, the creator of the information need not be well known.",
+  "c425a5c345f5b1b2-1": "If a particular piece of information is needed to solve a specific problem and existing information cannot serve as a substitute, it becomes rational for a machine to use that information.",
+  "6318ce78c072e087-1": "This demand differs from the demand for recognition by people.",
+  "db3a3cbe98d912c3-1": "Of course, today's crawlers and ⟦0⟧ do not select information solely on the basis of originality and usefulness.",
+  "f3ba2a77c9e1ca1e-1": "They are also influenced by established authority, search rankings, backlinks, the reliability of sources, and other factors.",
+  "5241e442c934483d-1": "However, when machines use information, there is room to introduce evaluation criteria other than popularity.",
+  "608f03a73d0c71b5-1": "⟦0⟧The fact that information is not widely known among humans does not mean there is no demand for it as information.⟦1⟧",
+  "90859e3ca2fe3b08-1": "⟦0⟧. A World Where the Homogenization of Information Becomes an Economic Loss",
+  "db6579f7724d5251-1": "In the advertising economy, it makes economic sense to imitate information and forms of expression that have proved successful.",
+  "9c2b6e167d8e5bb3-1": "This is because adopting an already popular format and bringing it to a different audience can generate new revenue.",
+  "9cca87814cf0d81f-1": "Even if there are vast numbers of similar songs, videos, articles, and products, each can be economically viable if it captures the attention of different people.",
+  "0559b151c27be83f-1": "From the standpoint of the information ⟦0⟧ can supply, however, the marginal utility of acquiring additional information substantially identical to what it has already acquired is small.",
+  "9dcd67ff693623c3-1": "If only similar information accumulates, the range of questions that can be answered will not expand sufficiently.",
+  "7050d58ebe6080fc-1": "An ⟦0⟧ that gives only similar answers to different questions will become unable to meet the diverse needs of its users.",
+  "e28edebf704663f0-1": "For users engaged in research, creative work, development, or problem-solving in particular, the repetition of known information is unlikely to create new value.",
+  "d869e5b054ebbd73-1": "For the ⟦0⟧ industry to develop, it will need both the collection of existing information and the continuous creation of information.",
+  "9db8890953c32794-1": "New research findings",
+  "10dd80c50ff4ac2c-1": "Original technical implementations",
+  "ee87d9dc9881ffdf-1": "Knowledge that cuts across different fields",
+  "f1ad3d220e8924d9-1": "New forms of artistic expression",
+  "78cef771a5a293b5-1": "Information specific to particular regions and cultures",
+  "ea699de1e2009d95-1": "Ideas that reconfigure existing concepts",
+  "55cacdcc04a76c96-1": "These can become resources that expand the capacity of ⟦0⟧ to supply information.",
+  "1375504f8f212c78-1": "There is, however, value in having multiple independent sources corroborate the same fact. The problem is not agreement between sources in itself, but repetition that adds no new information and does nothing to improve verifiability.",
+  "d6fc66d3a84ec48b-1": "⟦0⟧From an economy that protects diversity to an economy that needs diversity.⟦1⟧",
+  "b51163ed0dab059f-1": "Maintaining cultural diversity may become an economic imperative for sustaining industrial competitiveness rather than an ethical imperative.",
+  "446db554453b8004-1": "⟦0⟧. Originality and the Potential for Connections to Systems of Knowledge",
+  "40205aabf0d98546-1": "Even if originality has economic value, simply generating vast quantities of outlandish information will not suffice.",
+  "12e252f47c892627-1": "For information to be used, it must connect to some need or to an existing system of knowledge.",
+  "fdc996dbae6d60f6-1": "Originality and usefulness are distinct concepts.",
+  "a86a4026cc1cfc33-1": "Usefulness and accuracy are also distinct.",
+  "ba590036ee769903-1": "For information to acquire value as an asset, originality, relevance, reliability, the potential for connections, and other factors must be assessed together.",
+  "d850986505f2a1c2-1": "This is where the systematic organization of information becomes important.",
+  "a82a72f781e2df6a-1": "This involves not only accumulating individual articles but also organizing the relationships between them, linking concepts, and making the articles available for reference across different fields.",
+  "84c1f735a67f75c0-1": "Connections between pieces of information create new value that did not exist in any individual piece.",
+  "1a6f72eb33bd702f-1": "⟦0⟧The value of information assets can increase through both the volume of information held and the structure of the connections between pieces of information.⟦1⟧",
+  "4ccada7f7b16d4f8-1": "⟦0⟧. From Crawling to the Valuation of Information Assets",
+  "64c7da4de8649a70-1": "In the crawler economy, there are problems with using the raw number of crawls as an indicator of value.",
+  "1aefd1e1cbf2896d-1": "Crawlers also retrieve information in order to assess its value.",
+  "597dc62e4f50ebef-1": "Even duplicate information or information of limited value may be retrieved.",
+  "81bc3683acf29454-1": "The mere fact that information has been crawled should therefore not be treated as proof of its economic value.",
+  "c7c2760bb9100acc-1": "There are multiple stages in the use of information.",
+  "59670fd259f47d17-1": "What matters in the crawler economy is not just the number of accesses at stage ⟦0⟧, but also the subsequent adoption and use of the information.",
+  "925d08cc14b70983-1": "For what purpose was the information used?",
+  "3529538d2485f742-1": "How consistently is it being consulted over time?",
+  "a571e43b0e6d5481-1": "Can existing information serve as a substitute?",
+  "c68a1e6e5f17cd12-1": "Making such information observable may make it possible to measure machine demand for information assets.",
+  "89f9a78c8777d698-1": "This differs from conventional web analytics.",
+  "6cc2e310944fab4f-1": "If web analytics is a mechanism for measuring human awareness and behavior, the crawler economy will need a mechanism for measuring demand for the use of information itself.",
+  "676348e159edc672-1": "⟦0⟧. The Shift from Advertising Expenditure to Investment in Creation",
+  "7fcec6047310778f-1": "Today, many companies spend money on advertising to raise awareness of their products and services.",
+  "211d553ce1a5ab50-1": "If advertising can increase sales, it is a rational expenditure for a company.",
+  "eca51fee454d0746-1": "However, spending on advertising does not necessarily coincide with the formation of assets available to society as a whole.",
+  "b2dd296c20a72af6-1": "What, then, would happen if the capital previously spent on advertising were invested directly in those who produce knowledge, works, technologies, and the like?",
+  "4b467cd36883e8b2-1": "The information assets created with that funding would be used on an ongoing basis, and a share of the revenue generated by their use would flow back to the providers of capital as well.",
+  "2f972259d69340a2-1": "If such a mechanism were viable, providers of capital would have an economic incentive to shift from advertising expenditure to investment in creation.",
+  "6c4b082f2e48192d-1": "Similar cycles of capital already exist in conventional film production, publishing, investment in master recordings, research and development, and other fields.",
+  "b4434c1691187062-1": "In the crawler economy, it is conceivable that such mechanisms could be extended to knowledge and creative works held by individuals.",
+  "6deb467e34125369-1": "There is no need to treat the provision of capital to creators as charity.",
+  "3932693d0ff5646c-1": "⟦0⟧The idea is to establish capital investment in the capacity to create as an economic activity in its own right.⟦1⟧",
+  "9064b8d7671b0e1f-1": "⟦0⟧. The Circulation of Capital in the Crawler Economy",
+  "7f8ebbe1db2dd915-1": "The crawler economy consists of the following cycle.",
+  "2f43e668131663ea-1": "Companies and providers of capital fund creators.",
+  "e3bd063f063617f6-1": "Creators develop original knowledge, works, and technologies.",
+  "954da21066ce9a30-1": "The resulting information is published and accumulated.",
+  "63c00b2f908159a7-1": "Crawlers discover and retrieve the information.",
+  "c0e22bfe4794b378-1": "⟦0⟧ and other users of information adopt and consult it.",
+  "44360287244559dc-1": "The use of information generates economic value.",
+  "6b9e539feaff82ff-1": "Revenue flows back to creators and providers of capital.",
+  "4bea0f537c44df0c-1": "The capital that flows back is invested in the next round of creation.",
+  "c5d28e210337da4b-1": "In the advertising economy, capital circulates to secure opportunities for exposure.",
+  "8035358597add8f3-1": "In the crawler economy, capital circulates to create new information assets.",
+  "c6cf7c74cba2ec85-1": "The difference is substantial.",
+  "d991aa352e3bcc74-1": "This is because the competition shifts from capturing existing demand to increasing the information resources available to society as a whole.",
+  "a814b2c5f7a45ed1-1": "Of course, not every investment in creation will turn a profit.",
+  "39f7df921f8a9f09-1": "If the information goes unused, investors will also incur losses.",
+  "8008e48c43aea548-1": "It will also be necessary to structure contracts governing revenue-sharing rights and comply with financial regulations.",
+  "89814c21cbc9c941-1": "Even so, it may be possible to align the interests of providers of capital and creators around the common goal of creating new information assets.",
+  "85385b02a27708ce-1": "⟦0⟧. Breaking Free of Swipe Costs",
+  "20d4ea0fab537b4f-1": "In a feed-based advertising economy, the time people have at their disposal sets the upper limit on how much information can circulate.",
+  "cb0b2750d058df05-1": "Users examine the information that comes through their feeds one item at a time and discard what they do not need.",
+  "55d8c9236a0f4124-1": "In a separate article, I defined the burden this activity imposes in terms of time and cognitive effort as ⟦0⟧⟦1⟧⟦2⟧.",
+  "b7017f2aa61ed719-1": "It is a fact that the time people have at their disposal is finite.",
+  "ae9d116f4fdf81df-1": "How much time they spend filtering information, however, varies with the design of the medium.",
+  "e3a8615d1b51eb94-1": "There is a difference of ⟦2⟧ minutes between spending ⟦0⟧ minutes swiping repeatedly to find the desired information and finding equivalent information through a ⟦1⟧-minute search.",
+  "51187e784d5d2f2a-1": "In the advertising economy, even that time spent searching offers opportunities to display advertisements.",
+  "3c67d99bda94e167-1": "In the crawler economy, on the other hand, making information retrieval more efficient can itself constitute the value of a service.",
+  "98aa9e8c0c4ed089-1": "Humans do not need to examine every piece of information.",
+  "a014be1ec9f2969a-1": "Machines collect vast amounts of information and retrieve what is needed in response to human requests.",
+  "4bbdcc98ddf442e7-1": "The burden of filtering information thus shifts from people's time to machines' computing resources.",
+  "5296ae13e97f12e2-1": "Computing resources are also subject to constraints such as electricity, communications, and storage capacity, but unlike the time people have at their disposal, they can be expanded to some extent through parallelization and technological improvements.",
+  "f9a6c45adef2b12b-1": "⟦0⟧Whereas the advertising economy profits by consuming people's time, the crawler economy can create value by saving people time.⟦1⟧",
+  "bc445fa034ba87b8-1": "⟦0⟧. Personal Websites and the Formation of Information Assets",
+  "69e6943a5267cb47-1": "The availability of independent publishing infrastructure is important in building information assets.",
+  "c19f38c35e28d2ee-1": "There is a difference between publishing information on ⟦0⟧ or existing posting platforms and building up a body of information on infrastructure one manages oneself.",
+  "aee67bfb54bd42a6-1": "I myself have reorganized the ⟦0⟧ articles I have published on note into a bilingual Japanese and English ⟦1⟧ and have systematically organized ⟦2⟧ songs into a ⟦3⟧.",
+  "4d1d60d6db495b43-1": "Most of this information had already existed on other platforms.",
+  "35f8f527350d263e-1": "However, rebuilding it as an independent information infrastructure changes the structure of the information, the paths through which it is discovered, the conditions under which it can be retrieved, and the extent to which access can be observed.",
+  "79469217de88c032-1": "In fact, since the information infrastructure was put in place, access from overseas and access to a wide range of articles have been observed.",
+  "238b5c3a62f89d06-1": "At this stage, I still cannot fully distinguish access by external crawlers from access generated by my company’s own development and testing processes.",
+  "0f0a32279fedbec5-1": "This observation alone therefore cannot serve as evidence that a crawler economy has taken shape.",
+  "afbbc2c18610069e-1": "What matters, however, is that even when the information itself remains the same, changes in how it is structured for publication alter the possibilities for connecting to it.",
+  "7422d998fa2cf17d-1": "Building information assets involves more than simply holding information.",
+  "d2ea312545788a37-1": "⟦0⟧It means creating conditions in which information can be discovered, retrieved, and linked, and its attribution can be verified.⟦1⟧",
+  "4ff815704f70ce28-1": "⟦0⟧. Attribution and Automated Licensing",
+  "d0ca2928959acc22-1": "For a crawler economy to take shape, acquiring and using information alone is not enough. A mechanism for returning capital is also needed.",
+  "f1da9bc65786ec40-1": "Even when information is used, an economic cycle is unlikely to emerge if it is impossible to determine who created the information, what terms govern its use, and who should receive a share of the revenue.",
+  "50992cb4c8e9f510-1": "The following kinds of infrastructure are needed.",
+  "3d4f49ddd27f2148-1": "Identification of information assets",
+  "a2a2aa8fdb4fe9d1-1": "Verification of attribution to creators and rights holders",
+  "bc3bd0915482b396-1": "Making terms of use machine-readable",
+  "7b243b6242491cb2-1": "Recording actual acquisition and use of information",
+  "5de214e57854cbc6-1": "Automated license processing",
+  "dcdc77cc8a0e02d6-1": "Distribution of revenue to providers of capital",
+  "ff8305d6123d7057-1": "Accounting for distributed capital",
+  "bcf2884a2bc0330d-1": "However, the mere fact that information has been acquired does not automatically give rise to copyright royalties or an obligation to pay.",
+  "0237fa3706bf6f22-1": "A distinction must be drawn between the use of information permitted by law and its use under a paid contract.",
+  "b66c3525c256095c-1": "The crawler economy is not a proposal to make payment compulsory for all acquisition of information.",
+  "b05a49974a6f7313-1": "It is a proposal to preserve the free circulation of publicly available information while developing areas in which compensation can be arranged, such as paid data provision, contracts for ongoing updates, commercial licenses, and information supply agreements.",
+  "6efaf1dff27d3ec5-1": "The rights management and automated licensing infrastructure being developed as part of ⟦0⟧ can also be seen as one of the mechanisms supporting such an economic ecosystem.",
+  "b7671522d68146aa-1": "⟦0⟧. Avoiding the Creation of New Gatekeepers",
+  "e2c69c631759e0b6-1": "The crawler economy has its own problems as well.",
+  "1bc61a27460a9cd0-1": "If particular ⟦0⟧ providers monopolize the acquisition, evaluation, and selection of information and the distribution of revenue, problems similar to those of the traditional platform economy will arise.",
+  "bfdc8d4aa72de0f9-1": "Simply replacing measures of popularity among humans with metrics machines use for evaluation will not solve the underlying problem.",
+  "9bd8eaff012efab4-1": "Moreover, if revenue is tied directly to the number of crawls or references, attempts to manipulate those metrics through mass generation or deceptive practices may also arise.",
+  "b01048a6d043f49c-1": "The crawler economy therefore requires design principles such as the following.",
+  "fce41a66615fc9a4-1": "The existence of multiple independent users of information",
+  "7136acd47f4d53ee-1": "Portability and interoperability of information assets",
+  "11c24be120620d33-1": "Transparency of evaluation metrics and terms of revenue distribution",
+  "626e0a756f998070-1": "Assessment of usage that does not rely on simple access counts",
+  "0b1a1728686665a9-1": "Identification of sources, rights arrangements, and terms of use",
+  "e1f0bd5d97d08265-1": "Discovery paths that also allow connections to information that has yet to be evaluated",
+  "6920992b324c6210-1": "Compatibility between the circulation of information in the public interest and commercial use",
+  "1b903fd9aa3c3064-1": "The purpose of the crawler economy is not to confer new authority on ⟦0⟧.",
+  "e37cfe8360095e47-1": "It is to establish multiple independent paths connecting the creators and users of information assets.",
+  "c02cdd06f29f68eb-1": "⟦0⟧Advertising must not give way to machines as the means of gatekeeping.⟦1⟧",
+  "5a30126b71572ebe-1": "⟦0⟧. Basic Principles of the Crawler Economy",
+  "0aea54f8b6880243-1": "To sum up the discussion so far, the following principles make up the crawler economy.",
+  "f6a2387c8fd9528e-1": "Together, these principles form one alternative model for addressing the structural problems of today's advertising economy.",
+  "a925244c0b476144-1": "⟦0⟧. From the Advertising Economy to the Crawler Economy",
+  "6a8760f67482c6e1-1": "The difference between the advertising economy and the crawler economy is more than a technological one.",
+  "f50a8ae1574e2403-1": "It is a difference in economic structure, in what capital seeks, what it is allocated to, and what it reproduces.",
+  "01b69bb123590aa7-1": "For a crawler economy to take shape, there is no need to reject the advertising economy outright.",
+  "ee7f559606d069d8-1": "Advertising has a function of its own.",
+  "934b7ce9915b6231-1": "However, if investing capital directly in creators offers better prospects for long-term returns than investing it in advertising, the allocation of capital may change.",
+  "d9a23ed8fbb35340-1": "For ⟦0⟧ providers in particular, the continual creation of new information is also a means of securing the resources needed to maintain and expand the capabilities of their services.",
+  "22f5bbe4cae97f85-1": "Channeling capital back to creators can make economic sense as reinvestment in sources of information supply, rather than as cultural preservation or charity.",
+  "15001e5c2afc19d7-1": "Conclusion",
+  "4295cab46d1e048c-1": "Until now, creators have received no economic recognition for creating value alone.",
+  "f89b2e81d38934ae-1": "They have had to explain that value, promote it, gain recognition, and establish their presence within existing systems of evaluation.",
+  "c9107b6b54c96d3d-1": "Now that humans are no longer the only users of information, however, this structure may change.",
+  "1244e70ddd5dc05a-1": "What machines need is not a creator's follower count.",
+  "c83834e41db5080f-1": "It is the availability of information they can use to meet requests that existing information alone cannot satisfy.",
+  "600e9a24a65b3dd5-1": "The homogenization of information leads to limits on the ability to answer, and the creation of new information pushes those limits outward.",
+  "ac3aa04de257cb55-1": "If so, there is an economic rationale for investing capital in those who produce new information to maintain productivity across the industry.",
+  "f43293dbb0364b08-1": "The crawler economy is not yet a fully developed market.",
+  "7aa77634df482a97-1": "Many mechanisms still need to be put in place, including those for observing information use, valuing assets, managing rights, contracting, and distributing revenue.",
+  "87ca9ead131557d2-1": "Its direction, however, is clearly different from that of the traditional advertising economy.",
+  "20f0fc193ae1c26a-1": "⟦0⟧The advertising economy monetizes the scarcity of attention.⟦1⟧",
+  "d6eaaf79719039f3-1": "⟦0⟧The crawler economy turns the uniqueness of information into an asset.⟦1⟧",
+  "dcb96e4f537845f7-1": "From an economy in which capital is spent to get value recognized to one in which capital flows back when that value is used.",
+  "56ddc74611e27490-1": "From an economy of competition for human time to one that saves human time.",
+  "4eff256947e2cfab-1": "And from allocating capital to compete for existing demand to allocating capital to create new value.",
+  "3994aad9de80ed17-1": "The crawler economy is both a transformation of how information circulates in the age of ⟦0⟧ and a redesign of how capital circulates."
+ },
+ "display": {},
+ "notes": [
+  {
+   "id": "6318ce78c072e087-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Human and machine demand",
+     "headers": [
+      "Aspect",
+      "Demand driven by human awareness",
+      "Machine demand for information"
+     ],
+     "rows": [
+      [
+       "Origin of demand",
+       "Interest, concern and awareness",
+       "Problem solving and information processing"
+      ],
+      [
+       "Discovery",
+       "Promotion, recommendations and interaction",
+       "Crawling, search and semantic relevance"
+      ],
+      [
+       "Metrics",
+       "Popularity, name recognition and responses",
+       "Relevance, usefulness and additional information value"
+      ],
+      [
+       "Capacity for use",
+       "Depends on people’s available time",
+       "Can expand with computing resources"
+      ],
+      [
+       "Niche information",
+       "Struggles to gain recognition",
+       "Valuable for specific requests"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "12e252f47c892627-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Additional value of information",
+     "headers": [
+      "Nature of the information",
+      "Additional value in use"
+     ],
+     "rows": [
+      [
+       "Simple repetition of existing information",
+       "Limited"
+      ],
+      [
+       "Original information without context",
+       "Difficult to establish a context for use"
+      ],
+      [
+       "Original information that connects to existing knowledge",
+       "Can support new inferences or answers"
+      ],
+      [
+       "A systematic collection of original information",
+       "Can be consulted across multiple contexts"
+      ],
+      [
+       "A continuously updated body of information",
+       "Can generate sustained demand for reference"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7c2760bb9100acc-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Stages of information use",
+     "headers": [
+      "Stage",
+      "Action",
+      "Economic significance"
+     ],
+     "rows": [
+      [
+       "1",
+       "Discover information",
+       "Identify it as a candidate for collection"
+      ],
+      [
+       "2",
+       "Acquire information",
+       "Check its contents"
+      ],
+      [
+       "3",
+       "Assess duplication and relevance",
+       "Evaluate its additional information value"
+      ],
+      [
+       "4",
+       "Incorporate it into an information system",
+       "Store it as a usable resource"
+      ],
+      [
+       "5",
+       "Use it for search, answers and inference",
+       "Specific demand for information"
+      ],
+      [
+       "6",
+       "Continue using it and retrieve updates",
+       "Sustained demand for information"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2f972259d69340a2-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Investment in advertising and creation",
+     "headers": [
+      "Aspect",
+      "Capital invested in advertising",
+      "Capital invested in creation"
+     ],
+     "rows": [
+      [
+       "Main objective",
+       "Build awareness and acquire customers",
+       "Create new assets"
+      ],
+      [
+       "Source of revenue",
+       "Sales of goods or services",
+       "Use and licensing of information assets"
+      ],
+      [
+       "Nature of the capital invested",
+       "Sales promotion expense",
+       "Investment in expected future earnings"
+      ],
+      [
+       "What remains in society",
+       "Awareness, a customer base and similar benefits",
+       "Knowledge, works and technology"
+      ],
+      [
+       "Effect on future creation",
+       "Indirect",
+       "Direct"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c19f38c35e28d2ee-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Publishing infrastructure",
+     "headers": [
+      "Aspect",
+      "Posting platform",
+      "Independent information infrastructure"
+     ],
+     "rows": [
+      [
+       "Publishing information",
+       "Depends on the operator’s specifications",
+       "Managed by the publisher"
+      ],
+      [
+       "Structuring content",
+       "Subject to constraints",
+       "Freely designed"
+      ],
+      [
+       "Linking items of information",
+       "Limited",
+       "Links can span the collection"
+      ],
+      [
+       "Crawling and retrieval conditions",
+       "Controlled by the operator",
+       "Set by the publisher"
+      ],
+      [
+       "Observing usage",
+       "Depends on the metrics provided",
+       "Can be measured independently"
+      ],
+      [
+       "Rights and terms of use",
+       "Subject to common terms",
+       "Can be set individually"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f50a8ae1574e2403-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Advertising and crawler economies",
+     "headers": [
+      "Criterion",
+      "Advertising economy",
+      "Crawler economy"
+     ],
+     "rows": [
+      [
+       "Main economic resource",
+       "Human attention",
+       "Information assets"
+      ],
+      [
+       "Discovery of value",
+       "Awareness, popularity and promotion",
+       "Relevance, originality and use"
+      ],
+      [
+       "What is scarce",
+       "Available time and opportunities for exposure",
+       "Information that is difficult to replace"
+      ],
+      [
+       "Where capital goes",
+       "Building awareness",
+       "Creating information"
+      ],
+      [
+       "Economics of imitation",
+       "Often viable",
+       "Limited additional value"
+      ],
+      [
+       "Place of diversity",
+       "A cultural value to preserve",
+       "A resource that sustains the supply of information"
+      ],
+      [
+       "Role of creators",
+       "Attract attention",
+       "Build information assets"
+      ],
+      [
+       "Role of media",
+       "Aggregate attention",
+       "Make access to information more efficient"
+      ],
+      [
+       "Circulation of capital",
+       "Reproduces competition for exposure",
+       "Creates new information assets"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0aea54f8b6880243-1",
+   "text": "English translation of the table in the original.",
+   "tables": [
+    {
+     "caption": "Principles of the crawler economy",
+     "headers": [
+      "Principle",
+      "Description"
+     ],
+     "rows": [
+      [
+       "Originality",
+       "Information that existing sources cannot replace gains additional value."
+      ],
+      [
+       "Connectivity",
+       "Link information to requests and to bodies of knowledge."
+      ],
+      [
+       "Diversity",
+       "Diverse information expands an industry’s ability to respond."
+      ],
+      [
+       "Accumulation",
+       "Past creations remain assets for future use."
+      ],
+      [
+       "Attribution",
+       "Identify the sources of information and the rights involved."
+      ],
+      [
+       "Time efficiency",
+       "Reduce the time and mental effort people spend selecting information."
+      ],
+      [
+       "Decentralization",
+       "Limit dependence on particular evaluators or distribution channels."
+      ],
+      [
+       "Circulation of capital",
+       "Channel profits from information use back into future creation."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "aliases": {},
+ "fixed_terms": {},
+ "extract_ids": [
+  "44360287244559dc-1",
+  "d6eaaf79719039f3-1"
+ ],
+ "models": [
+  "gpt-6.3-astra",
+  "gpt-6.2-astra"
+ ],
+ "review_digest": "2c04d34cc66f89396776ec0182234262f21b4f1374ee27877f083657cee4f633",
+ "verified_pairs": "6ed36c659f948a0f9cc75d17400bbdd139b0bb78e31f92cb3147923abbc3272e",
+ "previous_receipt": null,
+ "previous_abstract_receipt": "108832fc9882bd05c16927410cac3652ef4deee554ec4801163fd8b39d46fb1c",
+ "staging_commit": "e2ce86fc0548e8f8bbe6e31e69ad4eedb112751d",
+ "digest": "7b1533a3bb344b638f2683c058a0dab875c3cc2a07887f8988f4d719ba95e7bb"
+}
