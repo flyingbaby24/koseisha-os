@@ -53317,6 +53317,128 @@
      "in_title": false
     }
    ]
+  },
+  "jfc0a62df79fe40dfa35c481dadd83ec7": {
+   "fingerprint": "a3858ff68bd6e750b5a0505cbabd03fee6760d646606e3455f22ed73a48b9b29",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "表現",
+      "創作",
+      "制作",
+      "作品",
+      "音楽"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "学習",
+      "教育"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "生成AI",
+      "AI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "learning",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "creation",
+     "count": 36,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 11,
+     "in_title": true
+    },
+    {
+     "id": "consumption",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "jc90df60d772c4925bffece403bdde446": {
+   "fingerprint": "6a136db6f073697407c55d81e37a3378471634d631b7909eb594b823182510e1",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作",
+      "表現",
+      "制作",
+      "作品",
+      "音楽"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "ソフトウェア",
+      "デジタル",
+      "アルゴリズム"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "creation",
+     "count": 41,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 3,
+     "in_title": false
+    }
+   ]
   }
  }
 }

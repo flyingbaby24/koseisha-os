@@ -6110,6 +6110,24 @@
    "published": "2026-04-21T22:48:55Z",
    "modified": "2026-04-21T22:48:55Z",
    "access_basis": "approved_by_owner"
+  },
+  "jfc0a62df79fe40dfa35c481dadd83ec7": {
+   "source_hash": "40908b1f1ec3f23d40ebb5e19a61c993620464111b69c706d101c6b594b3d965",
+   "published": "2026-12-17T04:08:44Z",
+   "modified": "2026-12-17T04:08:44Z",
+   "managed": "markdown",
+   "access_basis": "approved_by_owner",
+   "revision": 1,
+   "access_scope": "public_repository_and_staging"
+  },
+  "jc90df60d772c4925bffece403bdde446": {
+   "source_hash": "558961c94f6d52a61164644d95f3a8fef59743a00492c0f78ab97cad59d04b51",
+   "published": "2026-12-17T09:36:32Z",
+   "modified": "2026-12-17T09:36:32Z",
+   "managed": "markdown",
+   "access_basis": "approved_by_owner",
+   "revision": 1,
+   "access_scope": "public_repository_and_staging"
   }
  },
  "source": {
