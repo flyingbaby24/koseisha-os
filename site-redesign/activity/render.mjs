@@ -41,7 +41,11 @@ export function render(catalog, lang) {
   const get = id => projects.find(p => p.id === id);
   const areas = catalog.areas.filter(a => projects.some(p => p.area === a.id));
   const areaName = id => tx(areas.find(a => a.id === id).name);
-  const link = (url, label, cls='') => `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}"${external(url)}>${label}</a>`;
+  const link = (url, label, cls='') => {
+    const guide = /^https:\/\/rights\.jinn-project\.com\/(en\/)?use-cases\//.test(url);
+    const attrs = guide ? ' referrerpolicy="strict-origin"' : external(url);
+    return `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}"${attrs}>${label}</a>`;
+  };
   const action = (p, cls='text-link') => p.url ? link(p.url[lang], tx(p.action), cls) : '';
   const list = items => items.join('\n');
   const status = p => `<span class="state state-${p.status}"${p.status === 'store' ? ' data-sale-state' : ''}>${tx(catalog.statuses[p.status])}</span>`;
@@ -95,11 +99,22 @@ ${plates.length ? `<div class="plates" aria-label="${t('Selected works','作品�
   const doors = `<nav class="doors wrap" aria-label="${t('Direct access','主要な活動への入口')}"><span>${t('Direct access','直接アクセス')}</span><ul>${list(actions.map(a=>`<li>${link(a.url,a.label)}</li>`))}</ul><span class="guide-doors">${link(get('map').url[lang],'ThoughtMap','text-link')}${get('embedding') ? link(get('embedding').url[lang],t('What is embedding?','Embeddingとは？'),'text-link') : ''}</span></nav>`;
   const filterNames = [[ 'all',t('All areas','全領域')],...areas.map(a=>[a.id,tx(a.name)])];
   const filters = `<div class="filters" hidden role="group" aria-label="${t('Filter by activity','活動領域で絞り込む')}">${list(filterNames.map(([id,name])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}">${name}</button>`))}</div>`;
+  function discovery(p) {
+    if (p.id !== 'rights' || !p.guides?.length) return '';
+    const base = p.url[lang]+'use-cases/';
+    const ids = new Set();
+    const rows = p.guides.map(g => {
+      if (!/^[a-z0-9-]+$/.test(g.slug) || ids.has(g.slug) || !g.title[lang]) throw Error('Invalid Rights guide');
+      ids.add(g.slug);
+      return link(base+g.slug+'/', `<small>${escape(g.id)}</small><span>${tx(g.title)}</span>`);
+    });
+    return `<div class="rights-guides"><details><summary>${t('Find your question', '作品と権利の悩みから探す')} <small>${rows.length} ${t('guides','テーマ')}</small></summary><nav aria-label="${t('Jinn Rights guides','Jinn Rightsの解説')}">${rows.join('')}</nav></details>${link(base,t('Browse all guides','テーマ一覧を見る'),'text-link')}</div>`;
+  }
   function card(p) {
     const primary = p.url ? `<a class="project-card project-${p.id}" href="${escape(p.url[lang])}" id="p-${p.id}"${external(p.url[lang])}>` : `<article class="project-card project-${p.id}" id="p-${p.id}">`;
     const legacy = p.id === 'sot' ? ' id="source-of-thought"' : '';
     return `<li class="work-item" data-kind="${p.area}"${legacy}>${primary}<span class="card-image">${art(p)}</span>
-<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}${forProject(p).map(r=>paperCard(r,lang)).join('')}</li>`;
+<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}${forProject(p).map(r=>paperCard(r,lang)).join('')}${discovery(p)}</li>`;
   }
   const directory = `<section class="chapter wrap" id="projects">${tagged(t('Directory','プロジェクト一覧'))}<div class="chapter-head"><h2 id="work-title">${t('Fields of <em>activity.</em>','活動の<em>領域。</em>')}</h2><p>${t('Explore ','掲載する')}${projects.length}${t(' projects and research records across ','件のプロジェクトと研究記録を、')}${areas.length}${t(' fields.','つの活動領域から探せます。')}</p></div>
 ${filters}<p class="sr-only" role="status" id="filter-status" data-template="${t('Showing {n} of {total} projects','{total}件中{n}件を表示')}"></p>
