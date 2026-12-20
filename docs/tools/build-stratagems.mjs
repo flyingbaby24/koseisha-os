@@ -123,7 +123,7 @@ export function buildPage(data) {
 <body>
   <a class="skip-link" href="#atlas">${L("skipToAtlas")}</a>
   <header class="masthead">
-    <a class="brand" href="../../" data-home-en="../../" data-home-ja="../../index-ja.html"><img src="../../assets/img/jinn-mark-96.webp" width="32" height="32" alt=""><span>Jinn Project</span><span class="sr-only"> — ${L("siteHome")}</span></a>
+    <a class="brand" href="../../index-ja.html" data-home-en="../../" data-home-ja="../../index-ja.html"><img src="../../assets/img/jinn-mark-96.webp" width="32" height="32" alt=""><span>Jinn Project</span><span class="sr-only"> — ${L("siteHome")}</span></a>
     <span class="masthead-title" aria-hidden="true">${L("pageName")}</span>
     <nav class="masthead-nav" ${A("pageName")}>
       <a href="#atlas">${L("navAtlas")}</a><a href="#categories">${L("navCategories")}</a><a href="#concept">${L("navConcept")}</a><a href="#notes">${L("navNotes")}</a>
@@ -222,7 +222,7 @@ export function buildPage(data) {
   <footer class="footer">
     <span>© Jinn Project</span>
     <span>Visualizing hidden structures in thought and behavior.</span>
-    <a href="../../" data-home-en="../../" data-home-ja="../../index-ja.html">${L("siteHome")}</a>
+    <a href="../../index-ja.html" data-home-en="../../" data-home-ja="../../index-ja.html">${L("siteHome")}</a>
   </footer>
   <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
   <script>${scriptLoader}</script>

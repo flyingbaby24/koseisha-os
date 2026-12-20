@@ -63,6 +63,12 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
     image = image or CFG["site_base"] + "assets/img/og-jinn-project.jpg"
     nav_routes = {"search/": "en/search/", "topics/": "en/guide/", "map/": "en/map/", "timeline/": "timeline/?lang=en"} if lang == "en" else {}
     feed = "en/feed.xml" if lang == "en" else "feed.xml"
+
+    def destination(ja: str, en: str) -> str:
+        # Match static links to the edition and follow the archive UI language switch.
+        default = en if lang == "en" else ja
+        return f'href="{root}{default}" data-home-en="{root}{en}" data-home-ja="{root}{ja}"'
+
     nav = "".join(f'<a href="{a}{nav_routes.get(href, href)}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
         ("search/", T("検索", "Search")), ("topics/", T("テーマ", "Topics")), ("timeline/", T("年表", "Timeline")), ("map/", T("概念地図", "Atlas"))))
     tags = "".join(f'<script src="{a}assets/{name}" defer></script>\n' for name in ("archive.js",) + scripts)
@@ -85,7 +91,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {head}{jsonld(ld)}
 </head>
 <body class="corporate archive {body_class}"><a class="skip-link" href="#main">{T("本文へ移動", "Skip to content")}</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{root}index-ja.html" data-home-en="{root}index.html" data-home-ja="{root}index-ja.html">Jinn Project</a>
+<header class="site-header"><div class="header-inner"><a class="brand" {destination("index-ja.html", "index.html")}>Jinn Project</a>
 <a class="ka-home" href="{a}{'en/' if lang == 'en' else ''}">Knowledge Archive</a>
 <nav class="ka-nav" aria-label="Archive">{nav}</nav>
 <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-ui-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-ui-lang="ja">日本語</button></div></div></header>
@@ -93,7 +99,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {body}
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
-<p><a class="text-link" href="{a}{'en/' if lang == 'en' else ''}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/{'' if lang == 'en' else 'index-ja.html'}">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a> · <a class="text-link" href="{root}support/">{T("任意の支援（Tips）", "Support / Tips")}</a></p>{crosslinks}</div></footer>
+<p><a class="text-link" href="{a}{'en/' if lang == 'en' else ''}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" {destination("research/publications/index-ja.html", "research/publications/")}>{T("研究資料一覧", "Research records")}</a> · <a class="text-link" {destination("legal/", "legal/index-en.html")}>{T("法的表示", "Legal")}</a> · <a class="text-link" {destination("support/index-ja.html", "support/")}>{T("任意の支援（Tips）", "Support / Tips")}</a></p>{crosslinks}</div></footer>
 {tags}</body></html>
 """)
 

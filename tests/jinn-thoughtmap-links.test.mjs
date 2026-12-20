@@ -52,7 +52,7 @@ test('all local introduction links and assets resolve within the existing site',
   for (const p of ['research/thoughtmap/index.html', 'research/thoughtmap/index-ja.html']) {
     for (const [, url] of read(p).matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https:|#)/.test(url)) continue;
-      const target = path.resolve(docs, path.dirname(p), url.split('#')[0]);
+      const target = path.resolve(docs, path.dirname(p), url.split(/[?#]/, 1)[0]);
       assert.ok(target.startsWith(docs), url);
       assert.ok(fs.existsSync(target), p + ': ' + url);
       if (fs.statSync(target).isDirectory()) assert.ok(fs.existsSync(path.join(target, 'index.html')), url);
