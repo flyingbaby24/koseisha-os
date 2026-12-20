@@ -1,7 +1,7 @@
 /* Jinn Analytics. Only public catalog IDs and bounded, aggregate interactions are collected. */
 (() => {
   "use strict";
-  const endpoint = "https://events.jinn-project.com/v1/events";
+  const endpoint = "https://jinn-analytics-events.pages.dev/v1/events";
   const hosts = [
     "www.jinn-project.com",
     "portfolio.jinn-project.com",
@@ -128,7 +128,7 @@
     });
     const options = {
       method: "POST", body, headers: { "Content-Type": "text/plain" },
-      credentials: "include", redirect: "error", referrerPolicy: "no-referrer", keepalive: true,
+      credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
     };
     // A lost response may already have committed. A single retry uses the original UUID.
     const retry = () => setTimeout(() => fetch(endpoint, options).catch(() => {}), 1000);
