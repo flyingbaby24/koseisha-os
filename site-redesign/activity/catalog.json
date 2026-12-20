@@ -579,7 +579,7 @@
       },
       "update": {
         "label": {
-          "en": "Household statistics added to the map",
+          "en": "Household statistics added to the map (in Japanese)",
           "ja": "地図に世帯構造の統計を追加"
         },
         "source": "https://github.com/flyingbaby24/koseisha-os/commit/c4287cb17bfc6cddf07fa652fbb23dd1dde3b7be"
