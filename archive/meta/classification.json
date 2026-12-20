@@ -53440,6 +53440,266 @@
     }
    ]
   },
+  "j8bbdd2562add45bba21796bf99cf0a9c": {
+   "fingerprint": "26192378a4676f0c8407f71f66c5cc8d4b98de5bdfbc6c22e7c3d23edd4f7b8c",
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "アルゴリズム",
+      "デジタル",
+      "プラットフォーム",
+      "technology",
+      "技術"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本主義",
+      "資本",
+      "経済",
+      "企業",
+      "市場"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作",
+      "作品",
+      "制作",
+      "音楽",
+      "表現"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "algorithm",
+     "count": 6,
+     "in_title": true
+    },
+    {
+     "id": "platform",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 44,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "history",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 8,
+     "in_title": false
+    }
+   ]
+  },
+  "jea246a3c2846496c86983adbe2f865f6": {
+   "fingerprint": "6a78937824b644a970fc17e554cc560ce87205b22f0d1f6c235fbfdd40a6869b",
+   "topics": [
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI",
+      "生成AI"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "思考"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j3244ead5411e4cb39bd7c50aa8283909": {
+   "fingerprint": "8c672f6c5a8035160de0032b4af5bb3113432f598ae1a0451c9491f37cdbbd26",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "市場",
+      "消費",
+      "労働",
+      "投資"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "創作",
+      "表現",
+      "作品",
+      "音楽"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "creation",
+     "count": 19,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "consciousness",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j3db8759689de43419f68e1d89254699d": {
+   "fingerprint": "558363bf93949ef02037be0536d6a7da0ad840d8fe34302a6a4adfcc3839932c",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "労働",
+      "消費"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "創作",
+      "作品"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
   "ja592f677d01e4325b7b516ea8e8da34d": {
    "fingerprint": "6c8b45ee242c499f9aaa2118cb11195659fdf1a0cd68be2656fa8288992aada6",
    "topics": [
@@ -53501,6 +53761,64 @@
     },
     {
      "id": "circulation",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "jc851dc2a57704fc59a9051b0ce200190": {
+   "fingerprint": "ee7bee5f7b7085dcaa2875d440798b9a405f998013a45e5f5aa952e9653e7208",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "経済",
+      "投資",
+      "企業",
+      "利益"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "information",
+     "count": 101,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "copyright",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
      "count": 2,
      "in_title": false
     }
