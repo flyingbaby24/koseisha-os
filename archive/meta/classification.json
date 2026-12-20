@@ -53440,59 +53440,67 @@
     }
    ]
   },
-  "jc851dc2a57704fc59a9051b0ce200190": {
-   "fingerprint": "ee7bee5f7b7085dcaa2875d440798b9a405f998013a45e5f5aa952e9653e7208",
+  "ja592f677d01e4325b7b516ea8e8da34d": {
+   "fingerprint": "6c8b45ee242c499f9aaa2118cb11195659fdf1a0cd68be2656fa8288992aada6",
    "topics": [
     {
-     "id": "economy",
+     "id": "music",
      "basis": "auto",
      "keywords": [
-      "市場",
-      "経済",
-      "投資",
-      "企業",
-      "利益"
+      "表現",
+      "創作",
+      "作品",
+      "制作",
+      "音楽"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI",
+      "生成AI"
      ]
     }
    ],
    "concepts": [
     {
-     "id": "information",
-     "count": 101,
+     "id": "creation",
+     "count": 74,
      "in_title": true
-    },
-    {
-     "id": "market",
-     "count": 16,
-     "in_title": true
-    },
-    {
-     "id": "copyright",
-     "count": 3,
-     "in_title": false
     },
     {
      "id": "ai",
      "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "emotion",
+     "count": 7,
      "in_title": false
     },
     {
-     "id": "consumption",
-     "count": 5,
+     "id": "music",
+     "count": 3,
      "in_title": false
     },
     {
-     "id": "research",
-     "count": 6,
+     "id": "approval",
+     "count": 13,
      "in_title": false
     },
     {
-     "id": "independence",
+     "id": "reconstruction",
      "count": 2,
      "in_title": false
     },
     {
-     "id": "welfare",
+     "id": "market",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
      "count": 2,
      "in_title": false
     }
