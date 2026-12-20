@@ -272,8 +272,8 @@
         },
         {
           "label": {
-            "en": "Creative rights guides",
-            "ja": "悩みから探す"
+            "en": "View all 16 use cases",
+            "ja": "ユースケース一覧を見る"
           },
           "url": {
             "en": "https://rights.jinn-project.com/en/use-cases/",
@@ -287,10 +287,14 @@
       },
       "update": {
         "label": {
-          "en": "Bilingual Jinn Rights business pages linked",
-          "ja": "日英のJinn Rights事業紹介を掲載"
+          "en": "Jinn Rights publishes 16 use cases",
+          "ja": "Jinn Rightsのユースケース一覧を公開（16テーマ）"
         },
-        "source": "https://github.com/flyingbaby24/koseisha-os/commit/8c1a596be480d16ab88c7379c5e18f5395511134"
+        "url": {
+          "en": "https://rights.jinn-project.com/en/use-cases/",
+          "ja": "https://rights.jinn-project.com/use-cases/"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/a2b48a45af2d89a2785fede6027dbdaeb944a62d"
       },
       "guides": [
         {

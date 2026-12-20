@@ -22,7 +22,10 @@ for (const lang of ['ja', 'en']) {
       assert.notEqual(matches[0].href, p.update.source);
       return [p.id, matches[0].href];
     }));
-    assert.equal(byProject.get('rights'), 'https://rights.jinn-project.com/' + (ja ? '' : 'en/'));
+    const index = 'https://rights.jinn-project.com/' + (ja ? '' : 'en/') + 'use-cases/';
+    assert.equal(byProject.get('rights'), index);
+    assert.match(entries.find(a => a.href === index).label, ja ? /ユースケース一覧/ : /use cases/i);
+    assert.ok(html.includes('datetime="2026-12-19">2026.12.19</time><a href="' + index + '"'));
     assert.equal(byProject.get('music-archive'), 'https://portfolio.jinn-project.com/music/?lang=' + lang);
     assert.equal(byProject.get('archive'), 'https://portfolio.jinn-project.com/' + (ja ? 'ja/' : ''));
     assert.equal(byProject.get('sott'), 'sott/' + (ja ? 'index-ja.html' : ''));
@@ -38,7 +41,8 @@ for (const lang of ['ja', 'en']) {
       .map(path => 'research/source-of-thought/' + path));
     for (const { href, attrs } of anchors(html)) {
       assert.doesNotMatch(href, /github\.com|\/commit\/|\/pull\//i);
-      if (href.startsWith('https://')) assert.match(attrs, /rel="noopener noreferrer"/);
+      if (href === index) assert.equal(attrs.trim(), 'referrerpolicy="strict-origin"');
+      else if (href.startsWith('https://')) assert.match(attrs, /rel="noopener noreferrer"/);
     }
   });
 }
