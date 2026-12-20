@@ -152,7 +152,7 @@ test('business, music and product entries preserve their release stage and local
     assert.ok(right.includes(lang==='ja'?'研究開発・実証段階':'R&amp;D and pilot testing'));
     assert.ok(right.includes(lang==='ja'?'href="https://rights.jinn-project.com/"':'href="https://rights.jinn-project.com/en/"'));
     const doors = html.match(/<nav class="doors wrap"[\s\S]*?<\/nav>/)[0];
-    assert.equal([...doors.matchAll(/<li>/g)].length,7);
+    assert.equal([...doors.matchAll(/<li>/g)].length,8);
     const music = `href="https://portfolio.jinn-project.com/music/?lang=${lang}"`;
     assert.ok(doors.includes(music));
     assert.ok(html.includes(`${music} id="p-music-archive"`));

@@ -27,7 +27,7 @@
 ## 更新方法
 
 1. [catalog.json](catalog.json) の `projects` に1件追加する。IDは永続的に維持する。`name`、`description`、`action`、`url`、補助リンクのラベルは日英両方を用意する。外部向けの案内先を持たない開発案件は `url: null` として掲載できる。
-2. `area`、`status`、`thumbnail`、`listed` を指定する。`publishedAt` は公表を裏付けられる日、`updatedAt` は確認できた公開情報の更新日、`checkedAt` は証拠を調べた日。公表日・更新日を確認できない場合は `null` とする。`sources` には公開数値の取得元を入れる。更新ログに載せる場合は `update` に説明と出典を設定する。
+2. `area`、`status`、`thumbnail`、`listed` を指定する。`publishedAt` は公表を裏付けられる日、`updatedAt` は確認できた公開情報の更新日、`checkedAt` は証拠を調べた日。公表日・更新日を確認できない場合は `null` とする。`sources` には公開数値の取得元を入れる。更新ログに載せる場合は `update.label` に日英の説明、`update.source` に変更の出典を記録する。活動の記録は各言語の `url` を案内する。特定の公開作品や記事を直接案内する場合は `update.url` に日英の公開先を指定する。出典やコミット差分への自動転送は行わない。公開先が一言語のみの場合は他言語のラベルに明記する。
 3. 関係が公開資料で確認できる場合だけ、`related` に相手ID、日英の理由、根拠URLを片側から登録する。両方向の関連表示を自動生成する。主要導線と表紙に載せる項目は `destinations`、`plates` で選べる。
 4. 下記を実行し、生成差分をコミットする。新規登録時の一覧、フィルター、相関図、関連項目、件数、日英HTML、JSON-LDはここで更新される。サイトマップは実際の公開HTMLとcanonical・hreflangから生成される。
 

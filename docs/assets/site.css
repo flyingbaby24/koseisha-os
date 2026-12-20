@@ -276,3 +276,26 @@ a.project-card:hover { border-color:var(--signal); }
 
 .doors .guide-doors { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; flex-shrink:1; text-transform:none; }
 .guide-doors .text-link { white-space:nowrap; letter-spacing:.01em; }
+
+/* Keep the two Rights destinations together, above the paper on small screens. */
+.rights-entry { display:flex; flex-direction:column; min-width:0; }
+.rights-entry .project-card { flex:1; height:auto; }
+.rights-entry .primary-action { gap:.75rem; min-height:48px; text-align:center; }
+.rights-entry .primary-action::after { content:"→" / ""; }
+@media (min-width:851px) and (max-width:1120px) {
+ .site-nav ul { gap:0 16px; }
+ .site-nav a { display:block; padding-block:4px; }
+}
+.site-nav .use-cases-link,.journal a[href*="/use-cases/"] { color:var(--signal); }
+.journal a[href*="/use-cases/"] { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:850px) {
+ .doors a[href^="https://rights.jinn-project.com/"],.footer-nav a[href^="https://rights.jinn-project.com/"],#node-rights a[href*="/use-cases/"] { display:inline-flex; align-items:center; min-height:44px; }
+}
+
+.rights-guides { grid-column:1 / -1; padding:1rem 1.3rem; background:var(--ink-1); border:1px solid var(--rule); }
+.rights-guides summary { cursor:pointer; padding:.45rem 0; min-height:44px; }
+.rights-guides small { color:var(--paper-2); font-size:.8rem; white-space:nowrap; }
+.rights-guides summary small { margin-inline-start:1rem; }
+.rights-guides nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:0 1.5rem; margin-top:.7rem; }
+.rights-guides nav a { display:flex; gap:1rem; align-items:baseline; padding:1rem 0; border-top:1px solid var(--rule); line-height:1.55; }
+.rights-guides nav a:hover span,.rights-guides nav a:focus-visible span { text-decoration:underline; text-underline-offset:.25em; }

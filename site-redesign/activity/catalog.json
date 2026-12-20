@@ -243,8 +243,8 @@
         "ja": "Jinn Rights"
       },
       "description": {
-        "en": "Copyright and licensing infrastructure for direct agreements between rights holders and users. The pilot covers publishing terms, applications, approval, final confirmation and checking agreement records. The project also publishes copyright education.",
-        "ja": "権利者と利用希望者が直接利用許諾を交わすための著作権・ライセンス事業です。条件提示、申請、承認、最終確認、契約記録の照合を研究・実証し、著作権と利用許諾の啓発にも取り組んでいます。"
+        "en": "How can you keep dated drafts, track translated lyrics or set terms for a remix? Jinn Rights explores how creators and users can document a work and agree on its use. Read the guides and white paper here. Registration and licensing are in internal testing.",
+        "ja": "下描きの履歴を残したい。歌詞の翻訳やリミックスの条件を整理したい。Jinn Rightsは、作者と利用者が作品の来歴をたどり、利用条件を確かめ合う仕組みを研究しています。解説と技術白書を読めます。登録・許諾は内部試験の段階です。"
       },
       "area": "rights",
       "status": "pilot",
@@ -255,8 +255,8 @@
       "thumbnail": "assets/img/jinn-rights-mark.svg",
       "listed": true,
       "publishedAt": null,
-      "updatedAt": "2026-12-01",
-      "checkedAt": "2026-12-03",
+      "updatedAt": "2026-12-19",
+      "checkedAt": "2026-12-19",
       "related": [],
       "sources": {},
       "links": [
@@ -269,6 +269,16 @@
             "en": "research/thoughtmap/",
             "ja": "research/thoughtmap/index-ja.html"
           }
+        },
+        {
+          "label": {
+            "en": "View all 16 use cases",
+            "ja": "ユースケース一覧を見る"
+          },
+          "url": {
+            "en": "https://rights.jinn-project.com/en/use-cases/",
+            "ja": "https://rights.jinn-project.com/use-cases/"
+          }
         }
       ],
       "action": {
@@ -277,11 +287,145 @@
       },
       "update": {
         "label": {
-          "en": "Bilingual Jinn Rights business pages linked",
-          "ja": "日英のJinn Rights事業紹介を掲載"
+          "en": "Jinn Rights publishes 16 use cases",
+          "ja": "Jinn Rightsのユースケース一覧を公開（16テーマ）"
         },
-        "source": "https://github.com/flyingbaby24/koseisha-os/commit/8c1a596be480d16ab88c7379c5e18f5395511134"
-      }
+        "url": {
+          "en": "https://rights.jinn-project.com/en/use-cases/",
+          "ja": "https://rights.jinn-project.com/use-cases/"
+        },
+        "source": "https://github.com/flyingbaby24/koseisha-os/commit/a2b48a45af2d89a2785fede6027dbdaeb944a62d"
+      },
+      "guides": [
+        {
+          "id": "UC-01",
+          "slug": "earlier-work",
+          "title": {
+            "ja": "自分が先に作品を作ったことを示したい",
+            "en": "How can I demonstrate that my work existed earlier?"
+          }
+        },
+        {
+          "id": "UC-02",
+          "slug": "lyrics-provenance",
+          "title": {
+            "ja": "歌詞を無断転用された場合に備えたい",
+            "en": "How can I protect the provenance of my lyrics?"
+          }
+        },
+        {
+          "id": "UC-03",
+          "slug": "distribution-and-copyright",
+          "title": {
+            "ja": "外部配信は著作権の証明になるのか",
+            "en": "Does music distribution prove copyright ownership?"
+          }
+        },
+        {
+          "id": "UC-04",
+          "slug": "remix-permissions",
+          "title": {
+            "ja": "安心してリミックスを許可したい",
+            "en": "How can I allow remixes while preserving provenance?"
+          }
+        },
+        {
+          "id": "UC-05",
+          "slug": "lyric-translations",
+          "title": {
+            "ja": "歌詞の翻訳や多言語版を管理したい",
+            "en": "How can I manage translations and multilingual versions?"
+          }
+        },
+        {
+          "id": "UC-06",
+          "slug": "collaborators",
+          "title": {
+            "ja": "共同制作の権利関係を整理したい",
+            "en": "How can collaborators manage creative rights?"
+          }
+        },
+        {
+          "id": "UC-07",
+          "slug": "ai-creative-process",
+          "title": {
+            "ja": "生成AIを使った作品の制作過程を記録したい",
+            "en": "How can I document AI-assisted creative work?"
+          }
+        },
+        {
+          "id": "UC-08",
+          "slug": "ai-training-terms",
+          "title": {
+            "ja": "AI学習への利用条件を設定したい",
+            "en": "How can I define AI training permissions for my work?"
+          }
+        },
+        {
+          "id": "UC-09",
+          "slug": "beyond-social-platforms",
+          "title": {
+            "ja": "SNSや投稿サービスがなくなっても作品を管理したい",
+            "en": "How can I preserve my creative record beyond social platforms?"
+          }
+        },
+        {
+          "id": "UC-10",
+          "slug": "independent-website",
+          "title": {
+            "ja": "個人サイトで作品を公開しながら権利を管理したい",
+            "en": "How can I manage rights on my own website?"
+          }
+        },
+        {
+          "id": "UC-11",
+          "slug": "commercial-licensing",
+          "title": {
+            "ja": "個別交渉なしで商用利用を許諾したい",
+            "en": "How can I license commercial use without repeated negotiations?"
+          }
+        },
+        {
+          "id": "UC-12",
+          "slug": "editions-and-derivatives",
+          "title": {
+            "ja": "原作・改訂版・派生作品を整理したい",
+            "en": "How can I manage originals, revisions, and derivative works?"
+          }
+        },
+        {
+          "id": "UC-13",
+          "slug": "unpublished-work",
+          "title": {
+            "ja": "公開前の未発表作品を記録したい",
+            "en": "How can I document unpublished creative works?"
+          }
+        },
+        {
+          "id": "UC-14",
+          "slug": "large-catalog",
+          "title": {
+            "ja": "大量の作品を一括管理したい",
+            "en": "How can I manage rights across a large creative catalog?"
+          }
+        },
+        {
+          "id": "UC-15",
+          "slug": "crawler-access",
+          "title": {
+            "ja": "クローラーによる情報取得と利用許諾を分けて管理したい",
+            "en": "How can I distinguish crawler access from content licensing?"
+          }
+        },
+        {
+          "id": "UC-16",
+          "slug": "succession-and-preservation",
+          "title": {
+            "ja": "活動終了後も作品と権利情報を維持したい",
+            "en": "How can I preserve creative rights and records over time?"
+          }
+        }
+      ]
     },
     {
       "id": "map",
@@ -439,7 +583,7 @@
       },
       "update": {
         "label": {
-          "en": "Household statistics added to the map",
+          "en": "Household statistics added to the map (in Japanese)",
           "ja": "地図に世帯構造の統計を追加"
         },
         "source": "https://github.com/flyingbaby24/koseisha-os/commit/c4287cb17bfc6cddf07fa652fbb23dd1dde3b7be"

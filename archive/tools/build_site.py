@@ -10,6 +10,9 @@ emitted exactly as stored; only derived metadata is added around it.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Mapping
+from functools import lru_cache
+import zlib
 import html
 import json
 import math
@@ -63,6 +66,12 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
     image = image or CFG["site_base"] + "assets/img/og-jinn-project.jpg"
     nav_routes = {"search/": "en/search/", "topics/": "en/guide/", "map/": "en/map/", "timeline/": "timeline/?lang=en"} if lang == "en" else {}
     feed = "en/feed.xml" if lang == "en" else "feed.xml"
+
+    def destination(ja: str, en: str) -> str:
+        # Match static links to the edition and follow the archive UI language switch.
+        default = en if lang == "en" else ja
+        return f'href="{root}{default}" data-home-en="{root}{en}" data-home-ja="{root}{ja}"'
+
     nav = "".join(f'<a href="{a}{nav_routes.get(href, href)}"{" aria-current=\"page\"" if rel.startswith(href) and href else ""}>{label}</a>' for href, label in (
         ("search/", T("検索", "Search")), ("topics/", T("テーマ", "Topics")), ("timeline/", T("年表", "Timeline")), ("map/", T("概念地図", "Atlas"))))
     tags = "".join(f'<script src="{a}assets/{name}" defer></script>\n' for name in ("archive.js",) + scripts)
@@ -85,7 +94,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {head}{jsonld(ld)}
 </head>
 <body class="corporate archive {body_class}"><a class="skip-link" href="#main">{T("本文へ移動", "Skip to content")}</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{root}index-ja.html" data-home-en="{root}index.html" data-home-ja="{root}index-ja.html">Jinn Project</a>
+<header class="site-header"><div class="header-inner"><a class="brand" {destination("index-ja.html", "index.html")}>Jinn Project</a>
 <a class="ka-home" href="{a}{'en/' if lang == 'en' else ''}">Knowledge Archive</a>
 <nav class="ka-nav" aria-label="Archive">{nav}</nav>
 <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-ui-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-ui-lang="ja">日本語</button></div></div></header>
@@ -93,7 +102,7 @@ def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type
 {body}
 </main>
 <footer><div class="wrap ka-footer"><p>{T("Jinn Project Knowledge Archive — 文章・思想・研究の保存と公開。", "Jinn Project Knowledge Archive — writing, thought and research, preserved and open.")}</p>
-<p><a class="text-link" href="{a}{'en/' if lang == 'en' else ''}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" href="{root}research/publications/{'' if lang == 'en' else 'index-ja.html'}">{T("研究資料一覧", "Research records")}</a> · <a class="text-link" href="{root}legal/">{T("法的表示", "Legal")}</a> · <a class="text-link" href="{root}support/">{T("任意の支援（Tips）", "Support / Tips")}</a></p>{crosslinks}</div></footer>
+<p><a class="text-link" href="{a}{'en/' if lang == 'en' else ''}">{T("アーカイブ入口", "Archive home")}</a> · <a class="text-link" href="{a}{feed}">RSS</a> · <a class="text-link" {destination("research/publications/index-ja.html", "research/publications/")}>{T("研究資料一覧", "Research records")}</a> · <a class="text-link" {destination("legal/", "legal/index-en.html")}>{T("法的表示", "Legal")}</a> · <a class="text-link" {destination("support/index-ja.html", "support/")}>{T("任意の支援（Tips）", "Support / Tips")}</a></p>{crosslinks}</div></footer>
 {tags}</body></html>
 """)
 
@@ -164,13 +173,41 @@ def shard_of(term: str, shards: int) -> int:
     return value % shards
 
 
+class EditionStore(Mapping):
+    """Keep a bounded window of decoded parallel texts. Use the normal quality gates."""
+    def __init__(self, records):
+        self.packed = {}
+        for start in range(0, len(records), 32):
+            batch = edition_pages.load(records[start:start+32])
+            for key, item in batch.items():
+                raw = json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode()
+                self.packed[key] = zlib.compress(raw, 1)
+            del batch
+        self.fetch = lru_cache(maxsize=8)(self._fetch)
+
+    def _fetch(self, name):
+        return json.loads(zlib.decompress(self.packed[name]))
+
+    def __getitem__(self, name):
+        return self.fetch(name)
+
+    def __contains__(self, name):
+        return name in self.packed
+
+    def __iter__(self):
+        return iter(self.packed)
+
+    def __len__(self):
+        return len(self.packed)
+
+
 def build_search(articles, analysis, taxonomy, prefix="") -> dict:
     shards = CFG["search"]["shards"]
     topic_index = {t["id"]: i for i, t in enumerate(taxonomy["topics"])}
     concept_index = {c["id"]: i for i, c in enumerate(taxonomy["concepts"])}
     topics = {t["id"]: t for t in taxonomy["topics"]}
     concepts = {c["id"]: c for c in taxonomy["concepts"]}
-    postings: dict[str, list[int]] = {}
+    buckets: list[dict[str, list[int]]] = [{} for _ in range(shards)]
     docs = []
     for number, article in enumerate(articles):
         t_ids = [t["id"] for t in analysis["topics"][article["id"]]]
@@ -178,16 +215,17 @@ def build_search(articles, analysis, taxonomy, prefix="") -> dict:
         labels = " ".join(f'{topics[t]["ja"]} {topics[t]["en"]}' for t in t_ids) + " " + " ".join(
             f'{concepts[c]["ja"]} {concepts[c]["en"]} {" ".join(concepts[c]["aliases"])}' for c in c_ids)
         for term in terms_of(article["title"] + "\n" + article["text"] + "\n" + labels + "\n" + local_date(article)[:4]):
-            postings.setdefault(term, []).append(number)
+            buckets[shard_of(term, shards)].setdefault(term, []).append(number)
         docs.append([article["id"], article["title"], int(local_date(article).replace("-", "")),
                      [topic_index[t] for t in t_ids], [concept_index[c] for c in c_ids]])
-    buckets: list[dict[str, list[int]]] = [{} for _ in range(shards)]
-    for term in sorted(postings):
-        numbers = postings[term]
-        buckets[shard_of(term, shards)][term] = [numbers[0]] + [b - a for a, b in zip(numbers, numbers[1:])]
     sizes = []
+    count = sum(len(bucket) for bucket in buckets)
     for index, bucket in enumerate(buckets):
-        text = json.dumps(bucket, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for numbers in bucket.values():
+            for i in range(len(numbers)-1, 0, -1):
+                numbers[i] -= numbers[i-1]
+        text = json.dumps(bucket, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+        bucket.clear()
         emit(f"{prefix}data/search/idx/{index:03d}.json", text)
         sizes.append(len(text.encode("utf-8")))
     emit_json(prefix + "data/search/docs.json", {
@@ -196,7 +234,7 @@ def build_search(articles, analysis, taxonomy, prefix="") -> dict:
         "concepts": [[c["id"], c["ja"], c["en"], c["aliases"]] for c in taxonomy["concepts"]],
         "docs": docs,
     })
-    return {"terms": len(postings), "shards": shards, "index_bytes": sum(sizes), "largest_shard_bytes": max(sizes, default=0)}
+    return {"terms": count, "shards": shards, "index_bytes": sum(sizes), "largest_shard_bytes": max(sizes, default=0)}
 
 
 # ------------------------------------------------------------------ atlas layout
@@ -286,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
             "concepts": [{"id": c["id"], "count": c["count"], "in_title": c["in_title"]} for c in analysis["concepts"][r["id"]]],
         } for r in articles}}, compact=False)
 
-    selected_editions = edition_pages.load(articles)
+    selected_editions = EditionStore(articles)
     policy = common.read_json(edition_pages.editions.POLICY, {"literary":[]})
     extracts = common.read_json(edition_tracks.SELECTION, {})
     progress = {}

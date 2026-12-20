@@ -41,17 +41,47 @@ export function render(catalog, lang) {
   const get = id => projects.find(p => p.id === id);
   const areas = catalog.areas.filter(a => projects.some(p => p.area === a.id));
   const areaName = id => tx(areas.find(a => a.id === id).name);
-  const link = (url, label, cls='') => `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}"${external(url)}>${label}</a>`;
+  const link = (url, label, cls='') => {
+    const guide = /^https:\/\/rights\.jinn-project\.com\/(en\/)?use-cases\//.test(url);
+    const attrs = guide ? ' referrerpolicy="strict-origin"' : external(url);
+    return `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}"${attrs}>${label}</a>`;
+  };
   const action = (p, cls='text-link') => p.url ? link(p.url[lang], tx(p.action), cls) : '';
   const list = items => items.join('\n');
+  // update.source documents the change. Visitors follow the published work.
+  function journalUrl(p) {
+    const href = (p.update.url ?? p.url)?.[lang];
+    if (!href || href.startsWith('//')) throw Error(`Missing public ${lang} journal URL for ${p.id}`);
+    const target = new URL(href, base);
+    if (target.protocol !== 'https:' || /(^|\.)github\.com$/i.test(target.hostname)) {
+      throw Error(`Expected a public work for ${p.id} (${lang})`);
+    }
+    if (p.id === 'zero-flat') {
+      target.searchParams.set('utm_content', 'journal');
+      return target.href;
+    }
+    return href;
+  }
+  const journal = list(projects.filter(p => p.updatedAt && p.update)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .map(p => `<li><time datetime="${p.updatedAt}">${p.updatedAt.replaceAll('-','.')}</time>${link(journalUrl(p),tx(p.update.label))}<span>${tx(p.name)}</span></li>`));
   const status = p => `<span class="state state-${p.status}"${p.status === 'store' ? ' data-sale-state' : ''}>${tx(catalog.statuses[p.status])}</span>`;
   const tagged = (label) => `<p class="kicker"><i aria-hidden="true"></i>${label}</p>`;
   const art = (p, lazy=true) => p.thumbnail ? `<img src="${escape(p.thumbnail)}" width="${p.id === 'music-archive' ? 480 : 640}" height="${p.id === 'music-archive' ? 480 : 360}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="">` : `<span class="ink-symbol symbol-${p.id}" aria-hidden="true">${({atlas:'三十六計',map:'Ψ',publications:'Aa',koseisha:'K',sole:'◒'})[p.id] || '·'}</span>`;
   const edges = projects.flatMap(p => p.related.filter(r => get(r.id)).map(r => ({...r,from:p.id})));
   const neighbors = p => edges.filter(r => r.from === p.id || r.id === p.id).map(r => ({...r,other:get(r.from === p.id ? r.id : r.from)}));
   const plates = catalog.plates.map(get).filter(p => p && p.thumbnail);
+  const rights = get('rights');
+  const useCases = rights?.guides?.length ? rights.url[lang]+'use-cases/' : null;
+  const indexLink = useCases && rights.links.find(item => item.url[lang] === useCases);
+  if (useCases && !indexLink) throw Error('Missing Rights use case index for '+lang);
+  const useCasesLabel = t('Jinn Rights use cases','Jinn Rights ユースケース一覧');
   const actions = catalog.destinations.flatMap(d => {
     const p = get(d.project);
+    if (p === rights && useCases) return [
+      {label:t('Jinn Rights overview','Jinn Rights 事業紹介'),url:p.url[lang],id:p.id},
+      {label:useCasesLabel,url:useCases,id:'rights-use-cases'}
+    ];
     if (d.project) return p?.url ? [{label:tx(p.name),url:p.url[lang],id:p.id}] : [];
     if (d.area && !areas.some(a => a.id === d.area)) return [];
     return [{label:tx(d.label),url:d.area ? `#${d.publicOnly ? 'public-apps' : 'area-'+d.area}` : d.url[lang],id:d.area || 'store'}];
@@ -85,7 +115,7 @@ ${lang === 'en' ? '<link rel="preload" href="assets/fonts/inter-var-latin.woff2"
   const brand = `<a class="brand" href="#top"><img src="assets/img/jinn-mark-96.webp" width="44" height="44" alt=""><span>Jinn Project</span></a>`;
   const navItems = [['projects',t('Projects','活動一覧')],['research',t('Research','研究')],['about',t('Company','法人概要')],['development',t('Journal','開発ログ')],['contact',t('Contact','お問い合わせ')]];
   const langSwitch = `<nav class="lang-switch" aria-label="${t('Language','言語')}"><a href="index.html" lang="en" hreflang="en"${t(' aria-current="page"','')}>EN</a><span>/</span><a href="index-ja.html" lang="ja" hreflang="ja"${t('',' aria-current="page"')}>日本語</a></nav>`;
-  const nav = `<header class="site-header" data-header><div class="header-inner">${brand}<nav class="site-nav" id="site-nav" aria-label="${t('Main','メイン')}"><ul>${list(navItems.map(([id,label])=>`<li>${link('#'+id,label)}</li>`))}<li>${link(get('map').url[lang],'ThoughtMap')}</li></ul></nav><div class="header-tools">${langSwitch}<button type="button" hidden class="nav-toggle" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">${t('Menu','メニュー')}</span></button></div></div></header>`;
+  const nav = `<header class="site-header" data-header><div class="header-inner">${brand}<nav class="site-nav" id="site-nav" aria-label="${t('Main','メイン')}"><ul>${list(navItems.map(([id,label])=>`<li>${link('#'+id,label)}</li>`))}${useCases ? `<li>${link(useCases,useCasesLabel,'use-cases-link')}</li>` : ''}<li>${link(get('map').url[lang],'ThoughtMap')}</li></ul></nav><div class="header-tools">${langSwitch}<button type="button" hidden class="nav-toggle" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">${t('Menu','メニュー')}</span></button></div></div></header>`;
   const hero = `<section class="cover wrap" id="top" aria-labelledby="hero-title"><div class="cover-copy">
 ${tagged(t('Jinn Project LLC · Activity index','合同会社Jinn Project · 活動案内'))}
 <h1 id="hero-title">${t('Making hidden<br><em>structure</em> visible.','見えない<em>構造</em>を、<br>見えるかたちに。')}</h1>
@@ -95,11 +125,26 @@ ${plates.length ? `<div class="plates" aria-label="${t('Selected works','作品�
   const doors = `<nav class="doors wrap" aria-label="${t('Direct access','主要な活動への入口')}"><span>${t('Direct access','直接アクセス')}</span><ul>${list(actions.map(a=>`<li>${link(a.url,a.label)}</li>`))}</ul><span class="guide-doors">${link(get('map').url[lang],'ThoughtMap','text-link')}${get('embedding') ? link(get('embedding').url[lang],t('What is embedding?','Embeddingとは？'),'text-link') : ''}</span></nav>`;
   const filterNames = [[ 'all',t('All areas','全領域')],...areas.map(a=>[a.id,tx(a.name)])];
   const filters = `<div class="filters" hidden role="group" aria-label="${t('Filter by activity','活動領域で絞り込む')}">${list(filterNames.map(([id,name])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}">${name}</button>`))}</div>`;
+  function discovery(p) {
+    if (p.id !== 'rights' || !p.guides?.length) return '';
+    const ids = new Set();
+    const rows = p.guides.map(g => {
+      if (!/^[a-z0-9-]+$/.test(g.slug) || ids.has(g.slug) || !g.title[lang]) throw Error('Invalid Rights guide');
+      ids.add(g.slug);
+      return link(useCases+g.slug+'/', `<small>${escape(g.id)}</small><span>${tx(g.title)}</span>`);
+    });
+    return `<div class="rights-guides"><details><summary>${t('Find your question', '作品と権利の悩みから探す')} <small>${rows.length} ${t('guides','テーマ')}</small></summary><nav aria-label="${t('Jinn Rights guides','Jinn Rightsの解説')}">${rows.join('')}</nav></details></div>`;
+  }
   function card(p) {
     const primary = p.url ? `<a class="project-card project-${p.id}" href="${escape(p.url[lang])}" id="p-${p.id}"${external(p.url[lang])}>` : `<article class="project-card project-${p.id}" id="p-${p.id}">`;
     const legacy = p.id === 'sot' ? ' id="source-of-thought"' : '';
-    return `<li class="work-item" data-kind="${p.area}"${legacy}>${primary}<span class="card-image">${art(p)}</span>
-<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}${forProject(p).map(r=>paperCard(r,lang)).join('')}</li>`;
+    const projectCard = `${primary}<span class="card-image">${art(p)}</span>
+<span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}`;
+    // Sibling links keep the overview and guide index independently tappable before the paper.
+    const entry = p === rights && useCases
+      ? `<div class="rights-entry">${projectCard}${link(useCases,tx(indexLink.label),'primary-action')}</div>`
+      : projectCard;
+    return `<li class="work-item" data-kind="${p.area}"${legacy}>${entry}${forProject(p).map(r=>paperCard(r,lang)).join('')}${discovery(p)}</li>`;
   }
   const directory = `<section class="chapter wrap" id="projects">${tagged(t('Directory','プロジェクト一覧'))}<div class="chapter-head"><h2 id="work-title">${t('Fields of <em>activity.</em>','活動の<em>領域。</em>')}</h2><p>${t('Explore ','掲載する')}${projects.length}${t(' projects and research records across ','件のプロジェクトと研究記録を、')}${areas.length}${t(' fields.','つの活動領域から探せます。')}</p></div>
 ${filters}<p class="sr-only" role="status" id="filter-status" data-template="${t('Showing {n} of {total} projects','{total}件中{n}件を表示')}"></p>
@@ -124,12 +169,11 @@ ${archive ? `<div class="museum" id="infinite-archive"><div><h3 id="archive-titl
   const product = get('zero-flat');
   const storeBlock = product ? `<section class="chapter wrap" id="zero-flat" data-store-product="${escape(product.sources.product)}" data-label-onsale="${t('On sale','販売中')}" data-label-soon="${t('Sales not yet open','販売準備中')}" data-label-soldout="${t('Sold out','受付終了')}" data-label-tax="${t('tax incl.','税込')}" data-label-tba="${t('See store','ストアで確認')}" data-label-buy="${t('Buy from the store','公式ストアで購入')}" data-label-view="${t('View the product','商品ページを見る')}">
 ${tagged(t('Body & material · Official store','身体・素材 · 公式ストア'))}<div class="product-feature"><div><h2 id="zero-flat-title">${tx(product.name)}</h2><p>${tx(product.description)}</p><span class="state" data-store-status>${tx(catalog.statuses.store)}</span><dl class="product-facts"><div><dt>${t('Price','価格')}</dt><dd data-store-price>${t('See store','ストアで確認')}</dd></div><div><dt>${t('Sizes','サイズ')}</dt><dd data-store-sizes>${t('See store','ストアで確認')}</dd></div></dl><div class="resource-links"><a class="primary-action" data-store-buy href="${escape(product.url[lang])}">${tx(product.action)}</a>${link(product.url[lang].replace('card-buy','card-research')+'#research',t('Research and test data','研究・試験データ'),'text-link')}</div></div><figure>${art(product)}</figure></div></section>`:'';
-  const log = projects.filter(p => p.updatedAt && p.update).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
   const notes = get('sot');
   const info = `<section class="chapter wrap" id="about">${tagged(t('Company','法人概要'))}<div class="chapter-head"><h2 id="about-title">${t('Jinn Project <em>LLC.</em>','合同会社<em>Jinn Project</em>')}</h2><p>${t('Thought, Body, Material and System are the four lenses through which we study how ideas take form.','理念を支えるのは、思考・身体・素材・システムという四つの視点です。作品や研究のなかで、それぞれがどのように形になるかを探っています。')}</p></div><ul class="lenses">${[['Thought','思考','Meaning, cognition and philosophy.','意味・認知・哲学。'],['Body','身体','Rhythm, movement and perception.','リズム・動き・知覚。'],['Material','素材','Land, objects and physical design.','大地・物質・製品設計。'],['System','システム','Software, rules and social infrastructure.','ソフトウェア・ルール・社会基盤。']].map(([a,b,c,d])=>`<li><strong>${t(a,b)}</strong><span>${t(c,d)}</span></li>`).join('')}</ul></section>
-<section class="chapter wrap" id="development">${tagged(t('Journal','開発ログ'))}<div class="chapter-head"><h2 id="log-title">${t('Project <em>notes.</em>','活動の<em>記録。</em>')}</h2></div><ol class="journal">${list(log.map(p=>`<li><time datetime="${p.updatedAt}">${p.updatedAt.replaceAll('-','.')}</time>${link(p.update.source,tx(p.update.label))}<span>${tx(p.name)}</span></li>`))}</ol>${notes ? `<div class="resource-links">${notes.links.slice(1).map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div>`:''}</section>
+<section class="chapter wrap" id="development">${tagged(t('Journal','開発ログ'))}<div class="chapter-head"><h2 id="log-title">${t('Project <em>notes.</em>','活動の<em>記録。</em>')}</h2></div><ol class="journal">${journal}</ol>${notes ? `<div class="resource-links">${notes.links.slice(1).map(l=>link(l.url[lang],tx(l.label),'text-link')).join('')}</div>`:''}</section>
 <section class="chapter wrap contact-block" id="contact">${tagged(t('Contact','お問い合わせ'))}<h2 id="contact-title">${t('Get in <em>touch.</em>','ご相談・<em>お問い合わせ。</em>')}</h2><a class="email" href="mailto:contact@jinn-project.com">contact@jinn-project.com</a><div class="resource-links">${link('https://linktr.ee/Jinn_project',t('Social accounts & links','公式リンク集'),'text-link')}${link(t('support/','support/index-ja.html'),t('Support the work','活動を支援する'),'text-link')}${link(github,'GitHub','text-link')}${link('https://note.com/flying_baby',t('Essays on note','noteの論考'),'text-link')}${link('https://suno.com/@flyingbaby',t('Music on Suno','Sunoの楽曲'),'text-link')}${link('https://www.patreon.com/cw/JinnProject','Patreon','text-link')}</div></section>`;
-  const footer = `<footer><div class="wrap"><div class="footer-row">${brand}<nav class="footer-nav" aria-label="${t('Footer','フッター')}">${actions.map(a=>link(a.url,a.label)).join('')}${link(get('map').url[lang],'ThoughtMap')}${link(t('legal/index-en.html','legal/'),t('Commercial disclosure','特定商取引法に基づく表記'))}${link('support/',t('Support / Tips','任意の支援（Tips）'))}</nav></div><div class="footer-line"><span>© 2026 Jinn Project LLC</span>${link('#top',t('Back to top','ページの先頭へ'))}</div></div></footer>`;
+  const footer = `<footer><div class="wrap"><div class="footer-row">${brand}<nav class="footer-nav" aria-label="${t('Footer','フッター')}">${actions.map(a=>link(a.url,a.label)).join('')}${link(get('map').url[lang],'ThoughtMap')}${link(t('legal/index-en.html','legal/'),t('Commercial disclosure','特定商取引法に基づく表記'))}${link(t('support/','support/index-ja.html'),t('Support / Tips','任意の支援（Tips）'))}</nav></div><div class="footer-line"><span>© 2026 Jinn Project LLC</span>${link('#top',t('Back to top','ページの先頭へ'))}</div></div></footer>`;
   return `<!doctype html>\n<html lang="${lang}">\n<head>\n${head}\n</head>\n<body class="corporate"><a class="skip-link" href="#main">${t('Skip to content','本文へ移動')}</a>\n${nav}\n<main id="main">\n${[hero,doors,graph,directory,culture,research,storeBlock,info].join('\n')}\n</main>\n${footer}
 <script src="assets/site.js" defer></script><script type="module" src="assets/music-stats.mjs"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7da53f8ef3544cf0967279ebd140ff89"}'></script></body></html>\n`;

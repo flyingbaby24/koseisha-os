@@ -25,7 +25,7 @@ const WORKS = ["The Wishing Carpet", "Anglo-Saxon Literature", "A Vision of the 
 const L = {
   en: {
     lang: "en", file: "index.html", url: base + "sott/", alt: base + "sott/index-ja.html", locale: "en_US", altLocale: "ja_JP",
-    home: "../", homeTop: "../#projects", tm: "../research/thoughtmap/", sot: "../research/source-of-thought/", atlas: "../research/stratagems/?lang=en", legal: "../legal/", support: "../support/",
+    home: "../", homeTop: "../#projects", tm: "../research/thoughtmap/", sot: "../research/source-of-thought/", atlas: "../research/stratagems/?lang=en", legal: "../legal/index-en.html", support: "../support/",
     title: "Source of Thought Tactics — Thought becomes territory | Jinn Project",
     desc: "Source of Thought Tactics (SoTT) is a network tactics game in development at Jinn Project: works of literature, philosophy and science become units and fight for a 50-node board.",
     ogAlt: "Source of Thought Tactics — a 5 vs 5 battle on the 50-node network board.",
@@ -139,7 +139,7 @@ const L = {
   },
   ja: {
     lang: "ja", file: "index-ja.html", url: base + "sott/index-ja.html", alt: base + "sott/", locale: "ja_JP", altLocale: "en_US",
-    home: "../index-ja.html", homeTop: "../index-ja.html#projects", tm: "../research/thoughtmap/index-ja.html", sot: "../research/source-of-thought/index-ja.html", atlas: "../research/stratagems/", legal: "../legal/", support: "../support/",
+    home: "../index-ja.html", homeTop: "../index-ja.html#projects", tm: "../research/thoughtmap/index-ja.html", sot: "../research/source-of-thought/index-ja.html", atlas: "../research/stratagems/", legal: "../legal/", support: "../support/index-ja.html",
     title: "Source of Thought Tactics — 思想は、領土になる。 | Jinn Project",
     desc: "Source of Thought Tactics（SoTT）は、Jinn Projectが開発中のネットワーク戦術ゲームです。文学・哲学・科学の作品がユニットとなり、50ノードの盤面を奪い合います。",
     ogAlt: "Source of Thought Tactics — 50ノードのネットワーク盤面で戦う5対5の戦闘。",

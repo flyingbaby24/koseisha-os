@@ -53439,6 +53439,61 @@
      "in_title": false
     }
    ]
+  },
+  "j3db8759689de43419f68e1d89254699d": {
+   "fingerprint": "558363bf93949ef02037be0536d6a7da0ad840d8fe34302a6a4adfcc3839932c",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "労働",
+      "消費"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "創作",
+      "作品"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "labor",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    }
+   ]
   }
  }
 }
