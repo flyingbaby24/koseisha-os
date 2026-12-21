@@ -10,6 +10,9 @@ emitted exactly as stored; only derived metadata is added around it.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Mapping
+from functools import lru_cache
+import zlib
 import html
 import json
 import math
@@ -170,13 +173,41 @@ def shard_of(term: str, shards: int) -> int:
     return value % shards
 
 
+class EditionStore(Mapping):
+    """Keep a bounded window of decoded parallel texts. Use the normal quality gates."""
+    def __init__(self, records):
+        self.packed = {}
+        for start in range(0, len(records), 32):
+            batch = edition_pages.load(records[start:start+32])
+            for key, item in batch.items():
+                raw = json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode()
+                self.packed[key] = zlib.compress(raw, 1)
+            del batch
+        self.fetch = lru_cache(maxsize=8)(self._fetch)
+
+    def _fetch(self, name):
+        return json.loads(zlib.decompress(self.packed[name]))
+
+    def __getitem__(self, name):
+        return self.fetch(name)
+
+    def __contains__(self, name):
+        return name in self.packed
+
+    def __iter__(self):
+        return iter(self.packed)
+
+    def __len__(self):
+        return len(self.packed)
+
+
 def build_search(articles, analysis, taxonomy, prefix="") -> dict:
     shards = CFG["search"]["shards"]
     topic_index = {t["id"]: i for i, t in enumerate(taxonomy["topics"])}
     concept_index = {c["id"]: i for i, c in enumerate(taxonomy["concepts"])}
     topics = {t["id"]: t for t in taxonomy["topics"]}
     concepts = {c["id"]: c for c in taxonomy["concepts"]}
-    postings: dict[str, list[int]] = {}
+    buckets: list[dict[str, list[int]]] = [{} for _ in range(shards)]
     docs = []
     for number, article in enumerate(articles):
         t_ids = [t["id"] for t in analysis["topics"][article["id"]]]
@@ -184,16 +215,17 @@ def build_search(articles, analysis, taxonomy, prefix="") -> dict:
         labels = " ".join(f'{topics[t]["ja"]} {topics[t]["en"]}' for t in t_ids) + " " + " ".join(
             f'{concepts[c]["ja"]} {concepts[c]["en"]} {" ".join(concepts[c]["aliases"])}' for c in c_ids)
         for term in terms_of(article["title"] + "\n" + article["text"] + "\n" + labels + "\n" + local_date(article)[:4]):
-            postings.setdefault(term, []).append(number)
+            buckets[shard_of(term, shards)].setdefault(term, []).append(number)
         docs.append([article["id"], article["title"], int(local_date(article).replace("-", "")),
                      [topic_index[t] for t in t_ids], [concept_index[c] for c in c_ids]])
-    buckets: list[dict[str, list[int]]] = [{} for _ in range(shards)]
-    for term in sorted(postings):
-        numbers = postings[term]
-        buckets[shard_of(term, shards)][term] = [numbers[0]] + [b - a for a, b in zip(numbers, numbers[1:])]
     sizes = []
+    count = sum(len(bucket) for bucket in buckets)
     for index, bucket in enumerate(buckets):
-        text = json.dumps(bucket, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for numbers in bucket.values():
+            for i in range(len(numbers)-1, 0, -1):
+                numbers[i] -= numbers[i-1]
+        text = json.dumps(bucket, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+        bucket.clear()
         emit(f"{prefix}data/search/idx/{index:03d}.json", text)
         sizes.append(len(text.encode("utf-8")))
     emit_json(prefix + "data/search/docs.json", {
@@ -202,7 +234,7 @@ def build_search(articles, analysis, taxonomy, prefix="") -> dict:
         "concepts": [[c["id"], c["ja"], c["en"], c["aliases"]] for c in taxonomy["concepts"]],
         "docs": docs,
     })
-    return {"terms": len(postings), "shards": shards, "index_bytes": sum(sizes), "largest_shard_bytes": max(sizes, default=0)}
+    return {"terms": count, "shards": shards, "index_bytes": sum(sizes), "largest_shard_bytes": max(sizes, default=0)}
 
 
 # ------------------------------------------------------------------ atlas layout
@@ -292,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
             "concepts": [{"id": c["id"], "count": c["count"], "in_title": c["in_title"]} for c in analysis["concepts"][r["id"]]],
         } for r in articles}}, compact=False)
 
-    selected_editions = edition_pages.load(articles)
+    selected_editions = EditionStore(articles)
     policy = common.read_json(edition_pages.editions.POLICY, {"literary":[]})
     extracts = common.read_json(edition_tracks.SELECTION, {})
     progress = {}
