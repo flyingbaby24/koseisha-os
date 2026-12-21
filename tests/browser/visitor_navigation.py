@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 WWW = 'https://www.jinn-project.com'
 RIGHTS = 'https://rights.jinn-project.com'
-INTAKE = 'https://jinn-analytics-events.pages.dev/v1/events'
+INTAKE = 'https://events.jinn-project.com/v1/events'
 
 
 def local_responses(roots):
@@ -43,7 +43,7 @@ def journey(browser, serve, lang, width):
         if req.method == 'POST':
             data = req.post_data_json
             events.append({k: data.get(k) for k in ['kind', 'destination', 'path', 'referrer']})
-        return route.fulfill(status=204, headers={'access-control-allow-origin': req.headers['origin']})
+        return route.fulfill(status=204, headers={'access-control-allow-credentials': 'true', 'access-control-allow-origin': req.headers['origin']})
 
     ctx.route('**/*', serve)
     ctx.route(INTAKE, capture)
