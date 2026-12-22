@@ -53823,6 +53823,222 @@
      "in_title": false
     }
    ]
+  },
+  "jec61b72ba1cf46b283882c80e4517acb": {
+   "fingerprint": "896aa55598501366c16f1b8f8a1f02220c2126e1db0babe2a00c1828478ca266",
+   "topics": [
+    {
+     "id": "copyright",
+     "basis": "auto",
+     "keywords": [
+      "許諾",
+      "権利",
+      "ライセンス",
+      "二次創作"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "消費",
+      "経済",
+      "利益",
+      "企業"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI",
+      "生成AI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "copyright",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 13,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 16,
+     "in_title": true
+    },
+    {
+     "id": "consumption",
+     "count": 2,
+     "in_title": true
+    },
+    {
+     "id": "body",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "ethics",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 12,
+     "in_title": false
+    }
+   ]
+  },
+  "j0d42c7a27a044d11977fa4f86ffdb018": {
+   "fingerprint": "ae3bac58fad60890248ff425240264705bed51821c6c86f7bd71a47f3a2a1986",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作",
+      "制作",
+      "表現",
+      "作品"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "労働",
+      "経済",
+      "賃金",
+      "消費"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "creation",
+     "count": 64,
+     "in_title": true
+    },
+    {
+     "id": "labor",
+     "count": 22,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 28,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "jf84bf8083e9d4b0bb1d2753cbd8e14d2": {
+   "fingerprint": "140dc2e71ab8cabebf066bdc78a512fef756118137bbb3774c1e7b10aec0282f",
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "インターネット",
+      "プラットフォーム",
+      "データ"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "サブスク",
+      "循環",
+      "利益",
+      "企業"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "information",
+     "count": 70,
+     "in_title": false
+    },
+    {
+     "id": "copyright",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "platform",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 3,
+     "in_title": false
+    }
+   ]
   }
  }
 }
