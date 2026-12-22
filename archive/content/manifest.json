@@ -6191,6 +6191,24 @@
    "access_basis": "approved_by_owner",
    "revision": 1,
    "access_scope": "public_repository_and_staging"
+  },
+  "j0d42c7a27a044d11977fa4f86ffdb018": {
+   "source_hash": "87a69028c94dbd61ebc9a1d836194fa245998d58d7b7a4bd49880a040d683de5",
+   "published": "2026-12-21T09:49:12Z",
+   "modified": "2026-12-21T09:49:12Z",
+   "managed": "markdown",
+   "access_basis": "approved_by_owner",
+   "revision": 1,
+   "access_scope": "public_repository_and_staging"
+  },
+  "jec61b72ba1cf46b283882c80e4517acb": {
+   "source_hash": "b47f66478c68b0ed74ce62b76ea24315b49c483c7560462fc702489524f0aa5e",
+   "published": "2026-12-21T04:57:01Z",
+   "modified": "2026-12-21T04:57:01Z",
+   "managed": "markdown",
+   "access_basis": "approved_by_owner",
+   "revision": 1,
+   "access_scope": "public_repository_and_staging"
   }
  },
  "source": {
