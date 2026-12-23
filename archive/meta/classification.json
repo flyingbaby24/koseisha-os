@@ -54040,90 +54040,81 @@
     }
    ]
   },
-  "j8cc3081c47b5482e88c57585a5f07747": {
-   "fingerprint": "33f247d6fc8c6a1f70ae68a8ee5dbeb605fb1dff6885fc79e0eac3fa1f669ec2",
+  "jc4d66ce69dd045489ca0fbfae6678293": {
+   "fingerprint": "c667717a6d9c2e0cc5748f151c139c365a31783ef8b690a16e19a564572e72db",
    "topics": [
     {
-     "id": "music",
+     "id": "technology",
      "basis": "auto",
      "keywords": [
-      "音楽",
-      "表現",
-      "作品",
-      "楽曲",
-      "創作"
-     ]
-    },
-    {
-     "id": "culture",
-     "basis": "auto",
-     "keywords": [
-      "芸術",
-      "文化",
-      "宗教",
-      "アート"
+      "デジタル",
+      "プラットフォーム",
+      "SNS",
+      "技術"
      ]
     },
     {
      "id": "economy",
      "basis": "auto",
      "keywords": [
-      "経済",
       "市場",
-      "利益",
+      "経済",
       "労働",
+      "循環",
       "消費"
      ]
     },
     {
-     "id": "technology",
+     "id": "music",
      "basis": "auto",
      "keywords": [
-      "デジタル",
-      "インターネット",
-      "技術"
+      "創作",
+      "作品",
+      "小説",
+      "音楽",
+      "表現"
      ]
     }
    ],
    "concepts": [
     {
-     "id": "music",
-     "count": 71,
+     "id": "market",
+     "count": 17,
      "in_title": true
     },
     {
-     "id": "culture",
-     "count": 15,
+     "id": "approval",
+     "count": 49,
+     "in_title": true
+    },
+    {
+     "id": "platform",
+     "count": 9,
      "in_title": false
     },
     {
      "id": "creation",
-     "count": 46,
+     "count": 84,
      "in_title": false
     },
     {
-     "id": "faith",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "market",
-     "count": 10,
+     "id": "freedom",
+     "count": 9,
      "in_title": false
     },
     {
      "id": "circulation",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "independence",
      "count": 3,
      "in_title": false
     },
     {
-     "id": "institution",
-     "count": 5,
-     "in_title": false
-    },
-    {
-     "id": "existence",
-     "count": 14,
+     "id": "culture",
+     "count": 6,
      "in_title": false
     }
    ]

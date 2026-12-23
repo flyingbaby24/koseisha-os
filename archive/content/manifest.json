@@ -6210,10 +6210,10 @@
    "revision": 1,
    "access_scope": "public_repository_and_staging"
   },
-  "j8cc3081c47b5482e88c57585a5f07747": {
-   "source_hash": "52703f6c5d7532e75433c520613d69f79ce2473881bd83f385d883b100747f2e",
-   "published": "2026-12-22T22:55:21Z",
-   "modified": "2026-12-22T22:55:21Z",
+  "jc4d66ce69dd045489ca0fbfae6678293": {
+   "source_hash": "28c90700dda033d63ddfc84f766a84366fc0ca0c4e395caaa8898f6864b5eb5c",
+   "published": "2026-12-22T13:02:34Z",
+   "modified": "2026-12-22T13:02:34Z",
    "managed": "markdown",
    "access_basis": "approved_by_owner",
    "revision": 1,
