@@ -54039,6 +54039,85 @@
      "in_title": false
     }
    ]
+  },
+  "jcc9117fdd3d24e59a9e66771d6f63554": {
+   "fingerprint": "e8b91c348657bc1e8e956b915b2a29195e9dcbd30e319aa3f11718645b9d39cf",
+   "topics": [
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "アルゴリズム",
+      "情報社会",
+      "技術",
+      "インターネット",
+      "SNS"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "消費",
+      "市場",
+      "経済",
+      "投資",
+      "循環"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "表現",
+      "作品",
+      "音楽"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "algorithm",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 14,
+     "in_title": true
+    },
+    {
+     "id": "information",
+     "count": 35,
+     "in_title": true
+    },
+    {
+     "id": "consumption",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "life-death",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 36,
+     "in_title": false
+    }
+   ]
   }
  }
 }
