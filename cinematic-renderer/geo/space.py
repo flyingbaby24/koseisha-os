@@ -9,7 +9,7 @@ Every point is a registered work. Position rules (also written to build/provenan
   waiting   registered works that have neither. They get no invented place: in the last
             scene they arrive from outside.
 """
-import gzip, hashlib, json, subprocess, sys
+import gzip, hashlib, json, re, subprocess, sys
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -211,28 +211,47 @@ def font(size, weight='Light'):
 
 ROTATE = set('ー—―−-~〜～…‥「」『』（）()［］[]【】〈〉《》“”"→←＝=:：')
 
-def column(draw_on, x, y, s, f, size, fill, step=1.08, limit=None):
-    """Vertical Japanese typesetting that does not depend on optional shaping libraries."""
+WORD = re.compile(r"[!-~\u00a1-\u024f\u2018-\u201d\u2013]*[A-Za-z0-9\u00c0-\u024f][!-~\u00a1-\u024f\u2018-\u201d\u2013]*|\\s+|.", re.S)
+
+
+def column(draw_on, x, y, s, f, size, fill, step=1.08, limit=None, end=''):
+    """Vertical Japanese typesetting that does not depend on optional shaping libraries.
+    Latin words are set with their own widths and turned as a whole; lines break between words.
+    Returns the position reached and the text that did not fit."""
     from PIL import Image as I, ImageDraw as D
-    n = 0
-    for ch in s:
-        if limit and y+size > limit: break
-        if ch in ' \u3000': y += size*.5; continue
-        t = I.new('L', (size*2, size*2)); D.Draw(t).text((size, size), ch, font=f, fill=255, anchor='mm')
-        if ch in ROTATE or ch.isascii() and ch.isalnum(): t = t.rotate(-90)
-        dx, dy = (int(size*.55), -int(size*.55)) if ch in '、。，．' else (int(size*.12), -int(size*.12)) if ch in 'っゃゅょッャュョぁぃぅぇぉァィゥェォ' else (0, 0)
-        draw_on.paste(fill, (int(x-size+dx), int(y-size/2+dy)), t); y += size*(.62 if ch.isascii() and ch.isalnum() else .99 if ch in '—―' else step); n += 1
-    return y
+    def size_of(w):
+        if w.isspace(): return size*.42
+        if w.isdigit() and len(w) < 3: return size*step
+        if len(w) > 1 or w.isascii() and w.isalnum(): return f.getlength(w)+size*.10
+        return size*(.99 if w in '—―' else step)
+    words = WORD.findall(s); room = (limit or 1e9)-y+size/2; at = np.cumsum([0]+[size_of(w) for w in words]); n = len(words)
+    if at[-1] > room:
+        n = int(np.searchsorted(at, room-(size if end else 0), 'right'))-1
+        while n > 1 and (words[n-1].isspace() or end and words[n-1] in '、。，．「『（'): n -= 1
+        if n < 1:   # a word longer than the whole column is cut where the column ends
+            k = max([1]+[k for k in range(1, len(words[0])) if size_of(words[0][:k]) <= room-(size if end else 0)]); words[:1] = [words[0][:k], words[0][k:]]; at = np.array([0, size_of(words[0])]); n = 1
+        elif not end:
+            if words[n] in '、。，．': n += 1   # hanging punctuation
+            while 1 < n < len(words) and words[n] in '、。，．」』）】ー々！？っゃゅょッャュョぁぃぅぇぉァィゥェォ': n -= 1
+    top = y-size/2
+    for w, a in zip(words[:n]+[end]*(n < len(words) and bool(end)), at):
+        if w.isspace(): continue
+        run = len(w) > 1 or w.isascii() and w.isalnum(); flat = w.isdigit() and len(w) < 3; L = int(f.getlength(w))+size*2 if run and not flat else size*2
+        t = I.new('L', (L, size*2)); D.Draw(t).text((L/2, size), w, font=f, fill=255, anchor='mm')
+        if run and not flat or w in ROTATE: t = t.transpose(I.Transpose.ROTATE_270)
+        dx, dy = (int(size*.55), -int(size*.55)) if w in '、。，．' else (int(size*.12), -int(size*.12)) if w in 'っゃゅょッャュョぁぃぅぇぉァィゥェォ' else (0, 0)
+        draw_on.paste(fill, (int(x-t.width/2+dx), int(top+a+size_of(w)/2-t.height/2+dy)), t)
+    return top+at[n]+size/2, ''.join(words[n:]).lstrip()
 
 
-def slips(ids, W, D, med, w=64, h=256):
+def slips(ids, W, D, med, w=128, h=512):
     """A strip of the real article for every text: title and opening lines, set vertically."""
-    tx = [j for j in range(len(ids)) if med[j] == 0]; n = 32; rows = -(-len(tx)//n); sheet = Image.new('L', (n*w, rows*h)); f1, f2 = font(15, 'Regular'), font(7, 'Regular')
+    tx = [j for j in range(len(ids)) if med[j] == 0]; n = 40; rows = -(-len(tx)//n); sheet = Image.new('L', (n*w, rows*h)); f1, f2 = font(30, 'Regular'), font(14, 'Regular')
     for c, j in enumerate(tx):
         a = article(D[ids[j]]['url'].rstrip('/').rsplit('/', 1)[1]); t = Image.new('L', (w, h))
-        column(t, 50, 14, W[ids[j]]['title'], f1, 15, 255, limit=h-6)
-        body = ''.join(l for l in a['lines'] if l != a['title']); per = 30
-        for q in range(4): column(t, 32-q*9, 16+q*3, body[q*per:(q+1)*per], f2, 7, 150, limit=h-6)
+        column(t, 103, 30, W[ids[j]]['title'], f1, 30, 255, limit=h-18, end='…')
+        rest = '\u3000'.join(re.sub(r'https?://\S+', '', l) for l in a['lines'] if l != a['title']).strip()[:900]
+        for q in range(4): _, rest = column(t, 68-q*17, 32+q*6, rest, f2, 14, 150, limit=h-18)
         sheet.paste(t, (c % n*w, c//n*h))
     sheet.save(BUILD/'slips.png')
     (BUILD/'slips.json').write_text(json.dumps(dict(cols=n, rows=rows, index={str(j): c for c, j in enumerate(tx)})))
