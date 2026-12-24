@@ -22,7 +22,7 @@ test('films wait for the visitor: no autoplay, no preload, lazy poster, sound on
     const found = videos(read(page));
     assert.equal(found.length, data().films.filter(f => f.status === 'published').length);
     for (const v of found) {
-      assert.match(v, / controls playsinline preload="none" width="\d+" height="\d+" data-poster="/);
+      assert.match(v, / controls playsinline preload="none" width="\d+" height="\d+" style="--ar:\d+\/\d+" data-poster="/);
       assert.doesNotMatch(v, /autoplay|muted|loop| poster=/);
     }
   }

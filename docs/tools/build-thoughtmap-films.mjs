@@ -66,7 +66,7 @@ function film(f, lang, base) {
   const t = TEXT[lang], other = lang === 'ja' ? 'en' : 'ja', id = `film-${f.slug}`;
   const src = esc(mediaUrl(base, f.media[lang].videoKey)), title = esc(f.title[lang]);
   return `      <article class="film" id="${id}" aria-labelledby="${id}-title">
-        <video controls playsinline preload="none" width="${f.width}" height="${f.height}" data-poster="${esc(f.media[lang].poster)}" aria-label="${t.player(title)}"><source src="${src}" type="video/mp4"><a href="${src}">${t.open}</a></video>
+        <video controls playsinline preload="none" width="${f.width}" height="${f.height}" style="--ar:${f.width}/${f.height}" data-poster="${esc(f.media[lang].poster)}" aria-label="${t.player(title)}"><source src="${src}" type="video/mp4"><a href="${src}">${t.open}</a></video>
         <p class="film-error" role="alert" hidden>${t.error}</p>
         <div class="film-text">
           <h3 id="${id}-title">${title}<span lang="${other}">${esc(f.title[other])}</span></h3>

@@ -5,7 +5,8 @@
 
 /* Films. Generated from films.json by docs/tools/build-thoughtmap-films.mjs. */
 .film+.film{margin-top:90px}
-.film video{display:block;width:100%;height:auto;max-height:calc(100svh - var(--header) - 40px);background:#000;border:1px solid var(--line)}
+/* As wide as the column, but never taller than the window below the header. */
+.film video{display:block;width:min(100%,calc((100svh - var(--header) - 40px)*var(--ar)));height:auto;background:#000;border:1px solid var(--line)}
 .film video:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .film-error{margin:12px 0 0;padding:12px 14px;border:1px solid var(--gold)}
 .film-text{display:grid;grid-template-columns:1.1fr .9fr;gap:20px 8vw;margin-top:30px}
