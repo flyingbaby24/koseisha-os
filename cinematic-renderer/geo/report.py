@@ -2,7 +2,7 @@
 import csv, json
 from . import BUILD, OUT, film_config
 
-RULE = dict(meaning='意味ベクトルによる配置', wordless='歌詞のない曲：音響ベクトルによる島', track='MV：同じ録音の曲の位置', waiting='第6幕で外から到来')
+RULE = dict(meaning='意味ベクトルによる配置', wordless='歌詞のない曲：音響ベクトルによる島', track='MV：同じ録音の曲の位置', waiting='終盤に外から到来')
 KIND = dict(text='文章', music='音楽', video='映像', sculpture='立体')
 
 
