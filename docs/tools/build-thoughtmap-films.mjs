@@ -8,7 +8,7 @@
 //        ffmpeg -i master.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow
 //          -crf 27 -maxrate 8M -bufsize 16M -x264-params chroma-qp-offset=-4:aq-mode=3
 //          -pix_fmt yuv420p -g 120 -c:a copy -movflags +faststart web.mp4
-//   2. Upload it to the music-video bucket on R2. Video files never go into this repository.
+//   2. Upload it to R2 under videos/ (served by media.jinn-project.com). Video files never go into this repository.
 //      Give a changed file a new key: viewers may have the old one cached.
 //   3. Put a poster per language (1280x720 WebP, up to 100 KB) in docs/research/thoughtmap/films/.
 //   4. Append one entry to films.json (status "draft" keeps it off the page) and run this script.

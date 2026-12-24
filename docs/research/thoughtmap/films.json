@@ -1,5 +1,5 @@
 {
-  "mediaBaseUrl": "https://pub-14a29b5d61e944bfa82071f29c1817f1.r2.dev",
+  "mediaBaseUrl": "https://media.jinn-project.com",
   "films": [
     {
       "slug": "the-geography-of-thought",
@@ -22,8 +22,8 @@
       "width": 1280,
       "height": 720,
       "media": {
-        "ja": { "videoKey": "films/the-geography-of-thought-ja-720p.mp4", "poster": "films/the-geography-of-thought-ja.webp" },
-        "en": { "videoKey": "films/the-geography-of-thought-en-720p.mp4", "poster": "films/the-geography-of-thought-en.webp" }
+        "ja": { "videoKey": "videos/the-geography-of-thought-ja-720p.mp4", "poster": "films/the-geography-of-thought-ja.webp" },
+        "en": { "videoKey": "videos/the-geography-of-thought-en-720p.mp4", "poster": "films/the-geography-of-thought-en.webp" }
       }
     }
   ]

@@ -28,7 +28,7 @@ test('films wait for the visitor: no autoplay, no preload, lazy poster, sound on
   }
 });
 
-test('each page plays its own language version from the music-video bucket', () => {
+test('each page plays its own language version from R2', () => {
   const { mediaBaseUrl, films } = data();
   for (const [lang, page] of Object.entries(PAGES)) {
     const html = read(page), other = lang === 'ja' ? 'en' : 'ja';
