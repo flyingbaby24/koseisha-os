@@ -1,6 +1,0 @@
-# Fetched works, derived vectors and rendered media never enter version control.
-data/
-build/
-output/
-.venv
-__pycache__/
