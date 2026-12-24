@@ -202,7 +202,10 @@ def font(size, weight='Light'):
     import os
     for f, n in (('/usr/share/fonts/opentype/noto/NotoSerifCJK-%s.ttc' % weight, 0), ('/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc', 0),
                  (r'C:\Windows\Fonts\NotoSerifJP-VF.ttf', 0), (r'C:\Windows\Fonts\yuminl.ttf' if weight != 'Regular' else r'C:\Windows\Fonts\yumin.ttf', 0), (r'C:\Windows\Fonts\yumin.ttf', 0), (r'C:\Windows\Fonts\msmincho.ttc', 0)):
-        if os.path.exists(f): return ImageFont.truetype(f, size, index=n)
+        if os.path.exists(f):
+            face = ImageFont.truetype(f, size, index=n)
+            if f.endswith('-VF.ttf'): face.set_variation_by_axes([400 if weight == 'Regular' else 300])   # a variable font opens at its thinnest weight
+            return face
     raise SystemExit('A Japanese serif font is required (Noto Serif CJK / Yu Mincho)')
 
 

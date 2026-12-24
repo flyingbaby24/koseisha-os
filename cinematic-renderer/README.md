@@ -6,6 +6,8 @@ ThoughtMapの公開版データから、映像作品「The Geography of Thought 
 
 前提は Python 3.11以上、PATHの通った `ffmpeg` と `curl` です。
 
+このフォルダは `10_ThoughtMap` と同じ階層（`koseisha-os` の直下）に置いてください。遠景に使う研究地図をそこから読みます。
+
 1. `setup.bat` を1回実行します。最後に表示される `Device:` がRTX、`encoder:` が `h264_nvenc` ならGPUで動いています。
 2. `render.bat` を実行します。英語版と日本語版の90秒が `output` にできます。
 
