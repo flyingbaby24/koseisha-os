@@ -1,0 +1,30 @@
+{
+  "mediaBaseUrl": "https://pub-14a29b5d61e944bfa82071f29c1817f1.r2.dev",
+  "films": [
+    {
+      "slug": "the-geography-of-thought",
+      "status": "published",
+      "title": { "ja": "思考の地形", "en": "The Geography of Thought" },
+      "description": {
+        "ja": "ThoughtMapに登録された2,458件の創作物と、作品どうしの実際の関係性を素材として制作した、90秒の映像作品です。",
+        "en": "A 90-second film made from the 2,458 works registered in ThoughtMap and the actual relationships between them."
+      },
+      "note": {
+        "ja": "水面、空、光、細かな塵は演出です。",
+        "en": "The water, sky, light and fine dust are artistic additions."
+      },
+      "music": {
+        "title": { "ja": "唯我有郷", "en": "Only Where I Am" },
+        "url": "https://portfolio.jinn-project.com/music/#track?id=2775aab45c8a22a0b799"
+      },
+      "year": 2026,
+      "duration": 90,
+      "width": 1280,
+      "height": 720,
+      "media": {
+        "ja": { "videoKey": "films/the-geography-of-thought-ja-720p.mp4", "poster": "films/the-geography-of-thought-ja.webp" },
+        "en": { "videoKey": "films/the-geography-of-thought-en-720p.mp4", "poster": "films/the-geography-of-thought-en.webp" }
+      }
+    }
+  ]
+}
