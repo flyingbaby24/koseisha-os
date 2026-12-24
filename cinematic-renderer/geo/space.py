@@ -218,7 +218,7 @@ def column(draw_on, x, y, s, f, size, fill, step=1.08, limit=None):
         t = I.new('L', (size*2, size*2)); D.Draw(t).text((size, size), ch, font=f, fill=255, anchor='mm')
         if ch in ROTATE or ch.isascii() and ch.isalnum(): t = t.rotate(-90)
         dx, dy = (int(size*.55), -int(size*.55)) if ch in '、。，．' else (int(size*.12), -int(size*.12)) if ch in 'っゃゅょッャュョぁぃぅぇぉァィゥェォ' else (0, 0)
-        draw_on.paste(fill, (int(x-size+dx), int(y-size/2+dy)), t); y += size*(step if not (ch.isascii() and ch.isalnum()) else .62); n += 1
+        draw_on.paste(fill, (int(x-size+dx), int(y-size/2+dy)), t); y += size*(.62 if ch.isascii() and ch.isalnum() else .99 if ch in '—―' else step); n += 1
     return y
 
 
@@ -277,7 +277,7 @@ def media(stops, R, C):
                     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(L), '-i', str(src), '-vf', 'fps=30,scale=540:960:force_original_aspect_ratio=decrease,pad=540:960:-1:-1', '-q:v', '3', str(fd/'%04d.jpg')], check=True)
                 s['interval'] = [t0, t0+L]
             else: Image.open(DATA/'covers'/w['preview'].rsplit('/', 1)[1]).convert('RGB').resize((768, 768), Image.LANCZOS).save(d/f'{n}-image.png')
-            im = Image.new('L', (900, 64)); from PIL import ImageDraw; ImageDraw.Draw(im).text((450, 32), w['title'], font=font(30, 'Light'), fill=255, anchor='mm')
+            im = Image.new('L', (900, 64)); from PIL import ImageDraw; ImageDraw.Draw(im).text((6, 32), w['title'], font=font(34, 'Regular'), fill=255, anchor='lm')
         im.save(d/f'{n}-text.png')
     (d/'route.json').write_text(json.dumps(stops, ensure_ascii=False), 'utf8')
 

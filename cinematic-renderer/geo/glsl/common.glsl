@@ -16,8 +16,9 @@ vec3 oil(float x){   // liquid light: a closed loop of five pigments, dark - lig
   x = fract(x)*5.; int i = int(x); return lin(mix(q[i], q[(i+1)%5], smoothstep(0., 1., fract(x)))); }
 uniform vec2 vpr;    // size of the current target
 #ifdef FRAG
-float turn(){        // ink turns to paper as a front that soaks through, not as a cross-fade
-  vec2 q = gl_FragCoord.xy/vpr; float n = fbm(q*vec2(3.2,1.8)+4.)*.75+fbm(q*vec2(17.,9.6))*.25; return smoothstep(-.09, .09, smoothstep(.30,.62,dawn)*1.3-.15-n); }
+float turn_ = -1.;
+float turn(){ if(turn_ >= 0.) return turn_;       // ink turns to paper as a front that soaks through, not as a cross-fade
+  vec2 q = gl_FragCoord.xy/vpr; float n = fbm(q*vec2(3.2,1.8)+4.)*.75+fbm(q*vec2(17.,9.6))*.25; turn_ = smoothstep(-.09, .09, smoothstep(.30,.62,dawn)*1.3-.15-n); return turn_; }
 vec3 PAPER(){ return mix(lin(vec3(.040,.040,.044)), lin(vec3(.925,.900,.845)), turn()); }
 vec3 INK(){ return mix(lin(vec3(.86,.83,.76)), lin(vec3(.085,.085,.10)), turn()); }
 #else
@@ -44,7 +45,7 @@ float fogk(){ return
 #if LOOK == 1
   .0065;
 #else
-  mix(.020, .0072, smoothstep(.45,1.,dawn));
+  mix(.020, .0044, smoothstep(.45,1.,dawn));
 #endif
 }
 vec3 fog(vec3 c, vec3 p){ vec3 d = p-eye; float l = length(d); return mix(sky(normalize(vec3(d.x, max(d.y,0.)*.4, d.z))), c, exp(-l*fogk())); }

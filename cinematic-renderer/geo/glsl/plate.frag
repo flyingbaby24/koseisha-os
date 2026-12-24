@@ -11,7 +11,8 @@ void main(){ vec2 q = vec2(u.x, 1.-u.y); float day = smoothstep(.55,1.,dawn), n 
 #endif
   } else { vec3 c = lin(textureLod(img, q, blur).rgb); float g = dot(c, vec3(.3,.55,.15)); vec2 m = min(u, 1.-u); float f = kind < 1.5 ? .10 : .05; float edge = smoothstep(0., f, m.x+(n-.5)*.05)*smoothstep(0., f, m.y+(n-.5)*.05);
 #if LOOK == 1
-    float ink = clamp(mix(pow(g, .55)*1.12, 1.02-pow(g, .55)*1.12, turn()), 0., 1.); ink = clamp(ink+(vnoise(gl_FragCoord.xy*.55)-.5)*.20*smoothstep(.0,.3,ink), 0., 1.); e = INK()*ink*edge*dev; al = edge*dev*mix(.94, max(ink, .05), turn()); 
+    float ink = clamp(mix(pow(g, .55)*1.12, 1.02-pow(g, .55)*1.12, turn()), 0., 1.); ink = clamp(ink+(vnoise(gl_FragCoord.xy*.55)-.5)*.20*smoothstep(.0,.3,ink), 0., 1.); e = INK()*ink*edge*dev; al = edge*dev*mix(.94, max(ink, .05), turn());
+    float life = smoothstep(1.3, .15, blur)*smoothstep(.55, 1., alpha); e = mix(e, c*edge*dev*.97, life); al = mix(al, edge*dev*.97, life);   // colour returns only to the work being visited 
 #elif LOOK == 2
     vec3 p = oil(.08+g*1.1+time*.015)*(.25+1.2*pow(g,.6)); c = mix(c, p, .62); al = edge*dev*.96; e = c*al;
 #else

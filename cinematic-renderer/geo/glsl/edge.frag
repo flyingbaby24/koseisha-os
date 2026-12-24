@@ -12,7 +12,7 @@ void main(){
   } else { float head = age, tail = (head-s)*2.6; float on = step(0., head-s)*step(0., age); float pulse = on*exp(-max(tail,0.)*3.4)*smoothstep(1.55, 1., age); float line = on*.26*exp(-max(age-1.,0.)*.42);
     float v = weight.x*(pulse*1.25+line)*(.55+.45*P.w); al = soft*v*exp(-dist*.010);
 #if LOOK == 1
-    vec3 q = mix(INK(), lin(vec3(.66,.17,.09)), clamp(pulse*1.4, 0., 1.)); e = q*al;
+    vec3 q = mix(INK(), mix(lin(vec3(.96,.24,.12)), lin(vec3(.66,.15,.08)), turn()), clamp(pulse*2.2, 0., 1.)); e = q*al;
 #elif LOOK == 2
     e = oil(P2.z+s*.45+time*.03)*al*2.1; al *= .35;
 #else

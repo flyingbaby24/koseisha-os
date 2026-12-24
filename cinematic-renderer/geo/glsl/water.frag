@@ -19,15 +19,15 @@ void main(){
 #if LOOK == 0
   vec2 off = clamp(n.xz*vec2(1.,-1.)*.62/(1.+tw*.045), -.08, .08); vec4 m = texture(mirror_, uv+off)*.40+texture(mirror_, uv+off+vec2(0,.0035))*.35+texture(mirror_, uv+off-vec2(0,.007))*.25;
   vec3 rd = reflect(dir, n); rd.y = abs(rd.y); vec3 rf = sky(normalize(rd))*(1.-m.a)+m.rgb;
-  vec3 body = mix(lin(vec3(.012,.020,.028)), lin(vec3(.17,.29,.34)), smoothstep(.25,1.,dawn)); vec3 trans = exp(-under*vec3(1.05,.62,.55));
-  vec3 below = mix(body, texture(scene, clamp(uv+off*.35, 0., 1.)).rgb, trans); float c = clamp(dot(-dir, n), 0., 1.), F = .10+.90*pow(1.-c, 2.6);
+  vec3 body = mix(lin(vec3(.012,.020,.028)), lin(vec3(.12,.25,.31)), smoothstep(.25,1.,dawn)); vec3 trans = exp(-under*vec3(1.15,.60,.50));
+  vec3 below = mix(body, texture(scene, clamp(uv+off*.35, 0., 1.)).rgb, trans); float c = clamp(dot(-dir, n), 0., 1.), F = .06+.94*pow(1.-c, 3.6);
   vec3 col = mix(below, rf, F) + crest*mix(lin(vec3(.30,.38,.44)), lin(vec3(.95,.86,.78)), dawn)*.055*lod;
 #elif LOOK == 1
   vec2 warp = p.xz+vec2(fbm(p.xz*.35+time*.02), fbm(p.xz*.35+9.-time*.02))*2.6; float rings = 0.;
-  for(int i=0;i<nrip;i++){ float r = length(warp-rip[i].xy-1.1), age = rip[i].z, R = age*1.05+.2, k = r*(5.2-min(age,16.)*.17); float in_ = smoothstep(R, R-.9, r)*rip[i].w*exp(-age*.055);
+  for(int i=0;i<nrip;i++){ float r = length(warp-rip[i].xy-1.1), age = rip[i].z, R = age*1.05+.2, k = r*(5.2-min(age,16.)*.17)/(1.+max(length(rip[i].xy-eye.xz)-8., 0.)*.055); float in_ = smoothstep(R, R-.9, r)*min(rip[i].w, 1.)*exp(-age*.055);
     float f = abs(fract(k-.5)-.5)/max(fwidth(k), 1e-4); rings = max(rings, in_*(1.-smoothstep(.4, 1.5+.7*vnoise(warp*2.), f))*(.35+.65*vnoise(warp*.9+rip[i].xy))); }
   vec4 m = texture(mirror_, uv+n.xz*.12*lod); float bleed = smoothstep(.55,.0,under)*(.25+.35*fbm(p.xz*4.)); vec3 wash = mix(PAPER(), INK(), (.045+.05*fbm(warp*.4))*mix(.35, 1., turn()));
-  vec3 col = mix(wash, INK(), clamp(rings*.85*mix(1.,.25,smoothstep(40.,120.,tw))+bleed*.5, 0., .92)); col = col*(1.-m.a*.32)+m.rgb*.32; col = mix(col, texture(scene, uv).rgb, exp(-under*3.2)*.75);
+  vec3 col = mix(wash, INK(), clamp(rings*.85*mix(1.,.45,smoothstep(50.,140.,tw))+bleed*.5, 0., .92)); col = col*(1.-m.a*.32)+m.rgb*.32; col = mix(col, texture(scene, uv).rgb, exp(-under*3.2)*.75);
 #else
   float f = phase*.50+.12*n0; vec4 m = texture(mirror_, uv+clamp(g*.18,-.05,.05)); float ener = clamp(total*.75, 0., 1.);
   float moire = .5+.5*sin(phase*13.+n0*3.); vec3 liquid = oil(.04+f*.55+time*.011+length(p.xz)*.006)*(.16+.95*ener)*(.72+.28*moire*lod*3.); vec3 deep = oil(.02+n0*.10)*.10;

@@ -15,8 +15,9 @@ ThoughtMapの公開版データから、映像作品「The Geography of Thought 
 | `render.bat refresh` | ThoughtMapの最新の公開版を読み直し、空間から作り直す |
 | `render.bat proto` | 3方向の試作と比較映像 |
 | `render.bat still 30` | 30秒地点を静止画で確認 |
+| `render.bat thumbs` | サムネイル候補を出力 |
 
-表現の方向は環境変数 `LOOK` で変わります（`tide` / `suminagashi` / `liquid`）。
+表現の方向は環境変数 `LOOK` で変わります。`suminagashi`（墨流し、完成候補で採用）、`tide`（潮汐）、`liquid`（液体光）の3つです。
 
 ## 構成
 

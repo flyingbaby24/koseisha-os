@@ -98,10 +98,10 @@ class Engine:
         if 'rip' in s.p['water']: s.p['water']['rip'].write(np.vstack([st['rip'], np.zeros((28-len(st['rip']), 4))]).astype('f4').tobytes())
         s.full['water'].render(moderngl.TRIANGLES, 3); s.f_lit.use(); s.f_lit.depth_mask = False; g.enable(moderngl.DEPTH_TEST); s.sprites(st, vp, 0., 1.); g.disable(moderngl.DEPTH_TEST); s.f_lit.depth_mask = True
         src = s.lit
-        for a, b, fa, fb in s.b:
+        for a, b, fa, fb in s.b if st['bloom'] > 0 else []:
             ww, hh = a.size; fa.use(); g.viewport = (0, 0, ww, hh); src.use(0); s.set('blur', src=0, step_=(1.4/ww, 0.), knee=st['knee'] if src is s.lit else 0.); s.full['blur'].render(moderngl.TRIANGLES, 3); fb.use(); a.use(0); s.set('blur', step_=(0., 1.4/hh), knee=0.); s.full['blur'].render(moderngl.TRIANGLES, 3); src = b
         s.f_out.use(); g.viewport = (0, 0, w, h); s.lit.use(0)
         for n, q in enumerate(s.b): q[1].use(1+n)
         if s.title: s.title.use(4)
-        s.set('final', src=0, b0=1, b1=2, b2=3, title=4, exposure=st['exposure'], bloom=st['bloom'], fade=st['fade'], title_a=st['title'] if s.title else 0., title_box=st['title_box'], frame=float(st['frame'] % 997), vign=st['vign'], white=0.); s.full['final'].render(moderngl.TRIANGLES, 3)
+        s.set('final', src=0, b0=1, b1=2, b2=3, title=4, exposure=st['exposure'], bloom=st['bloom'], fade=st['fade'], title_a=st['title'] if s.title else 0., title_box=st['title_box'], frame=float(st['frame'] % 997), vign=st['vign'], wash=st['wash']); s.full['final'].render(moderngl.TRIANGLES, 3)
         return s.f_out.read(components=3, alignment=1)

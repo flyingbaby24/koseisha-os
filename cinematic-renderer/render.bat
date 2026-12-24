@@ -3,13 +3,15 @@ rem  render.bat            finished film (EN and JA titles) from the data alread
 rem  render.bat refresh    read the current ThoughtMap release first, then rebuild everything
 rem  render.bat proto      three prototypes and the comparison film
 rem  render.bat still 30   one frame at 30 s, for checking direction changes
+rem  render.bat thumbs     thumbnail candidates
 chcp 65001 >nul
 cd /d "%~dp0"
 set PYTHONUTF8=1
 set PY=.venv\Scripts\python
 if not exist %PY%.exe (echo Run setup.bat first. & pause & exit /b 1)
-if "%LOOK%"=="" set LOOK=tide
+if "%LOOK%"=="" set LOOK=suminagashi
 if /i "%1"=="still" (%PY% -m geo.render still --cut film --look %LOOK% --at %2 && start "" build\stills & exit /b)
+if /i "%1"=="thumbs" (%PY% -m geo.render thumbs --cut film --look %LOOK% && start "" output\thumbnails & exit /b)
 if /i "%1"=="refresh" (
   %PY% -m geo.fetch --refresh || goto fail
   rmdir /s /q build\plates 2>nul

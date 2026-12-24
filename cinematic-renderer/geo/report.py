@@ -1,5 +1,5 @@
 """Writes the record of the real data used and the measured checks as Markdown. Usage: python -m geo.report"""
-import collections, json
+import csv, json
 from . import BUILD, OUT, film_config
 
 RULE = dict(meaning='意味ベクトルによる配置', wordless='歌詞のない曲：音響ベクトルによる島', track='MV：同じ録音の曲の位置', waiting='第6幕で外から到来')
@@ -20,6 +20,11 @@ def main():
     src = {'registered': '登録済み', 'computed from registered vectors': '登録ベクトルから計算', 'same recording': '同じ録音', 'route': '経路'}
     for x in sorted(P['relation_list'], key=lambda x: (x['source'] != 'registered', -x['value'])): o.append(f"| {esc(x['a_title'])} | {esc(x['b_title'])} | {x['value']:.3f} | {src[x['source']]} |")
     o += ['', f"## 映像に登場する全作品（{len(P['works_shown']):,}件）", '', '| 媒体 | 作品 | 置き方 |', '|---|---|---|'] + [f"| {KIND[w['medium']]} | [{esc(w['title']).replace('[', '(').replace(']', ')')}]({w['url']}) | {RULE[w['rule']]} |" for w in P['works_shown']]
+    names = ['frame', 'time', 'eye_x', 'eye_y', 'eye_z', 'look_x', 'look_y', 'look_z', 'fov', 'water', 'dawn', 'works_in_view', 'ripples', 'low', 'mid', 'high', 'strike', 'loud', 'bright', 'width']
+    for f in sorted(BUILD.glob('log-film-*.npy')):   # the camera and the sound that drove it, for every rendered frame
+        import numpy as np
+        with open(OUT/f'camera-path-{f.stem[9:]}.csv', 'w', newline='', encoding='utf-8') as h:
+            w = csv.writer(h); w.writerow(names); [w.writerow([int(q[0]), f'{q[0]/60:.4f}', *(f'{x:.4f}' for x in q[1:])]) for q in np.load(f)]
     (OUT/'data-record.md').write_text('\n'.join(o)+'\n', 'utf8'); v = ['# 検証結果', '']
     for f in sorted(BUILD.glob('verify-*.json')):
         if not (OUT/(f.stem[7:]+'.mp4')).exists(): continue

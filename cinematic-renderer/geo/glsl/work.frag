@@ -25,14 +25,14 @@ void main(){
 #elif LOOK == 2
     al = edge*(.18+.6*t); e = (oil(.40+id_*.2)*.18*paper+vec3(1.,.93,.78)*t*.85)*edge;
 #else
-    al = edge*mix(.30+.5*t, .82, day); e = edge*mix(lin(vec3(.36,.38,.40))*.35*paper+lin(vec3(1.,.92,.80))*t*.95, lin(vec3(.93,.90,.85))*paper*(1.-.75*t)*.72, day);
+    al = edge*mix(.30+.5*t, .82, day); e = edge*mix(lin(vec3(.36,.38,.40))*.35*paper+lin(vec3(1.,.92,.80))*t*.95, lin(vec3(.95,.92,.87))*paper*(1.-.75*t)*mix(.30, .92, smoothstep(.0, .9, u.y))*mix(.75, 1.05, fract(id_*7.)), day);
 #endif
   } else if(med < 1.5){    // music: a membrane whose outline is the work's own registered 16-step loudness
     float r = length(c), th = atan(c.y, c.x)/(2.*PI)+.5; float v = texture(rhythm, vec2(abs(fract(th+time*.012+id_)*2.-1.)*.9375+.03125, sl.x)).r; float l = 0., thin = mix(.10, 1., smoothstep(16., 150., px))*mix(1., .55, smoothstep(200., 420., px));
     for(int i=0;i<4;i++){ float R = .40+.135*float(i)+(v-.5)*(.05+.05*float(i))*(1.+.6*snd.y); l += ring(r, R, .007, s*1.1)*(1.-.20*float(i))*thin; }
     vec3 cv = auv.x < 0. ? k : lin(texture(covers, auv).rgb); float disc = smoothstep(.36, .30, r)*smoothstep(4., 16., px);
 #if LOOK == 1
-    al = clamp(l*.85+disc*mix(pow(dot(cv,vec3(.3,.6,.1)),.6), 1.-dot(cv,vec3(.3,.6,.1)), turn())*.75, 0., 1.); e = INK()*al;
+    float g = dot(cv,vec3(.3,.6,.1)), dk = disc*mix(.80, .75, turn()), im = mix(mix(.62, pow(g,.95)*.72, smoothstep(14., 70., px)), 1.-g, turn()); al = clamp(l*.85+dk*mix(1., im, turn()), 0., 1.); e = INK()*clamp(l*.85+dk*im, 0., 1.);
 #else
     al = clamp(disc*.92+l*mix(.20,.55,day), 0., 1.); e = cv*disc*1.05+base*l*mix(.95,.55,day)*(1.+.8*beat*snd.x);
 #endif
@@ -40,7 +40,7 @@ void main(){
     vec3 cv = auv.x < 0. ? k : lin(texture(covers, auv).rgb); vec2 u = c*.5+.5; float edge = smoothstep(0.,.03+s,u.x)*smoothstep(1.,.97-s,u.x)*smoothstep(0.,.02+s,u.y)*smoothstep(1.,.98-s,u.y);
     float scan = exp(-abs(fract(u.y+time*.13+id_)-.5)*16.); float g = dot(cv, vec3(.3,.55,.15));
 #if LOOK == 1
-    al = edge*clamp(mix(pow(g,.6)*1.1, 1.05-g*2.2, turn())+.2*scan, .10, .95); e = INK()*al;
+    al = edge*clamp(mix(pow(g,.9)*.85, 1.05-g*2.2, turn())+.2*scan, .06, .95); e = INK()*al; al = mix(edge*.92, al, turn());
 #else
     cv = mix(cv, vec3(g), .35); al = edge*.95; e = edge*(cv*(.85+.8*scan)+base*.05);
 #endif

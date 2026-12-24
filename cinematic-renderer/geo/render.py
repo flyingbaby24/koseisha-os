@@ -1,12 +1,13 @@
 """Render, preview and encode.
 
   python -m geo.render still --cut film --look tide --at 5 30 62        PNG frames
-  python -m geo.render video --cut film --look tide --lang en           full MP4 with sound
+  python -m geo.render video --cut film --look suminagashi --lang en    full MP4 with sound
+  python -m geo.render thumbs --look suminagashi                        thumbnail candidates
 """
-import argparse, os, shutil, subprocess, sys, time
+import argparse, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 import numpy as np
-from . import BUILD, OUT
+from . import BUILD, CONF, OUT, ROOT, film_config
 
 FPS = 60
 
@@ -42,14 +43,22 @@ def chunk(a, first, last, path):
     np.save(path.with_suffix('.npy'), np.array(log))
 
 
+def signature(cut):
+    """Parts are reused only while data, direction and code are unchanged."""
+    import hashlib
+    h = hashlib.sha256(); T = json.loads((CONF/'timeline.json').read_text('utf8'))[cut]; h.update(json.dumps([T, film_config()], sort_keys=True).encode())
+    for p in [BUILD/'space.npz', *sorted((BUILD/'plates').glob('*.png')), *sorted((ROOT/'geo/glsl').iterdir()), *(ROOT/'geo'/f for f in ('film.py', 'gfx.py', 'sound.py'))]: h.update(p.read_bytes())
+    return h.hexdigest()[:10]
+
+
 def video(a):
     from .film import Film
-    F = Film(a.cut, 0, a.lang, a.size, FPS); total = round(F.seconds*FPS); w = BUILD/f'parts-{a.cut}-{a.look}-{a.lang}-{a.size[1]}'; w.mkdir(parents=True, exist_ok=True); step = 300; parts = [(i, min(total, i+step), w/f'{i:06d}.mp4') for i in range(0, total, step)]
+    F = Film(a.cut, 0, a.lang, a.size, FPS); total = round(F.seconds*FPS); sig = signature(a.cut); w = BUILD/f'parts-{a.cut}-{a.look}-{a.lang}-{a.size[1]}-{sig}'; w.mkdir(parents=True, exist_ok=True); step = 300; parts = [(i, min(total, i+step), w/f'{i:06d}.mp4') for i in range(0, total, step)]
     # Languages differ only while the title is visible; everything before it is shared.
     if a.share:
         t0 = min((F.when(k) for k, v in F.T['tracks']['title'] if v), default=0); keys = sorted((F.when(k), v) for k, v in F.T['tracks']['title']); t0 = max([k for k, v in keys if v == 0 and k < t0], default=0)
         for i, j, p in parts:
-            q = BUILD/f'parts-{a.cut}-{a.look}-{a.share}-{a.size[1]}'/p.name
+            q = BUILD/f'parts-{a.cut}-{a.look}-{a.share}-{a.size[1]}-{sig}'/p.name
             if j <= t0*FPS and q.exists() and not p.exists(): shutil.copy(q, p); shutil.copy(q.with_suffix('.npy'), p.with_suffix('.npy'))
     todo = [x for x in parts if not x[2].with_suffix('.npy').exists()]; run = []; env = dict(os.environ); cpu = 'llvmpipe' in a.device; jobs = a.jobs or (2 if cpu else 1); 
     if cpu: env['LP_NUM_THREADS'] = str(max(1, (os.cpu_count() or 2)//jobs))
@@ -68,7 +77,7 @@ def video(a):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('mode', choices=['still', 'video', 'chunk', 'device']); p.add_argument('--cut', default='film'); p.add_argument('--look', default='tide'); p.add_argument('--lang', default='en'); p.add_argument('--size', nargs=2, type=int, default=(1920, 1080)); p.add_argument('--at', nargs='*', type=float, default=[]); p.add_argument('--range', nargs=2, type=int); p.add_argument('--out'); p.add_argument('--jobs', type=int, default=0); p.add_argument('--share', help='reuse parts already rendered in this language'); a = p.parse_args(); a.size = tuple(a.size)
+    p = argparse.ArgumentParser(); p.add_argument('mode', choices=['still', 'thumbs', 'video', 'chunk', 'device']); p.add_argument('--cut', default='film'); p.add_argument('--look', default='suminagashi'); p.add_argument('--lang', default='en'); p.add_argument('--size', nargs=2, type=int, default=(1920, 1080)); p.add_argument('--at', nargs='*', type=float, default=[]); p.add_argument('--range', nargs=2, type=int); p.add_argument('--out'); p.add_argument('--jobs', type=int, default=0); p.add_argument('--share', help='reuse parts already rendered in this language'); a = p.parse_args(); a.size = tuple(a.size)
     if a.mode == 'chunk': return chunk(a, *a.range, Path(a.out))
     if a.mode == 'still':
         from PIL import Image
@@ -76,6 +85,15 @@ def main():
         for t in a.at:
             s = time.time(); b = G.frame(F.state(round(t*FPS), G)); Image.frombytes('RGB', a.size, b).transpose(Image.FLIP_TOP_BOTTOM).save(d/f'{a.cut}-{a.look}-{t:05.1f}.png'); print(f'{t:.1f}s  {time.time()-s:.2f}s/frame')
         return
+    if a.mode == 'thumbs':
+        from PIL import Image
+        d = OUT/'thumbnails'; d.mkdir(parents=True, exist_ok=True)
+        for lang in ('en', 'ja'):
+            F, G = make(a.cut, a.look, lang, a.size)
+            for q in film_config()['thumbnails']:
+                if lang == 'ja' and not q['title']: continue
+                st = F.state(round(q['t']*FPS), G); st.update(title=float(q['title']), wash=0.); Image.frombytes('RGB', a.size, G.frame(st)).transpose(Image.FLIP_TOP_BOTTOM).save(d/f"{q['name']}{'-'+lang if q['title'] else ''}.png")
+        print('Wrote', d); return
     from .gfx import context
     a.device = context().info['GL_RENDERER']; print('Device:', a.device, '| encoder:', encoder()[1])
     if a.mode == 'video': video(a)

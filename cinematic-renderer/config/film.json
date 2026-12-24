@@ -13,5 +13,12 @@
     },
     "film_segment_seconds": 6.0
   },
-  "research_projection": "../10_ThoughtMap/data/thoughtmap_db/official/map_projection_3d.json"
+  "research_projection": "../10_ThoughtMap/data/thoughtmap_db/official/map_projection_3d.json",
+  "thumbnails": [
+    {"name": "1-geography", "t": 86.2, "title": true},
+    {"name": "2-origin", "t": 5.4, "title": false},
+    {"name": "3-resonance", "t": 33.0, "title": false},
+    {"name": "4-inversion", "t": 57.3, "title": false},
+    {"name": "5-traversal", "t": 53.5, "title": false}
+  ]
 }

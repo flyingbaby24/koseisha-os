@@ -4,7 +4,7 @@ Everything is a pure function of time, so frames can be rendered in any order, i
 or again after a data update. Anchors in the timeline ("origin", "strait", "plate3") are
 resolved from the data; no world coordinate of a work is written in the configuration.
 """
-import json, re
+import json, os, re
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.interpolate import CubicHermiteSpline, PchipInterpolator
@@ -31,7 +31,7 @@ class Film:
         from .sound import analyse, decode
         cache = BUILD/f'sound-{cut}.npz'; snd = s.C['music']; src = BUILD.parent/'data/audio'/(snd['work']+'.mp3'); s.audio = (src, T['music_start']); s.seconds = T['seconds']
         if not cache.exists() or cache.stat().st_mtime < (CONF/'timeline.json').stat().st_mtime:
-            r = analyse(src, T['music_start'], s.seconds+.5); np.savez_compressed(cache, **r['curves'], onsets=r['onsets'], onset_strength=r['onset_strength'], boundaries=r['boundaries'])
+            r = analyse(src, T['music_start'], s.seconds+.5); tmp = cache.with_name(f'{cache.stem}-{os.getpid()}.npz'); np.savez_compressed(tmp, **r['curves'], onsets=r['onsets'], onset_strength=r['onset_strength'], boundaries=r['boundaries']); os.replace(tmp, cache)   # parallel workers never see half a file
         s.snd = dict(np.load(cache)); s.saddle = saddle(s.sp['height'])
         # Scene changes move to the nearest measured structural boundary of the music.
         b = s.snd['boundaries']; s.scenes = []
@@ -74,14 +74,15 @@ class Film:
             g = s.snd['onset_strength'][k]; g = np.cumsum(g+.25)/np.sum(g+.25); slot = np.searchsorted(g, (np.arange(len(idx))+.5)/len(idx)); launch[idx, w+1] = on[k[np.minimum(slot, len(k)-1)]]+rng.random(len(idx))*.10
         s.launch = launch; s.val = val; ev = []
         near = np.where(sp['order']*len(pos) < 40)[0]; ev += [(pos[n, 0], pos[n, 1], s.birth[n]+.25, .9 if n == o else .42) for n in near]
-        some = rng.permutation(len(pos))[:420]; ev += [(pos[n, 0], pos[n, 1], s.birth[n]+.3, .26) for n in some]
-        for e, w in zip(*np.where(launch < 1e8)): ev.append((*pos[E[e, 1]], launch[e, w]+s.travel*.98, .30+.30*val[e])); ev.append((*pos[E[e, 0]], launch[e, w], .22))
+        some = rng.permutation(len(pos))[:110]; ev += [(pos[n, 0], pos[n, 1], s.birth[n]+.3, .26) for n in some]
+        for q, (e, w) in enumerate(zip(*np.where(launch < 1e8))):
+            if q % 4 == 0 or E[e, 0] == o: ev.append((*pos[E[e, 1]], launch[e, w]+s.travel*.98, .30+.30*val[e])); ev.append((*pos[E[e, 0]], launch[e, w], .22))
         for t, g in zip(on, s.snd['onset_strength']):   # the origin work answers strong strikes: the pulse of one node
             if g > .45: ev.append((*pos[o], t, .34*g))
         n = len(sp['waiting']); s.arrivals = np.zeros((n, 6), 'f4')
         if 'arrivals' in T and n:
-            a, b = T['arrivals']; i = np.arange(n); r = 13+30*np.sqrt((i+.5)/n); th = i*2.399963; land = np.stack([r*np.cos(th)*1.25, r*np.sin(th)], 1); t0 = a+(b-a)*rng.random(n); dur = 5.+4.*rng.random(n)
-            s.arrivals = np.stack([land[:, 0], 9+13*rng.random(n), land[:, 1], t0, dur, rng.random(n)], 1).astype('f4'); ev += [(land[k, 0], land[k, 1], t0[k]+dur[k]*.96, .5) for k in range(n)]
+            a, b = T['arrivals']; i = np.arange(n); r = 13+30*np.sqrt((i+.5)/n); th = i*2.399963; land = np.stack([r*np.cos(th)*1.25, r*np.sin(th)], 1); t0 = a+(b-a)*rng.random(n); dur = 4.+3.*rng.random(n)
+            s.arrivals = np.stack([land[:, 0], 9+13*rng.random(n), land[:, 1], t0, dur, rng.random(n)], 1).astype('f4'); ev += [(land[k, 0], land[k, 1], t0[k]+dur[k]*.96, 1.15) for k in range(0, n, 9)]   # every ninth arrival opens a ring, so rings have time to grow
         s.ev = np.array(ev)
 
     def warp(s, t):
@@ -91,7 +92,7 @@ class Film:
     def camera(s):
         n = int(s.seconds*60)+31; t = np.arange(n)/60; L = np.interp(t, np.arange(len(s.snd['loud']))/60, gaussian_filter1d(s.snd['loud'], 30)); s.wt = t; s.wv = t.copy(); b = s.scenes[:-1]+[s.seconds+.5]
         for a, z in zip(b[:-1], b[1:]):
-            q = (t >= a-1e-9) & (t <= z+1e-9); r = 1+.75*(L[q]-L[q].mean()); ease = np.sin(np.linspace(0, np.pi, q.sum()))**.5; r = 1+(r-1)*ease; c = np.r_[0, np.cumsum((r[1:]+r[:-1])/2)]; s.wv[q] = a+(z-a)*c/max(c[-1], 1e-9)
+            q = (t >= a-1e-9) & (t <= z+1e-9); r = 1+1.4*(L[q]-L[q].mean()); ease = np.sin(np.linspace(0, np.pi, q.sum()))**.5; r = 1+(r-1)*ease; c = np.r_[0, np.cumsum((r[1:]+r[:-1])/2)]; s.wv[q] = a+(z-a)*c/max(c[-1], 1e-9)
         for p in s.T['plates']: q = s.anchor[f"stop{p['stop']}"]+np.array(p['offset'], float); s.anchor[f"plate{p['stop']}"] = q
         K = sorted(s.T['camera'], key=lambda k: s.when(k['t'])); tk = np.array([s.when(k['t']) for k in K]); A = lambda v: s.anchor[v[0]]*[1, 1 if v[0].startswith('plate') else 0, 1]+np.array(v[1:], float)
         V = np.array([[*A(k['eye']), *A(k['look']), k['fov']] for k in K]); d = np.diff(V, axis=0)/np.diff(tk)[:, None]; h = np.diff(tk)[:, None]; m = np.zeros_like(V)
@@ -107,19 +108,20 @@ class Film:
         M = np.eye(4); M[1, 1] = -1; M[1, 3] = 2*W; col = lambda m: m.T.astype('f4').ravel(); f3 = lambda v: tuple(float(x) for x in v); dist = (s.W[:, 0]-eye[0])*f[0]+(W+.6-eye[1])*f[1]+(s.W[:, 1]-eye[2])*f[2]
         live = np.where((dist > .1) & (s.birth < t) & (np.abs((s.W[:, 0]-eye[0])*r[0]+(s.W[:, 1]-eye[2])*r[2]) < dist*(1.05*w/h/k)+1.5))[0]; live = live[(-dist[live]).argsort(kind='stable')]; swell = 1+.05*(S['low']-.4)*s.tr['settle'](t)
         # ripples: the strongest current events near the view
-        age = t-s.ev[:, 2]; q = (age > 0) & (age < 14); e = s.ev[q]; a = age[q]; focus = eye+f*max(3., min(14., eye[1]-W+4.)); wgt = e[:, 3]*np.exp(-a*.28)/(1+.10*np.hypot(e[:, 0]-focus[0], e[:, 1]-focus[2])) if len(e) else np.zeros(0); o = (-wgt).argsort()[:28]
-        rip = np.stack([e[o, 0], e[o, 1], a[o], e[o, 3]*np.clip((wgt[o]-(np.sort(wgt)[-29] if len(wgt) > 28 else 0))*14, 0, 1)], 1) if len(o) else np.zeros((0, 4))
+        age = t-s.ev[:, 2]; q = (age > 0) & (age < 14); e = s.ev[q]; a = age[q]; rise = eye[1]-W; focus = eye+f*np.clip(rise/max(-f[1], .02), 3., 2.+3.2*rise); wgt = e[:, 3]*np.exp(-a*.28)/(1+.10*np.hypot(e[:, 0]-focus[0], e[:, 1]-focus[2])) if len(e) else np.zeros(0); many = float(np.clip(s.tr['rings'](t), 1, 28)); o = (-wgt).argsort()[:int(np.ceil(many))]
+        rip = np.stack([e[o, 0], e[o, 1], a[o], e[o, 3]*np.clip((wgt[o]/(np.interp(many, np.arange(len(wgt)), -np.sort(-wgt)) if len(wgt) > many else 1e-3)-1)*5, 0, 1)*np.clip(wgt[o]*30, 0, 1)], 1) if len(o) else np.zeros((0, 4))
         # relations: the most recent launch of each edge
         L = np.where(s.launch <= t, s.launch, -1e9).max(1); L = np.where(L < -1e8, 1e9, L); E = s.E; p = s.sp['pos']; y = .55+1.3*s.sp['lift']*(1-s.tr['settle'](t))
         edges = np.concatenate([p[E[:, 0]], p[E[:, 1]], y[E[:, 0], None], y[E[:, 1], None], L[:, None], s.val[:, None], s.drape[:, None], s.seed[E[:, 0], None], s.sp['sim'][E[:, 1], None], 0*L[:, None]], 1).astype('f4')
-        plates = [] if engine is None else [x for x in (s.plate(engine, q, t, eye, f, W, S) for q in s.T['plates']) if x]; plates.sort(key=lambda q: -q['dist']); far = s.sp['far']; WK = s.W[live]
+        plates = [] if engine is None else [y for q in s.T['plates'] for x in [s.plate(engine, q, t, eye, f, W, S)] if x for y in s.caption(engine, x)]; plates.sort(key=lambda q: -q['dist']); far = s.sp['far']; WK = s.W[live]
         # Room around the work being visited: neighbours on the sight line step back, they are not removed.
         for q in plates:
-            e0 = eye[[0, 2]]; ray = np.array(q['at'])[[0, 2]]-e0; on = np.clip(((WK[:, :2]-e0)@ray)/(ray@ray), 0, 1.9); r2 = ((WK[:, :2]-e0-on[:, None]*ray)**2).sum(1); wide = .85*q['size'][0]+.6; WK[:, 16] = np.maximum(WK[:, 16], q['alpha']*np.maximum(.98*np.exp(-(r2/(wide*wide))**2), .35))
+            if q['caption']: continue
+            e0 = eye[[0, 2]]; ray = np.array(q['at'])[[0, 2]]-e0; on = np.clip(((WK[:, :2]-e0)@ray)/(ray@ray), 0, 1.9); r2 = ((WK[:, :2]-e0-on[:, None]*ray)**2).sum(1); wide = .85*q['size'][0]+.6; WK[:, 16] = np.maximum(WK[:, 16], q['alpha']*np.maximum(.98*np.exp(-(r2/(wide*wide))**2), .56))
         sun = far.mean(0) if len(far) else np.array([-1, 0, .5]); sun = sun/np.linalg.norm(sun[[0, 2]]); sun[1] = .10+.16*s.tr['dawn'](t); post = LOOK_POST[s.look]
         return dict(time=t, frame=frame, dawn=s.tr['dawn'](t), water=W, look_c_flow=1., eye=f3(eye), snd=(S['low'], S['mid'], S['high'], S['strike']), snd2=(S['loud'], S['bright']), sun=f3(sun), vp=col(VP), vp_mirror=col(VP@M), ivp=col(np.linalg.inv(VP)), view=col(np.block([[np.array([r, u, -f]), np.zeros((3, 1))], [np.zeros((1, 3)), np.ones((1, 1))]]).T),
             px_scale=k*h/2, half=float(s.C['terrain']['half']), swell=swell, peak=float(s.sp['height'].max())*1.06, settle=s.tr['settle'](t), forms=1., hold=1., veil=s.tr['veil'](t), weight=(s.tr['cross'](t), s.tr['drape'](t)), travel=s.travel, edges=edges, n_edges=len(E), works=WK, work_dist=dist[live], plates=plates, rip=rip.astype('f4'), calm=1.,
-            shore=s.tr['shore'](t), arrive=s.tr['arrive'](t), dust=s.tr['dust'](t), exposure=s.tr['exposure'](t)*(1+.05*(S['loud']-.5)), fade=s.tr['fade'](t), title=s.tr['title'](t), title_box=(0., 0., 1., 1.), camera=(*eye, *look, fov), sound=S, **post)
+            shore=s.tr['shore'](t), arrive=s.tr['arrive'](t), dust=s.tr['dust'](t), exposure=s.tr['exposure'](t)*(1+.05*(S['loud']-.5)), fade=s.tr['fade'](t), title=s.tr['title'](t), wash=s.tr['wash'](t), title_box=(0., 0., 1., 1.), camera=(*eye, *look, fov), sound=S, **post)
 
     def plate(s, G, q, t, eye, f, W, S):
         a, b = s.when(q['in']), s.when(q['out']); al = SMOOTH(np.clip((t-a)/1.5, 0, 1))*SMOOTH(np.clip((b-t)/1.3, 0, 1)); n = q['stop']; r = s.route[n]
@@ -135,7 +137,16 @@ class Film:
         # Fixed in space, facing the approach of the camera at the middle of its presence: parallax, not a billboard.
         i = int(np.clip((a+b)/2*60, 0, len(s.cam)-1)); v = s.cam[i, :3]-s.anchor[f'plate{n}']; v[1] = 0; v /= np.linalg.norm(v); right = np.array([v[2], 0, -v[0]])
         fd = float(np.linalg.norm(s.cam[i, :3]-s.anchor[f'plate{n}'])); blur = min(4.5, 1.7*abs(np.log2(max(d, .05)/fd))*1.6) if d > 0 else 0
-        return dict(tex=tex, at=tuple(at), right=tuple(right), size=(ww, hh), kind=float(kind), alpha=float(al), blur=float(max(0, blur-.35)), dist=d, drift=float(n*3.1)) if d > .2 else None
+        return dict(tex=tex, at=tuple(at), right=tuple(right), size=(ww, hh), kind=float(kind), alpha=float(al), blur=float(max(0, blur-.35)), dist=d, stop=n, caption=False, drift=float(n*3.1)) if d > .2 else None
+
+
+    def caption(s, G, p):
+        """The registered title of a picture, small, just under its lower left corner. Writings carry their own."""
+        if p['kind'] < .5: return [p]
+        k = f"{p['stop']}t"
+        if k not in G.plates: G.plates[k] = ('', G.image(BUILD/f"plates/{p['stop']}-text.png", 'L'))
+        tex = G.plates[k][1]; h = .062; w = h*tex.width/tex.height; at = np.array(p['at'])+np.array(p['right'])*(w-p['size'][0]+.05)-[0, p['size'][1]+.13, 0]
+        return [p, dict(p, tex=tex, at=tuple(at), size=(w, h), kind=0., blur=p['blur']*.6, dist=p['dist']-1e-3, caption=True)]
 
 
 def title_image(lang, size, look):
@@ -144,6 +155,6 @@ def title_image(lang, size, look):
     def spaced(y, text, f, track):
         x = (w-sum(d.textlength(ch, font=f)+track for ch in text)+track)/2
         for ch in text: d.text((x, y), ch, font=f, fill=255, anchor='ls'); x += d.textlength(ch, font=f)+track
-    if lang == 'ja': spaced(h*.235, b, font(int(82*k), 'Light'), 30*k); spaced(h*.303, a, font(int(27*k), 'Regular'), 9*k)
-    else: spaced(h*.225, a, font(int(80*k), 'Light'), 9*k); spaced(h*.292, b, font(int(32*k), 'Regular'), 7*k)
-    spaced(h*.366, c, font(int(20*k), 'Regular'), 6*k); return im
+    if lang == 'ja': spaced(h*.172, b, font(int(82*k), 'Light'), 30*k); spaced(h*.236, a, font(int(27*k), 'Regular'), 9*k)
+    else: spaced(h*.165, a, font(int(80*k), 'Light'), 9*k); spaced(h*.228, b, font(int(32*k), 'Regular'), 7*k)
+    spaced(h*.288, c, font(int(20*k), 'Regular'), 6*k); return im
