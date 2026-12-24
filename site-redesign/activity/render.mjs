@@ -75,6 +75,7 @@ export function render(catalog, lang) {
   const useCases = rights?.guides?.length ? rights.url[lang]+'use-cases/' : null;
   const indexLink = useCases && rights.links.find(item => item.url[lang] === useCases);
   if (useCases && !indexLink) throw Error('Missing Rights use case index for '+lang);
+  const filmsLink = useCases && rights.links.find(item => item.url[lang] === useCases+'#films');
   const useCasesLabel = t('Jinn Rights use cases','Jinn Rights ユースケース一覧');
   const actions = catalog.destinations.flatMap(d => {
     const p = get(d.project);
@@ -142,7 +143,7 @@ ${plates.length ? `<div class="plates" aria-label="${t('Selected works','作品�
 <span class="card-content">${status(p)}<strong class="card-name"${p.id==='rights'?' id="rights-title"':p.id==='sot'?' id="sot-title"':''}>${tx(p.name)}</strong><span class="card-copy">${tx(p.description)}</span>${p.url ? `<span class="card-action">${tx(p.action)}</span>`:''}</span>${p.url?'</a>':'</article>'}`;
     // Sibling links keep the overview and guide index independently tappable before the paper.
     const entry = p === rights && useCases
-      ? `<div class="rights-entry">${projectCard}${link(useCases,tx(indexLink.label),'primary-action')}</div>`
+      ? `<div class="rights-entry">${projectCard}${link(useCases,tx(indexLink.label),'primary-action')}${filmsLink ? link(filmsLink.url[lang],tx(filmsLink.label),'secondary-action') : ''}</div>`
       : projectCard;
     return `<li class="work-item" data-kind="${p.area}"${legacy}>${entry}${forProject(p).map(r=>paperCard(r,lang)).join('')}${discovery(p)}</li>`;
   }

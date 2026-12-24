@@ -14,6 +14,10 @@ for (const lang of ['en','ja']) test('Rights pilot and 16 same-language concerns
   assert.ok(card.includes('href="'+p.url[lang]+'" id="p-rights"'));
   assert.ok(card.includes('</a><a class="primary-action" '+index+'>'));
   assert.match(card,lang==='ja' ? /ユースケース一覧を見る/ : /View all 16 use cases/);
+  const films = 'href="'+p.url[lang]+'use-cases/#films" referrerpolicy="strict-origin"';
+  assert.ok(card.includes('</a><a class="secondary-action" '+films+'>'+(lang==='ja' ? '映像シリーズを見る' : 'Watch the film series')+'</a>'));
+  assert.ok(html.split('id="node-rights"')[1].split('</article>')[0].includes(films));
+  assert.equal(html.split('use-cases/#films').length-1,2);
   assert.ok(!card.includes('<details'));
   assert.ok(html.indexOf(card) < html.indexOf('class="paper-card"', html.indexOf('id="area-rights"')));
   for(const marker of ['id="site-nav"', 'class="doors wrap"', 'class="footer-nav"', 'id="node-rights"']) {
