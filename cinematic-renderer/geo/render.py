@@ -47,7 +47,7 @@ def signature(cut):
     """Parts are reused only while data, direction and code are unchanged."""
     import hashlib
     h = hashlib.sha256(); T = json.loads((CONF/'timeline.json').read_text('utf8'))[cut]; h.update(json.dumps([T, film_config()], sort_keys=True).encode())
-    for p in [BUILD/'space.npz', *sorted((BUILD/'plates').glob('*.png')), *sorted((ROOT/'geo/glsl').iterdir()), *(ROOT/'geo'/f for f in ('film.py', 'gfx.py', 'sound.py'))]: h.update(p.read_bytes())
+    for p in [BUILD/'space.npz', BUILD/'slips.png', BUILD/'covers.png', *sorted((BUILD/'plates').glob('*.png')), *sorted((ROOT/'geo/glsl').iterdir()), *(ROOT/'geo'/f for f in ('film.py', 'gfx.py', 'sound.py'))]: h.update(p.read_bytes())
     return h.hexdigest()[:10]
 
 
