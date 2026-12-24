@@ -1,0 +1,17 @@
+{
+  "title": {"en": ["ThoughtMap", "The Geography of Thought", "Jinn Project"], "ja": ["ThoughtMap", "思考の地形", "Jinn Project"]},
+  "music": {"work": "add5946ab042cd6f0e3d7bdf", "start": 0.0},
+  "layout": {"method": "umap", "metric": "cosine", "n_neighbors": 10, "min_dist": 0.2, "seed": 42, "radius": 21.0},
+  "terrain": {"half": 40.0, "grid": 640, "sigma": [0.55, 1.7, 4.6], "weight": [0.9, 1.6, 1.5], "height": 4.2},
+  "relations": {"cross_min": 0.68, "per_text": 2, "max": 420},
+  "route": {
+    "origin": "7a8f712a8bbdb7f49d93a023",
+    "destination": "f59d885ac3b0c56b6573d084",
+    "quotes": {
+      "7a8f712a8bbdb7f49d93a023": ["——これは、", "——始まりじゃない。", "——ただの、", "——再開だ。"],
+      "f59d885ac3b0c56b6573d084": ["人間とは、", "保存された存在ではなく、", "“連続性を再構築し続ける存在”", "なのかもしれない。"]
+    },
+    "film_segment_seconds": 6.0
+  },
+  "research_projection": "../10_ThoughtMap/data/thoughtmap_db/official/map_projection_3d.json"
+}
