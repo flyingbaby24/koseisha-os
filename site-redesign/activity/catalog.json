@@ -279,6 +279,16 @@
             "en": "https://rights.jinn-project.com/en/use-cases/",
             "ja": "https://rights.jinn-project.com/use-cases/"
           }
+        },
+        {
+          "label": {
+            "en": "Watch the film series",
+            "ja": "映像シリーズを見る"
+          },
+          "url": {
+            "en": "https://rights.jinn-project.com/en/use-cases/#films",
+            "ja": "https://rights.jinn-project.com/use-cases/#films"
+          }
         }
       ],
       "action": {
