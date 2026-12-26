@@ -54286,84 +54286,91 @@
     }
    ]
   },
-  "j806556169106479898150084a9724444": {
-   "fingerprint": "078cc25128916f3f8aa2ffae052ee703300f90eba1ac4b4faffe415b9ae100ea",
+  "j12f2431528aa46b8ba881637a22152ba": {
+   "fingerprint": "1215861ea7783a962993100811d17645a7c439e44e951575cda561c5e0d1e709",
    "topics": [
-    {
-     "id": "music",
-     "basis": "auto",
-     "keywords": [
-      "音楽",
-      "表現",
-      "創作",
-      "制作"
-     ]
-    },
     {
      "id": "culture",
      "basis": "auto",
      "keywords": [
-      "芸術",
-      "美術",
       "文化",
-      "宗教",
-      "歴史"
+      "culture",
+      "美術",
+      "映画",
+      "芸術"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "表現",
+      "創作",
+      "作品",
+      "音楽"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "戦争",
+      "国家",
+      "政治",
+      "制度",
+      "権力"
      ]
     },
     {
      "id": "society",
      "basis": "auto",
      "keywords": [
-      "格差",
-      "家庭",
       "社会",
+      "排除",
       "構造"
-     ]
-    },
-    {
-     "id": "cognition",
-     "basis": "auto",
-     "keywords": [
-      "認知",
-      "バイアス",
-      "承認欲求"
      ]
     }
    ],
    "concepts": [
     {
      "id": "culture",
-     "count": 13,
+     "count": 60,
+     "in_title": true
+    },
+    {
+     "id": "state",
+     "count": 5,
      "in_title": false
     },
     {
-     "id": "music",
-     "count": 9,
+     "id": "democracy",
+     "count": 2,
      "in_title": false
     },
     {
-     "id": "family",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "ai",
-     "count": 12,
-     "in_title": false
-    },
-    {
-     "id": "body",
+     "id": "power",
      "count": 3,
      "in_title": false
     },
     {
      "id": "creation",
-     "count": 20,
+     "count": 23,
      "in_title": false
     },
     {
-     "id": "education",
+     "id": "exclusion",
      "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 2,
      "in_title": false
     }
    ]
