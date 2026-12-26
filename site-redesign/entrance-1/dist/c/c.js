@@ -135,10 +135,15 @@
     if (!visible || document.hidden) return;
     if (motion()) {
       if (now - last >= (W < 700 ? 48 : 31)) { clock += Math.min(64, now - (last || now)); last = now; place(); draw(); }
+      // At rest: with no pointer, key or scroll activity for a while, hold the last frame and stop drawing.
+      if (now - active > REST) { last = 0; return; }
       raf = requestAnimationFrame(frame);
     } else draw();
   }
+  var REST = /[?&]rest=0/.test(location.search) ? Infinity : 8000, active = performance.now();
+  function wake() { active = performance.now(); if (!raf) kick(); }
   function kick() { last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll', 'focusin'].forEach(function (t) { addEventListener(t, wake, { passive: true }); });
 
   function select(id, fromCanvas) {
     sel = id;
@@ -178,5 +183,5 @@
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); dustAt = null; draw(); kick(); }, 120); });
   size(); draw(); kick();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); draw(); });
-  fetch('points.json').then(function (r) { return r.json(); }).then(function (j) { pts = j.points; dustAt = null; if (!motion()) draw(); }).catch(function () {});
+  fetch('points.json').then(function (r) { return r.json(); }).then(function (j) { pts = j.points; dustAt = null; if (!motion()) draw(); else kick(); }).catch(function () {});
 })();

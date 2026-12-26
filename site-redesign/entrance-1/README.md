@@ -3,9 +3,9 @@
 2026-12-26 作成。比較元は `main` の `f9f7a1e5`。このディレクトリは未公開の候補版で、`docs/`（本番）には何も書き込んでいない。**採用・公開にはOwner承認が必要。**
 
 - 候補版の入口: `dist/index.html`（リポジトリのルートを静的サーバで配信して開く。例: `python3 -m http.server 8765` → `http://127.0.0.1:8765/site-redesign/entrance-1/dist/`）
-- 比較画面: `review/compare-pc-ja.jpg` `compare-pc-en.jpg` `compare-sp-ja.jpg` `compare-pc-fullpage.jpg` `compare-sp-fullpage.jpg`
-- スクロール動画: `review/scroll-{a,b,c}-pc.mp4` `scroll-{a,c}-sp.mp4`
-- 実測値: `review/metrics.json`（再計測は `tools/measure.mjs`）
+- 比較画面（現行・A・B・C、日本語）: `review/shots/first-{pc,sp}-{current,a,b,c}.jpg`（ファーストビュー）、`review/shots/full-{pc,sp}-{current,a,b,c}.jpg`（ページ全体。画面単位で撮影して連結）
+- スクロール動画: `review/scroll-{current,a,b,c}-{pc,sp}.mp4`
+- 実測値: `review/metrics.json`（再計測は `tools/measure.mjs`）、静止時停止の比較 `review/metrics-rest.json`（`tools/measure-rest.mjs`）
 
 ## 1. 事前調査の結果
 
@@ -94,6 +94,25 @@
 
 保守性: 依存パッケージ0。ソースは1,344行（3案分のテンプレート・CSS・JS・ビルド・計測）。台帳を更新して `node site-redesign/entrance-1/build.mjs` を実行すれば3案とも追従する。スクリプトはA 約130行、C 約180行、B 約40行。
 
+### A・C案の静止時・画面外停止（2026-12-26 追加）
+
+上の表は常時動作の値。その後、A・C案に「無操作が続いたら描画を止め、最後の絵を保持する」処理を入れた（A＝4秒、C＝8秒。スクロール・タッチ・ポインター移動・キー操作で再開。URLに `?rest=0` を付けると常時動作に戻る）。メインスレッド使用率の実測:
+
+| 案・端末 | 設定 | 操作中 | 10秒放置後 | ページ最下部 | 再操作後 |
+| --- | --- | --- | --- | --- | --- |
+| A · PC | 常時動作 | 15.3% | 14.5% | 14.4% | 18.0% |
+| A · PC | 静止時停止 | 12.2% | 0% | 0% | 15.2% |
+| A · スマホ | 常時動作 | 31.2% | 32.0% | 35.3% | 32.6% |
+| A · スマホ | 静止時停止 | 26.0% | 0% | 0% | 36.6% |
+| C · PC | 常時動作 | 12.9% | 13.2% | 0% | 13.1% |
+| C · PC | 静止時停止 | 13.1% | 0% | 0% | 12.9% |
+| C · スマホ | 常時動作 | 40.4% | 38.9% | 0% | 43.4% |
+| C · スマホ | 静止時停止 | 43.0% | 0% | 0% | 42.3% |
+
+- 静止時の負荷は両案とも0%まで下がる。Cは星図が画面外に出ると元から停止していた。Aは背景が全画面固定で画面外にならないが、静止時停止で最下部でも0%になる。
+- 操作中の負荷は変わらない。これを下げるには粒子数・フレームレートの削減が必要で、見た目に影響するため今回は変更していない。
+- 代償は、放置すると粒子の揺らぎ（A）や公転・光点（C）が止まって静止画になること。
+
 ### 主観評価（制作者の見立て。実測ではない）
 
 | 観点 | A | B | C |
@@ -109,7 +128,7 @@
 
 1. 採用案を決める（以下 `X` = `a` / `b` / `c`）。`main` に保全タグを打つ: `git tag entrance-pre-adoption <mainの現HEAD>`。
 2. 作業ブランチで本番用を出力: `node site-redesign/entrance-1/build.mjs --production X /tmp/entrance-out`。出力は `index.html` `index-ja.html` `X.css` `X.js` とデータJSON。canonical・hreflang・OGP・Jinn Analyticsタグ入り、`noindex` なし。
-3. **トップの生成元を切り替える**（これをしないと次の更新で上書きされる）: `docs/tools/generate-index-ja.mjs` の冒頭で `render(catalog, locale)` を `docs/index.html` `docs/index-ja.html` に書いている3行を外す。サイトマップ、研究資料一覧、共通ナビの処理は残す。
+3. **トップの生成元を切り替える**（上書き問題の恒久対策。Owner方針により正式導入時に実施する前提で、候補段階では手を付けない）: `docs/tools/generate-index-ja.mjs` の冒頭で `render(catalog, locale)` を `docs/index.html` `docs/index-ja.html` に書いている3行を外す。サイトマップ、研究資料一覧、共通ナビの処理は残す。
 4. 出力を `docs/` に置く。既存ファイルは削除しない（`docs/assets/site.css` `site.js` は残す）。
 5. `tests/jinn-top-site.test.mjs` の「生成物と一致」「スタイルシートは1つ」などトップ固有の検査を、新しい生成元（このディレクトリのビルド結果との一致）に合わせて更新する。アンカー検査・リンク検査・構造化データ検査はそのまま通ることを確認する。
 6. `python archive/tools/build_site.py` → `node docs/tools/generate-index-ja.mjs` → `git status --porcelain -- docs archive` が空、`node --test tests/*.mjs` が全件合格であること。

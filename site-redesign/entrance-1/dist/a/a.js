@@ -112,10 +112,15 @@
     if (!motion()) { draw(); return; }
     var idle = now - lastScroll > 400;
     if (now - last >= (idle ? (small ? 48 : 32) : 15)) { clock += Math.min(64, now - (last || now)); last = now; draw(); }
+    // At rest: once nothing has been scrolled, touched or typed for a while, and every form is in place, stop drawing.
+    if (now - active > REST && !pending) { last = 0; return; }
     raf = requestAnimationFrame(frame);
   }
+  var REST = /[?&]rest=0/.test(location.search) ? Infinity : 4000, active = performance.now(), pending = 0;
+  function wake() { active = performance.now(); kick(); }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-  addEventListener('scroll', function () { lastScroll = performance.now(); kick(); }, { passive: true });
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, wake, { passive: true }); });
+  addEventListener('scroll', function () { lastScroll = performance.now(); wake(); }, { passive: true });
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); kick(); }, 120); });
   document.addEventListener('visibilitychange', function () { last = 0; kick(); });
   document.addEventListener('jinn-motion', function () { last = 0; kick(); });
