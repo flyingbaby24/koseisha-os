@@ -54286,60 +54286,84 @@
     }
    ]
   },
-  "j52eb380cecc948d884d6e3373639a21b": {
-   "fingerprint": "97887989da25c71c75b2e03da0d703458f5b1f7529a50bd1b4420a19f7f45b23",
+  "j806556169106479898150084a9724444": {
+   "fingerprint": "078cc25128916f3f8aa2ffae052ee703300f90eba1ac4b4faffe415b9ae100ea",
    "topics": [
     {
-     "id": "copyright",
+     "id": "music",
      "basis": "auto",
      "keywords": [
-      "許諾",
-      "二次創作",
-      "ライセンス",
-      "権利",
-      "知的財産"
+      "音楽",
+      "表現",
+      "創作",
+      "制作"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "芸術",
+      "美術",
+      "文化",
+      "宗教",
+      "歴史"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "格差",
+      "家庭",
+      "社会",
+      "構造"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "認知",
+      "バイアス",
+      "承認欲求"
      ]
     }
    ],
    "concepts": [
     {
-     "id": "copyright",
-     "count": 22,
-     "in_title": false
-    },
-    {
      "id": "culture",
-     "count": 11,
+     "count": 13,
      "in_title": false
     },
     {
-     "id": "market",
-     "count": 18,
+     "id": "music",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "family",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "body",
+     "count": 3,
      "in_title": false
     },
     {
      "id": "creation",
-     "count": 34,
+     "count": 20,
      "in_title": false
     },
     {
-     "id": "silence",
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "id": "institution",
-     "count": 8,
-     "in_title": false
-    },
-    {
-     "id": "freedom",
-     "count": 4,
-     "in_title": false
-    },
-    {
-     "id": "climate",
-     "count": 2,
+     "id": "education",
+     "count": 3,
      "in_title": false
     }
    ]
