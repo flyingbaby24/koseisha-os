@@ -1,0 +1,20 @@
+{
+ "name": "Phase 2.0 coexisting candidate (Entrance, Directory, Project Map)",
+ "fixedAt": "2026-12-27",
+ "sha256": {
+  "dist/assets/entrance/a.css": "4ea9a7d9cb2576358523c1f9cb641748774e83ad5f2fbe4cb2ff7acca57d825b",
+  "dist/assets/entrance/a.js": "7455a13fb54989b31f4e94dcf8b503b39b461c75f40572296349d3c81875770e",
+  "dist/assets/entrance/b.css": "b401bb456fcb72b92d265fbfe81d58c3d9b85d0244a15bce892caecee85e3711",
+  "dist/assets/entrance/b.js": "e68bfeaa8e2d76c26596d9bcd3503def89abe2ebe4b4d7814eab13506caf46be",
+  "dist/assets/entrance/c.css": "803af8a6390259c1ed696bb87bff24abeb6e236c2d2e5b3a295b818bd0ee343f",
+  "dist/assets/entrance/c.js": "2efd477ee21df9ff4b8d96de95c9acd6098501ae18e0494638d310a62fd19fc8",
+  "dist/assets/entrance/genres.json": "51fcdd32f243f5c70bf5be7275539997cdbed207b81e807814e05f4c2c521607",
+  "dist/assets/entrance/points.json": "89686ae2b3b16e057bb4b2c2a6520b7fcb4c89b3d94c3be1d04d57f555cbf9a3",
+  "dist/index-ja.html": "09244545b17c9b81136a8adac492b19ed9915cec98ed112097ac5b4b0965a039",
+  "dist/index.html": "979186f9087cbf1bae0b7eff9adbd4f787737a88c7ae8eb6e81791263e66a71e",
+  "dist/project-map/index-ja.html": "d4cc802d5dbc12f80df6926d725baf3cc259439ee52e065fb86901236eff5595",
+  "dist/project-map/index.html": "5955c69455c093aca6a4e9ef41797a4ef0ea9a7bb580071c03409e3a121462f0",
+  "dist/projects/index-ja.html": "b9b50d4066f6085e5d3b988c4c5804e46c77c5dedb629264b14b2c752d697533",
+  "dist/projects/index.html": "60af0f88346f282f203717fceebaf08e15e95d705267965e887c115dcfaaefdf"
+ }
+}

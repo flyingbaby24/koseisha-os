@@ -1,0 +1,21 @@
+feed, sitemap, atlas and entry points are published
+Rights pilot and 16 same-language concerns · en
+Rights pilot and 16 same-language concerns · ja
+Embedding Guide · en discovery, attribution and reciprocal links
+Embedding Guide · ja discovery, attribution and reciprocal links
+ja journal entries lead to their published work in the right language
+en journal entries lead to their published work in the right language
+Jinn Rights links to the deposited v1.0 from both project locations (en)
+Jinn Rights links to the deposited v1.0 from both project locations (ja)
+current pages contain no old platform, wishlist or screenshot placeholder claims
+top pages preserve localized Source of Thought and independent ThoughtMap entries
+Jinn Project and Source of Thought link to the work in the reader language, and it links back
+both top pages preserve one existing project card and link to the localized introduction
+all top-level discovery surfaces launch the localized app directly
+the bilingual landing pages match their generated output
+every local link, asset and fragment on the top pages resolves
+top pages expose one h1, landmarks, labelled images and safe external links
+Japanese top page carries no untranslated English sentences
+directory, connections, filters and structured data match the public register in both languages
+business, music and product entries preserve their release stage and localized destinations
+support, disclosure and archive navigation follow the page language

@@ -1,0 +1,20 @@
+/* Common navigation, identical in position and behaviour on the Entrance, the Directory and the Project Map.
+   Each page keeps its own colours through its tokens. Appended after the page's own styles. */
+.site-header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-row{display:flex;align-items:center;gap:18px;min-height:64px}
+.page-nav{display:flex;gap:2px;margin-left:auto;padding:3px;border:1px solid var(--line-strong);border-radius:999px}
+.page-nav a{padding:7px 14px;border-radius:999px;text-decoration:none;font-size:.8438rem;line-height:1.4;white-space:nowrap;color:var(--fg)}
+.page-nav a[aria-current]{background:var(--fg);color:var(--bg);font-weight:600}
+.page-nav a:not([aria-current]):hover{background:rgba(128,128,128,.2)}
+.header-tools{display:flex;align-items:center;gap:12px;margin-left:0}
+.site-footer nav{display:grid;gap:10px;justify-items:end}
+.footer-pages a[aria-current]{font-weight:600;text-decoration:none}
+@media (max-width:760px){
+  html{scroll-padding-top:118px}
+  .header-row{flex-wrap:wrap;gap:6px 10px;padding-block:8px}
+  .header-tools{margin-left:auto}
+  .page-nav{order:3;width:100%;margin:0}
+  .page-nav a{flex:1;text-align:center;padding:9px 4px}
+  .brand span{display:inline}
+  .site-footer nav{justify-items:start}
+}

@@ -1,0 +1,232 @@
+{
+ "checkedAt": "2026-12-26T18:09:06.039Z",
+ "passed": 45,
+ "failed": 0,
+ "results": [
+  {
+   "name": "links and assets resolve",
+   "ok": true,
+   "detail": "856 references; "
+  },
+  {
+   "name": "existing anchors kept on Entrance (en)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "existing anchors kept on Entrance (ja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on aen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (aen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on aja",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (aja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on ben",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (ben)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on bja",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (bja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on cen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (cen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "common navigation on cja",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch stays on the page (cja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "names, statuses, descriptions and main links match the register on every page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "relationships identical on Directory and Map (en)",
+   "ok": true,
+   "detail": "register+approved 11, directory 11, map 11"
+  },
+  {
+   "name": "relationships identical on Directory and Map (ja)",
+   "ok": true,
+   "detail": "register+approved 11, directory 11, map 11"
+  },
+  {
+   "name": "one h1, lang, title, description (aen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (aen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (aen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (aen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one h1, lang, title, description (aja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (aja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (aja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (aja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one h1, lang, title, description (ben)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (ben)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (ben)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (ben)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one h1, lang, title, description (bja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (bja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (bja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (bja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one h1, lang, title, description (cen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (cen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (cen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (cen)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one h1, lang, title, description (cja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate ids (cja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview is noindex, no analytics tag (cja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio or video elements (cja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the list of 18 is published as structured data on the Directory only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no credentials, tokens or local paths in the candidate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "candidate lives outside docs/",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
