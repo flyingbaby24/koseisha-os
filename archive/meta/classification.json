@@ -54286,77 +54286,321 @@
     }
    ]
   },
-  "jb206fcfd7c004a649655f5a35b900688": {
-   "fingerprint": "096c68d06aee8f3fd2bfc06cbdf2f280affee501f17bb03683f374c8e2d4a91f",
+  "j4a26108a1850409e906651acbfb3fc72": {
+   "fingerprint": "8cafd1587e251a45d4f25eae7d5821bfdd880e80bf17dc56ed02a80c617bf3c0",
    "topics": [
     {
-     "id": "society",
+     "id": "economy",
      "basis": "auto",
      "keywords": [
-      "格差",
-      "社会",
-      "構造"
+      "市場",
+      "経済",
+      "消費",
+      "利益",
+      "企業"
      ]
     },
     {
-     "id": "technology",
+     "id": "music",
      "basis": "auto",
      "keywords": [
-      "情報社会",
-      "インターネット",
-      "技術",
-      "SNS"
+      "制作",
+      "表現",
+      "創作",
+      "作品",
+      "音楽"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "映画",
+      "文化",
+      "ゲーム"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "価値観",
+      "思想",
+      "存在"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "life-death",
+     "count": 3,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 78,
+     "in_title": true
+    },
+    {
+     "id": "creation",
+     "count": 100,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j7d4c170da11546ec87016d9e838cb06d": {
+   "fingerprint": "bd6336114827e96e24ee20dff72d14c376b1842ba6f50b4202c8d8878aab750d",
+   "topics": [
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "国家",
+      "政策",
+      "公共",
+      "制度",
+      "法律"
      ]
     },
     {
      "id": "economy",
      "basis": "auto",
      "keywords": [
-      "循環",
+      "経済",
+      "企業",
+      "市場",
       "利益",
-      "消費"
+      "投資"
      ]
     }
    ],
    "concepts": [
     {
-     "id": "ethics",
-     "count": 20,
+     "id": "state",
+     "count": 5,
      "in_title": true
     },
     {
-     "id": "information",
-     "count": 34,
-     "in_title": true
-    },
-    {
-     "id": "learning",
-     "count": 4,
+     "id": "welfare",
+     "count": 14,
      "in_title": false
     },
     {
-     "id": "circulation",
+     "id": "ethics",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 21,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 15,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "jde8fca12b2c54994930a673518e6cfcd": {
+   "fingerprint": "44b155fdd6a700dfe251ee33d06f9d94b0b109cafe021e18b74371adba89c5ea",
+   "topics": [
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "検証",
+      "研究",
+      "仮説",
+      "学術"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "行政",
+      "制度"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "バイアス",
+      "意識"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "学習",
+      "learning"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "welfare",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 79,
+     "in_title": true
+    },
+    {
+     "id": "research",
+     "count": 13,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 25,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 13,
+     "in_title": false
+    }
+   ]
+  },
+  "j41ee9b7773214e57b785a1f46b4e975d": {
+   "fingerprint": "6e8eca9f35c4f326f21ce6fbe888476502504d802068c87de9b4f5ce1b0f78e6",
+   "topics": [
+    {
+     "id": "copyright",
+     "basis": "auto",
+     "keywords": [
+      "二次創作",
+      "ライセンス",
+      "権利",
+      "許諾",
+      "著作権"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "消費",
+      "市場",
+      "循環",
+      "資本"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作",
+      "制作",
+      "作品",
+      "表現"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "アート"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "culture",
+     "count": 84,
+     "in_title": true
+    },
+    {
+     "id": "copyright",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 60,
+     "in_title": true
+    },
+    {
+     "id": "connection",
      "count": 5,
      "in_title": false
     },
     {
-     "id": "climate",
+     "id": "consumption",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "capitalism",
      "count": 3,
      "in_title": false
     },
     {
      "id": "market",
-     "count": 4,
-     "in_title": false
-    },
-    {
-     "id": "consumption",
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "id": "approval",
-     "count": 3,
+     "count": 10,
      "in_title": false
     }
    ]
