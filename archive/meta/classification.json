@@ -54286,91 +54286,77 @@
     }
    ]
   },
-  "j12f2431528aa46b8ba881637a22152ba": {
-   "fingerprint": "1215861ea7783a962993100811d17645a7c439e44e951575cda561c5e0d1e709",
+  "jb206fcfd7c004a649655f5a35b900688": {
+   "fingerprint": "096c68d06aee8f3fd2bfc06cbdf2f280affee501f17bb03683f374c8e2d4a91f",
    "topics": [
-    {
-     "id": "culture",
-     "basis": "auto",
-     "keywords": [
-      "文化",
-      "culture",
-      "美術",
-      "映画",
-      "芸術"
-     ]
-    },
-    {
-     "id": "music",
-     "basis": "auto",
-     "keywords": [
-      "制作",
-      "表現",
-      "創作",
-      "作品",
-      "音楽"
-     ]
-    },
-    {
-     "id": "politics",
-     "basis": "auto",
-     "keywords": [
-      "戦争",
-      "国家",
-      "政治",
-      "制度",
-      "権力"
-     ]
-    },
     {
      "id": "society",
      "basis": "auto",
      "keywords": [
+      "格差",
       "社会",
-      "排除",
       "構造"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "情報社会",
+      "インターネット",
+      "技術",
+      "SNS"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "循環",
+      "利益",
+      "消費"
      ]
     }
    ],
    "concepts": [
     {
-     "id": "culture",
-     "count": 60,
+     "id": "ethics",
+     "count": 20,
      "in_title": true
     },
     {
-     "id": "state",
-     "count": 5,
-     "in_title": false
+     "id": "information",
+     "count": 34,
+     "in_title": true
     },
     {
-     "id": "democracy",
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "id": "power",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "creation",
-     "count": 23,
-     "in_title": false
-    },
-    {
-     "id": "exclusion",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "music",
+     "id": "learning",
      "count": 4,
      "in_title": false
     },
     {
-     "id": "independence",
+     "id": "circulation",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "climate",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
      "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 3,
      "in_title": false
     }
    ]
