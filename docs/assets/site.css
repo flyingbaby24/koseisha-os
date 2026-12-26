@@ -281,7 +281,8 @@ a.project-card:hover { border-color:var(--signal); }
 .rights-entry { display:flex; flex-direction:column; min-width:0; }
 .rights-entry .project-card { flex:1; height:auto; }
 .rights-entry .primary-action { gap:.75rem; min-height:48px; text-align:center; }
-.rights-entry .primary-action::after { content:"→" / ""; }
+.rights-entry .primary-action::after,.rights-entry .secondary-action::after { content:"→" / ""; }
+.rights-entry .secondary-action { gap:.75rem; min-height:48px; border-top:0; text-align:center; }
 @media (min-width:851px) and (max-width:1120px) {
  .site-nav ul { gap:0 16px; }
  .site-nav a { display:block; padding-block:4px; }

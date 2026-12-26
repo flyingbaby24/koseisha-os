@@ -54285,6 +54285,72 @@
      "in_title": false
     }
    ]
+  },
+  "jbdda49d8d4b2447bb4453004bebe7540": {
+   "fingerprint": "47a79e4356360a84f168b910d0de77c8d723550923e30e190c3370db2c0835c2",
+   "topics": [
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "格差",
+      "社会",
+      "構造",
+      "排除"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "アルゴリズム",
+      "プラットフォーム"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "freedom",
+     "count": 17,
+     "in_title": true
+    },
+    {
+     "id": "approval",
+     "count": 78,
+     "in_title": true
+    },
+    {
+     "id": "algorithm",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 2,
+     "in_title": false
+    }
+   ]
   }
  }
 }

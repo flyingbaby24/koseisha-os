@@ -33,7 +33,7 @@
 })();
 
 ;(() => {
-  const root = '/kaph-24df5adc2bea4a93a54353a8aaa7e38f/', local = new Set(["articles/j8cc3081c47b5482e88c57585a5f07747/", "articles/j8cc3081c47b5482e88c57585a5f07747/formatted/", "articles/jc4d66ce69dd045489ca0fbfae6678293/", "articles/jc4d66ce69dd045489ca0fbfae6678293/formatted/", "articles/jcc9117fdd3d24e59a9e66771d6f63554/", "articles/jcc9117fdd3d24e59a9e66771d6f63554/formatted/", "en/articles/j8cc3081c47b5482e88c57585a5f07747/", "en/articles/jc4d66ce69dd045489ca0fbfae6678293/", "en/articles/jcc9117fdd3d24e59a9e66771d6f63554/", "en/summaries/j8cc3081c47b5482e88c57585a5f07747/", "en/summaries/jc4d66ce69dd045489ca0fbfae6678293/", "en/summaries/jcc9117fdd3d24e59a9e66771d6f63554/"]);
+  const root = '/kaph-e44986d786594b92abad92deec0baf45/', local = new Set(["articles/jbdda49d8d4b2447bb4453004bebe7540/", "articles/jbdda49d8d4b2447bb4453004bebe7540/formatted/", "en/articles/jbdda49d8d4b2447bb4453004bebe7540/", "en/summaries/jbdda49d8d4b2447bb4453004bebe7540/"]);
   if (!location.pathname.startsWith(root)) return;
   for (const el of document.querySelectorAll('a[href],link[rel="alternate"][href]')) {
     const link = new URL(el.href, document.baseURI);

@@ -2,3 +2,22 @@
 .thoughtmap-intro h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
 .thoughtmap-intro .section:first-child{padding-top:calc(var(--header) + 70px)}
 .thoughtmap-intro .section-head>div>p:not(.eyebrow){color:var(--muted)}
+
+/* Films. Generated from films.json by docs/tools/build-thoughtmap-films.mjs. */
+.film+.film{margin-top:90px}
+/* As wide as the column, but never taller than the window below the header. */
+.film video{display:block;width:min(100%,calc((100svh - var(--header) - 40px)*var(--ar)));height:auto;background:#000;border:1px solid var(--line)}
+.film video:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.film-error{margin:12px 0 0;padding:12px 14px;border:1px solid var(--gold)}
+.film-text{display:grid;grid-template-columns:1.1fr .9fr;gap:20px 8vw;margin-top:30px}
+.film h3{margin:0;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2}
+.film h3 span{display:block;margin-top:10px;color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:0}
+.film-text p{margin:0 0 12px}
+.film-text .film-note{color:var(--muted);font-size:.85rem}
+.film dl{display:flex;flex-wrap:wrap;gap:16px 24px;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.film dt{color:var(--muted);font-size:.8rem}
+.film dd{margin:2px 0 0}
+.film dd a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.film dd a span{white-space:nowrap}
+.lang-ja .film-text p{line-height:1.85}
+@media(max-width:1000px){.film-text{grid-template-columns:1fr}}
