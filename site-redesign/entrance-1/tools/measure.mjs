@@ -79,6 +79,7 @@ const inPage = {
 };
 
 for (const [name, path] of Object.entries(pages)) {
+  if (process.env.MEASURE_ONLY && !process.env.MEASURE_ONLY.split(',').includes(name)) continue;
   out[name] = {};
   for (const [pname, prof] of Object.entries(profiles)) {
     const { cpu, ...ctxOpts } = prof;
@@ -114,4 +115,4 @@ for (const [name, path] of Object.entries(pages)) {
 }
 await browser.close();
 fs.mkdirSync(new URL('../review/', import.meta.url), { recursive: true });
-fs.writeFileSync(new URL('../review/metrics.json', import.meta.url), JSON.stringify({ measuredAt: new Date().toISOString(), conditions: 'Chromium headless, CPU raster, 2 cores; network 1.6 Mbit/s + 150 ms RTT for load metrics; mobile = 390x844 DPR2 with 4x CPU slowdown', results: out }, null, 1));
+fs.writeFileSync(new URL('../review/' + (process.env.MEASURE_OUT || 'metrics.json'), import.meta.url), JSON.stringify({ measuredAt: new Date().toISOString(), conditions: 'Chromium headless, CPU raster, 2 cores; network 1.6 Mbit/s + 150 ms RTT for load metrics; mobile = 390x844 DPR2 with 4x CPU slowdown', results: out }, null, 1));

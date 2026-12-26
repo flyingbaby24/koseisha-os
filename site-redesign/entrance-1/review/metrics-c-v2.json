@@ -1,0 +1,134 @@
+{
+ "measuredAt": "2026-12-26T14:34:38.531Z",
+ "conditions": "Chromium headless, CPU raster, 2 cores; network 1.6 Mbit/s + 150 ms RTT for load metrics; mobile = 390x844 DPR2 with 4x CPU slowdown",
+ "results": {
+  "c": {
+   "desktop": {
+    "fcp": 892,
+    "lcp": 892,
+    "cls": 0.0004,
+    "domContentLoaded": 1920,
+    "load": 1922,
+    "requests": 15,
+    "bytes": 368968,
+    "gzipBytes": 269268,
+    "thirdParty": 0,
+    "failed": 0,
+    "heapMB": 2.2,
+    "idle": {
+     "frames": 241,
+     "avgMs": 16.7,
+     "over33": 0,
+     "worstMs": 17,
+     "mainThreadBusyPct": 25.7,
+     "scriptPct": 0.8
+    },
+    "scrolling": {
+     "frames": 241,
+     "avgMs": 16.7,
+     "over33": 0,
+     "worstMs": 17,
+     "mainThreadBusyPct": 18.1,
+     "scriptPct": 0.8
+    },
+    "reducedMotion": {
+     "mainThreadBusyPct": 0,
+     "runningAnimations": 0,
+     "motionAttr": "off"
+    },
+    "scrollHeight": 3738,
+    "viewports": 4.2,
+    "horizontalOverflow": false,
+    "h1": 1,
+    "headingSkips": 0,
+    "landmarks": "header:6 main:1 footer:1 nav:5",
+    "imagesWithoutAlt": 0,
+    "interactive": 117,
+    "targetsUnder24px": 0,
+    "smallTargets": [],
+    "unnamedControls": 0,
+    "textElements": 247,
+    "belowContrast": 0,
+    "minContrast": 7.77,
+    "worstContrast": [],
+    "minFontPx": 12,
+    "mediaElements": 0,
+    "lang": "en",
+    "jsonLd": 1,
+    "domNodes": 878,
+    "reach": {
+     "destinations": 18,
+     "menuOrIndexEntries": 90,
+     "linked": 17,
+     "inFirstScreen": 5,
+     "medianScreensDown": 1.4,
+     "maxScreensDown": 2
+    },
+    "errors": []
+   },
+   "mobile": {
+    "fcp": 940,
+    "lcp": 940,
+    "cls": 0,
+    "domContentLoaded": 1057,
+    "load": 1307,
+    "requests": 9,
+    "bytes": 249988,
+    "gzipBytes": 150288,
+    "thirdParty": 0,
+    "failed": 0,
+    "heapMB": 2.5,
+    "idle": {
+     "frames": 241,
+     "avgMs": 16.7,
+     "over33": 0,
+     "worstMs": 17,
+     "mainThreadBusyPct": 32.8,
+     "scriptPct": 2
+    },
+    "scrolling": {
+     "frames": 241,
+     "avgMs": 16.7,
+     "over33": 0,
+     "worstMs": 17,
+     "mainThreadBusyPct": 24.9,
+     "scriptPct": 1.6
+    },
+    "reducedMotion": {
+     "mainThreadBusyPct": 0,
+     "runningAnimations": 0,
+     "motionAttr": "off"
+    },
+    "scrollHeight": 6219,
+    "viewports": 7.4,
+    "horizontalOverflow": false,
+    "h1": 1,
+    "headingSkips": 0,
+    "landmarks": "header:6 main:1 footer:1 nav:5",
+    "imagesWithoutAlt": 0,
+    "interactive": 89,
+    "targetsUnder24px": 0,
+    "smallTargets": [],
+    "unnamedControls": 0,
+    "textElements": 217,
+    "belowContrast": 0,
+    "minContrast": 7.67,
+    "worstContrast": [],
+    "minFontPx": 12,
+    "mediaElements": 0,
+    "lang": "en",
+    "jsonLd": 1,
+    "domNodes": 878,
+    "reach": {
+     "destinations": 18,
+     "menuOrIndexEntries": 90,
+     "linked": 17,
+     "inFirstScreen": 0,
+     "medianScreensDown": 2.1,
+     "maxScreensDown": 3.5
+    },
+    "errors": []
+   }
+  }
+ }
+}

@@ -4,7 +4,8 @@
 
 - 候補版の入口: `dist/index.html`（リポジトリのルートを静的サーバで配信して開く。例: `python3 -m http.server 8765` → `http://127.0.0.1:8765/site-redesign/entrance-1/dist/`）
 - 比較画面（現行・A・B・C、日本語）: `review/shots/first-{pc,sp}-{current,a,b,c}.jpg`（ファーストビュー）、`review/shots/full-{pc,sp}-{current,a,b,c}.jpg`（ページ全体。画面単位で撮影して連結）
-- スクロール動画: `review/scroll-{current,a,b,c}-{pc,sp}.mp4`
+- スクロール動画: `review/scroll-{current,a,b,c}-{pc,sp}.mp4`、C案の星図を操作する録画 `review/operate-c-{pc,sp}.mp4`
+- C案の改善前（保全）: `dist/c-v1/`、ソース `src/c-v1/`、画面 `review/shots/*-c-v1.jpg`、動画 `review/scroll-c-v1-*.mp4` `review/operate-c-v1-*.mp4`。再ビルドでは更新されない
 - 実測値: `review/metrics.json`（再計測は `tools/measure.mjs`）、静止時停止の比較 `review/metrics-rest.json`（`tools/measure-rest.mjs`）
 
 ## 1. 事前調査の結果
@@ -124,6 +125,61 @@
 
 総合すると、軽さと分かりやすさはB、短さと探索性はC、作品性はA。スクロール量の要件（過剰なスクロールを強制しない）に最も合うのはC、描画負荷の要件に最も合うのはB。Aは最長・最重で、採るなら場面数を減らす調整を勧める。
 
+## 3.5 C案の改善（第2版、2026-12-26）
+
+A・B案は変更していない。C案の改善前は `dist/c-v1/` に保全し、`dist/index.html` から両方を開ける。この節より前の実測表のC列は改善前の値。
+
+### 変更点
+
+| 目的 | 改善前 | 改善後 |
+| --- | --- | --- |
+| 日本語PCの索引見出し | 大きな明朝体で表示される不具合 | 修正（等幅の小見出し） |
+| 操作できると伝える | 小さな点と文字をCanvasに描画。手がかりは説明文のみ | 星は輪つきのボタン、名前は札。読み込み後約8秒だけ星が脈打ち、「星を選んでください」の案内を最初の操作まで表示 |
+| 18点と2,999点の区別 | どちらも点 | 18点は色つきの輪つきボタン、背景は灰色の1px点。凡例に「選べます／選べません」を明記 |
+| スマートフォンのタップ | Canvas上の当たり判定（半径26px）。星が公転して動く | 星は44pxのボタンで静止。名前の札が他の星の当たり範囲に重ならない配置。選択後は星図と概要の上部が同じ画面に収まる位置へ移動 |
+| 操作体系の統一 | PCは索引とホバー、スマホは領域名タップで名前表示 | 両方とも「領域名を選ぶ → 星を選ぶ → リンク」。領域を選ぶとその領域のプロジェクト一覧が概要欄に出る。「選択を解除」ボタンとEscで解除 |
+| キーボード | 索引のみ | PCは索引（領域見出しもボタン）、スマホ幅では星と領域名にもフォーカスが当たる |
+| 星図なしの直接アクセス | 索引・直接アクセス・下の一覧 | 維持（変更なし）。英語スマホ表示で一覧が横にはみ出す不具合を修正 |
+
+変えていないもの: 個別作品の探索・再生・検索は追加していない（ThoughtMap本体との重複を避ける方針）。関係線は掲載台帳の9本のまま。
+
+### 追加関係の調査（描画には反映していない）
+
+方法: `docs/` 内の各プロジェクトのページから、共通ナビ・フッターを除いて他プロジェクトの公開先へのリンクを抽出し、文脈を確認した。加えて `site-redesign/activity/publications.json` と Jinn-Portfolio のソースを確認した。掲載台帳（`catalog.json`）は変更していない。追加するかはOwner判断。
+
+| 候補 | 根拠 | 評価 |
+| --- | --- | --- |
+| Jinn Rights ↔ 論文・研究記録 | 研究資料一覧に技術白書が `project: rights` として登録（`research/publications/#jinn-rights-white-paper`、DOI 10.5281/zenodo.24879821）。現行トップもこのリンクを掲載 | 根拠が明確 |
+| Knowledge Archive ↔ Music Archive | 概念地図の各概念ページに「曲名に概念語を含む録音（Music Archive）」の一覧がある（例 `archive/map/optimization/`） | 根拠が明確 |
+| ThoughtMap ↔ Music Archive | ThoughtMap紹介ページが Music Archive の特定の曲へリンク。台帳の説明も「音楽・映像・文章の接点をたどる」。台帳の Music Archive・Infinite Archive・Jinn Rights の項目に ThoughtMap へのリンクが登録済み | 根拠あり。関係の理由文はOwnerの確認が必要 |
+| ThoughtMap ↔ Knowledge Archive | 概念地図の注記が「意味ベクトルによる探索は ThoughtMap を参照」と案内。ThoughtMap紹介ページの探索先一覧に Knowledge Archive | 根拠あり（相互参照） |
+| ゼロフラットインソール ↔ 論文・研究記録 | 研究資料に「Fatigue Failure Characteristics of Monolithic Carbon TPU Insoles…」がある | 題名からの推定のみ。同じ製品かはOwnerの確認が必要 |
+| ThoughtMap ↔ Infinite Archive／Jinn Rights、Knowledge Archive ↔ Jinn Rights、兵法三十六計アトラス ↔ SoTT | 案内用のリンク一覧に並んでいるだけ | 関係の根拠としては弱い。追加を勧めない |
+
+未調査: rights.jinn-project.com、store.jinn-project.com、ThoughtMapアプリ本体のリポジトリ（非公開、今回は開いていない）。
+
+### 背景の密度と負荷（`review/metrics-c.json`、`tools/measure-c.mjs`）
+
+アニメーション動作中のメインスレッド使用率（読み込み10秒後から4秒間）と、10秒放置後。
+
+| 版・背景の点数 | PC | スマホ | 10秒放置後 |
+| --- | --- | --- | --- |
+| 改善前 · 2,999点 | 14.0% | 35.7% | 0% |
+| 改善後 · 2,999点 | 14.3% | 21.9% | 1%未満 |
+| 改善後 · 1,500点 | 14.4% | 22.6% | 1%未満 |
+| 改善後 · 750点 | 14.4% | 22.7% | 1%未満 |
+
+- 点の数を減らしても負荷は変わらなかった。費用は点の計算ではなく、高解像度のCanvas全面を毎フレーム描き直して合成する処理にある。そのため2,999点のまま（凡例の記載どおり）とした。`?dust=0.5` などで間引きは試せる。
+- 効いた対策: 背景の層を別Canvasに分けて等倍解像度にし、描き直しを約0.4秒ごとに抑えた。線の層はスマホ幅で解像度1.5倍に抑えた。星と名前をCanvasからHTMLに移し、公転を止めた。
+- 代償: 読み込み直後の約8秒間は星の脈動のため上の値より高い（`review/metrics-c-v2.json` の静止時計測でPC 25.7%、スマホ 32.8%）。DOM要素は693→878に増えた。
+- 自動点検（`review/metrics-c-v2.json`）: 見出しの飛び0、24px未満の操作対象0、名前のない操作要素0、コントラスト基準未満0、レイアウトのずれ PC 0.0004／スマホ 0、コンソールエラー0。ページの長さはPC 4.2画面／スマホ 7.4画面（改善前 4.1／6.0。スマホは概要欄と領域カードの分だけ伸びた）。
+
+### 残る課題
+
+- 中間の画面幅（タブレット縦など）では名前の札が一部重なる。星の当たり範囲には重ならないが、読みにくい箇所がある。
+- スマホでは名前が領域を選ぶまで出ない（18個を同時に出す場所がないため）。
+- 実機・スクリーンリーダーでの確認は未実施。
+
 ## 4. 正式導入手順（Owner承認後に実施。現時点では未実施）
 
 1. 採用案を決める（以下 `X` = `a` / `b` / `c`）。`main` に保全タグを打つ: `git tag entrance-pre-adoption <mainの現HEAD>`。
@@ -158,6 +214,7 @@
 build.mjs            3案を dist/ に出力（--production で1案を本番用に出力）
 src/shared.mjs       台帳の読み込みと共通部品        src/base.css  共通の土台
 src/{a,b,c}.mjs      各案のページ構造               src/{a,b,c}.{css,js}
+src/c-v1/            C案の改善前のソース（保全）      dist/c-v1/  同ビルド済み
 data/points.json     ThoughtMap座標（works.json から導出）  data/genres.json  ジャンル別録音数
 tools/derive-data.mjs  上記データの導出              tools/measure.mjs  計測
 dist/                ビルド済みの候補版（noindex）    review/  比較画面・動画・実測値

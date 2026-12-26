@@ -1,0 +1,53 @@
+{
+ "measuredAt": "2026-12-26T14:34:04.042Z",
+ "results": {
+  "before (v1)": {
+   "desktop": {
+    "movingPct": 14,
+    "restPct": 0,
+    "domNodes": 693
+   },
+   "mobile": {
+    "movingPct": 35.7,
+    "restPct": 0,
+    "domNodes": 693
+   }
+  },
+  "after, 2,999 points": {
+   "desktop": {
+    "movingPct": 14.3,
+    "restPct": 0.4,
+    "domNodes": 878
+   },
+   "mobile": {
+    "movingPct": 21.9,
+    "restPct": 0.6,
+    "domNodes": 878
+   }
+  },
+  "after, 1,500 points": {
+   "desktop": {
+    "movingPct": 14.4,
+    "restPct": 0.4,
+    "domNodes": 878
+   },
+   "mobile": {
+    "movingPct": 22.6,
+    "restPct": 0.6,
+    "domNodes": 878
+   }
+  },
+  "after, 750 points": {
+   "desktop": {
+    "movingPct": 14.4,
+    "restPct": 0.4,
+    "domNodes": 878
+   },
+   "mobile": {
+    "movingPct": 22.7,
+    "restPct": 0.7,
+    "domNodes": 878
+   }
+  }
+ }
+}
