@@ -1,0 +1,15 @@
+# Owner assignment proposal. Require protected reviews and independent release approval.
+/docs/index*.html @flyingbaby24
+/docs/projects/ @flyingbaby24
+/docs/project-map/ @flyingbaby24
+/docs/assets/entrance/ @flyingbaby24
+/docs/entrance.manifest.json @flyingbaby24
+/docs/tools/ @flyingbaby24
+/docs/assets/jinn-events.* @flyingbaby24
+/site-redesign/ @flyingbaby24
+/tests/ @flyingbaby24
+/.github/ @flyingbaby24
+/.agents/ @flyingbaby24
+/.claude/ @flyingbaby24
+/AGENTS.md @flyingbaby24
+/CLAUDE.md @flyingbaby24

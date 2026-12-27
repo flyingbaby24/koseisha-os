@@ -1,0 +1,15 @@
+{
+  "note": "Relationships approved by the Owner on 2026-12-27 for the Phase 2.0 candidate. They are merged with the public register at build time and are meant to move into site-redesign/activity/catalog.json at formal integration. Each has public evidence; nothing here is inferred.",
+  "relations": [
+    {
+      "a": "rights", "b": "publications",
+      "reason": { "en": "The Jinn Rights technical white paper is registered among the papers and research records.", "ja": "Jinn Rightsの技術白書は、研究資料として論文・研究記録に登録されています。" },
+      "evidence": "research/publications/#jinn-rights-white-paper"
+    },
+    {
+      "a": "knowledge-archive", "b": "music-archive",
+      "reason": { "en": "Each concept page of the concept map lists Music Archive recordings whose titles contain that concept term.", "ja": "概念地図の各概念ページで、曲名にその概念語を含むMusic Archiveの録音を一覧できます。" },
+      "evidence": "archive/map/"
+    }
+  ]
+}

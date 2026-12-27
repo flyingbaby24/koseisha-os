@@ -1,0 +1,58 @@
+{
+ "measuredAt": "2026-12-26T13:44:01.868Z",
+ "note": "main-thread busy %, same conditions as metrics.json",
+ "results": {
+  "a": {
+   "desktop-continuous": {
+    "activePct": 15.3,
+    "restPct": 14.5,
+    "bottomOfPagePct": 14.4,
+    "afterWakePct": 18
+   },
+   "desktop-rest": {
+    "activePct": 12.2,
+    "restPct": 0,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 15.2
+   },
+   "mobile-continuous": {
+    "activePct": 31.2,
+    "restPct": 32,
+    "bottomOfPagePct": 35.3,
+    "afterWakePct": 32.6
+   },
+   "mobile-rest": {
+    "activePct": 26,
+    "restPct": 0,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 36.6
+   }
+  },
+  "c": {
+   "desktop-continuous": {
+    "activePct": 12.9,
+    "restPct": 13.2,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 13.1
+   },
+   "desktop-rest": {
+    "activePct": 13.1,
+    "restPct": 0,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 12.9
+   },
+   "mobile-continuous": {
+    "activePct": 40.4,
+    "restPct": 38.9,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 43.4
+   },
+   "mobile-rest": {
+    "activePct": 43,
+    "restPct": 0,
+    "bottomOfPagePct": 0,
+    "afterWakePct": 42.3
+   }
+  }
+ }
+}
