@@ -1,0 +1,118 @@
+{
+ "source": "https://portfolio.jinn-project.com/music/catalog.json",
+ "tracks": 1611,
+ "genres": [
+  {
+   "name": "Jazz",
+   "count": 542
+  },
+  {
+   "name": "Pop",
+   "count": 508
+  },
+  {
+   "name": "Swing",
+   "count": 434
+  },
+  {
+   "name": "Electro",
+   "count": 416
+  },
+  {
+   "name": "Electronic",
+   "count": 415
+  },
+  {
+   "name": "Fusion",
+   "count": 108
+  },
+  {
+   "name": "Soul",
+   "count": 82
+  },
+  {
+   "name": "IDM",
+   "count": 75
+  },
+  {
+   "name": "Techno",
+   "count": 68
+  },
+  {
+   "name": "Funk",
+   "count": 54
+  },
+  {
+   "name": "Hip-Hop",
+   "count": 48
+  },
+  {
+   "name": "Folk",
+   "count": 45
+  },
+  {
+   "name": "World",
+   "count": 41
+  },
+  {
+   "name": "Orchestral",
+   "count": 36
+  },
+  {
+   "name": "Trance",
+   "count": 22
+  },
+  {
+   "name": "Classical",
+   "count": 15
+  },
+  {
+   "name": "Reggae",
+   "count": 15
+  },
+  {
+   "name": "Rock",
+   "count": 14
+  },
+  {
+   "name": "House",
+   "count": 14
+  },
+  {
+   "name": "Ska",
+   "count": 12
+  },
+  {
+   "name": "R&B",
+   "count": 9
+  },
+  {
+   "name": "Metal",
+   "count": 8
+  },
+  {
+   "name": "Trip-Hop",
+   "count": 6
+  },
+  {
+   "name": "Baroque",
+   "count": 5
+  },
+  {
+   "name": "Choral",
+   "count": 4
+  },
+  {
+   "name": "Dub",
+   "count": 4
+  },
+  {
+   "name": "Blues",
+   "count": 3
+  },
+  {
+   "name": "Punk",
+   "count": 2
+  }
+ ]
+}

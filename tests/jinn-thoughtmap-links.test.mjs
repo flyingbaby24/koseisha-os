@@ -27,10 +27,12 @@ test('all existing ThoughtMap primary links use the verified HTTPS authority', (
 
 test('both top pages preserve one existing project card and link to the localized introduction', () => {
   for (const [p, intro] of [['index.html', 'research/thoughtmap/'], ['index-ja.html', 'research/thoughtmap/index-ja.html']]) {
-    const html = read(p);
-    assert.equal([...html.matchAll(/class="project-card project-map"/g)].length, 1);
-    assert.ok(html.includes('href="' + intro + '"'));
-    assert.match(html, /class="project-card project-map" href="https:\/\/thoughtmap\.jinn-project\.com\/\?lang=(ja|en)(?:#research)?"/);
+    const html=read('projects/'+p),lang=p==='index.html'?'en':'ja';
+    assert.equal(html.split('id="p-map"').length-1,1);
+    const row=html.split('id="p-map"')[1].split('</li>')[0];
+    assert.ok(row.includes('href="../'+intro+'"'));
+    assert.ok(row.includes('href="'+authority+lang+'"'));
+    assert.ok(read(p).includes('href="projects/'+(lang==='en'?'':p)+'#p-map"'));
   }
 });
 
@@ -78,10 +80,13 @@ test('the project registry preserves the localized ThoughtMap introduction', () 
 
 test('all top-level discovery surfaces launch the localized app directly',()=>{
   for (const [file,lang] of [['index-ja.html','ja'],['index.html','en']]){
-    const html=read(file);
-    for (const selector of [/<header .*?<\/header>/s,/<nav class="doors .*?<\/nav>/s,/<article data-panel="map".*?<\/article>/s,/<footer>.*?<\/footer>/s,/<section [^>]*id="research".*?<\/section>/s]){
-      assert.ok(html.match(selector)?.[0].includes(authority+lang),file+' '+selector);
+    const map=read('project-map/'+file);
+    for (const html of [read(file),read('projects/'+file),map]){
+      for (const selector of [/<nav class="direct".*?<\/nav>/s,/<footer .*?<\/footer>/s]){
+        assert.ok(html.match(selector)?.[0].includes('href="'+authority+lang+'"'),file+' '+selector);
+      }
     }
-    assert.ok(html.includes('href="'+authority+lang+'" id="p-map"'));
+    for(const part of [map.split('data-panel="map"')[1].split('</article>')[0],map.split('id="d-map"')[1].split('</li>')[0],read('projects/'+file).split('id="p-map"')[1].split('</li>')[0]])
+      assert.ok(part.includes('href="'+authority+lang+'"'));
   }
 });

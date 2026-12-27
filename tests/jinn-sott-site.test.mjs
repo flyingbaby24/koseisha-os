@@ -144,10 +144,11 @@ test('the board data is the 50-node / 78-link graph with five starting nodes per
 
 test('Jinn Project and Source of Thought link to the work in the reader language, and it links back', () => {
   for (const [p, href] of [['index.html', 'href="sott/"'], ['index-ja.html', 'href="sott/index-ja.html"']]) {
-    const html = read(p);
-    assert.ok(html.split(href).length - 1 >= 2, p + ': card and selected-node detail');
-    assert.match(html, /<li class="work-item" data-kind="game">\s*<a class="project-card project-sott"[^>]* id="p-sott"/, p + ': listed under Games');
-    assert.ok(html.includes('data-node="sott"') && html.includes('data-pair="sot sott"'), p + ': project field');
+    const html=read('projects/'+p),map=read('project-map/'+p),local=href.replace('sott/','../sott/');
+    assert.ok(read(p).includes('href="projects/'+(p==='index.html'?'':p)+'#p-sott"'));
+    assert.ok(html.split('id="area-game"')[1].split('</section>')[0].split('id="p-sott"')[1].split('</li>')[0].includes(local));
+    assert.ok(map.split('data-panel="sott"')[1].split('</article>')[0].includes(local));
+    assert.ok(html.includes('data-node="sott"') && html.includes('data-a="sot" data-b="sott"'));
   }
   assert.ok(read('research/source-of-thought/index.html').includes('href="../../sott/"'));
   assert.ok(read('research/source-of-thought/index-ja.html').includes('href="../../sott/index-ja.html"'));

@@ -1,4 +1,7 @@
 import test from 'node:test';
+import {outputs} from '../site-redesign/corporate/build.mjs';
+import {assertEntranceIntact} from '../docs/tools/entrance-guard.mjs';
+import approved from '../site-redesign/entrance-2/data/relations-approved.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { render } from '../site-redesign/activity/render.mjs';
@@ -9,6 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
 const read = p => fs.readFileSync(path.join(docs, p), 'utf8');
 const tops = ['index.html', 'index-ja.html'];
+const pages = ['', 'projects/', 'project-map/'].flatMap(d=>tops.map(f=>d+f));
 const walk = p => fs.readdirSync(p, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(p, e.name)) : [path.join(p, e.name)]);
 const ids = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const visibleText = html => html
@@ -20,25 +24,38 @@ const visibleText = html => html
 const catalog = JSON.parse(fs.readFileSync(path.join(root,'site-redesign/activity/catalog.json'),'utf8'));
 
 test('the bilingual landing pages match their generated output', () => {
-  assert.equal(render(catalog,'ja'),read('index-ja.html'));
-  assert.equal(render(catalog,'en'),read('index.html'));
+  const generated=outputs();
+  assert.equal(Object.keys(generated).length,14);
+  for(const [p,bytes] of Object.entries(generated))assert.equal(bytes,read(p),p);
+  assertEntranceIntact();
 });
 
 test('every local link, asset and fragment on the top pages resolves', () => {
   const failures = [];
-  for (const p of tops) {
+  for (const p of pages) {
     const html = read(p);
     const own = ids(html);
+    assert.equal(own.size,[...html.matchAll(/\sid="([^"]+)"/g)].length,p+' duplicate id');
+    assert.equal(html.match(/assets\/jinn-events\.js/g)?.length,1);
+    assert.doesNotMatch(html,/company-links/);
     for (const [, url] of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
       for (const candidate of url.split(',').map(s => s.trim().split(/\s+/)[0])) {
         if (/^(https?:|mailto:|data:)/.test(candidate)) continue;
         const [rel, hash] = candidate.split('#');
         if (!rel) { if (hash && !own.has(hash)) failures.push(`${p}: #${hash}`); continue; }
-        let target = path.resolve(docs, rel.split('?')[0].replace(/^\//, ''));
-        if (!target.startsWith(docs) || !fs.existsSync(target)) { failures.push(`${p}: ${candidate}`); continue; }
+        let target = path.resolve(docs, rel.startsWith('/')?'':path.dirname(p), rel.split('?')[0].replace(/^\//, ''));
+        if ((target!==docs&&!target.startsWith(docs+path.sep)) || !fs.existsSync(target)) { failures.push(`${p}: ${candidate}`); continue; }
         if (fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
         if (!fs.existsSync(target)) failures.push(`${p}: ${candidate}`);
-        else if (hash && target.endsWith('.html') && !ids(fs.readFileSync(target, 'utf8')).has(hash)) failures.push(`${p}: ${candidate}`);
+        else if (hash && target.endsWith('.html')) {
+          const destination=fs.readFileSync(target,'utf8');
+          // Chapter 5 is mounted by the Embedding Guide module. Bind this exact
+          // target to the script and its section. Browser CI verifies the live ID.
+          if (path.dirname(target)===path.join(docs,'research/embedding') && hash==='ch5'){
+            assert.ok(destination.includes('<script type="module" src="main.js"></script>'));
+            assert.match(read('research/embedding/main.js'),/<section id="ch5">/);
+          } else if(!ids(destination).has(hash))failures.push(`${p}: ${candidate}`);
+        }
       }
     }
   }
@@ -47,6 +64,9 @@ test('every local link, asset and fragment on the top pages resolves', () => {
 
 test('anchors that other pages use to link into the top pages still exist', () => {
   const failures = [];
+  // Preserve both tracked backlinks and the remaining legacy deep links.
+  const legacy='site-nav main top hero-title project-map field-caption node-index node-music-archive node-archive node-rights node-map node-embedding node-atlas node-kodomo-atlas node-publications node-knowledge-archive node-sot node-sott node-kunizukuri node-mandalizm node-jinnsp node-ai-session node-zero-flat node-sole node-koseisha projects work-title filter-status area-research p-map p-embedding p-atlas p-kodomo-atlas p-publications p-knowledge-archive p-koseisha area-game source-of-thought p-sot sot-title p-sott p-kunizukuri p-mandalizm area-art p-music-archive p-archive area-rights p-rights rights-title area-tool p-jinnsp p-ai-session area-body p-zero-flat p-sole culture music-archive infinite-archive archive-title research research-title publications public-apps zero-flat zero-flat-title about about-title development log-title contact contact-title'.split(' ');
+  for(const p of tops)for(const id of legacy)assert.ok(ids(read(p)).has(id),p+'#'+id);
   for (const file of walk(docs).filter(f => f.endsWith('.html'))) {
     for (const [, top, hash] of fs.readFileSync(file, 'utf8').matchAll(/href="(?:\.\.\/)*(index(?:-ja)?\.html)#([^"]+)"/g)) {
       if (path.dirname(file) === docs && !tops.includes(path.basename(file))) continue;
@@ -57,10 +77,10 @@ test('anchors that other pages use to link into the top pages still exist', () =
 });
 
 test('top pages expose one h1, landmarks, labelled images and safe external links', () => {
-  for (const p of tops) {
+  for (const p of pages) {
     const html = read(p);
     assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, p);
-    for (const tag of ['<header', '<main id="main"', '<footer', 'class="skip-link" href="#main"']) assert.ok(html.includes(tag), p + ': ' + tag);
+    for (const tag of ['<header', '<main id="main"', '<footer', 'class="skip" href="#main"']) assert.ok(html.includes(tag), p + ': ' + tag);
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
       assert.match(img, /\salt="[^"]*"/, p + ': ' + img);
       assert.match(img, /\swidth="\d+"[^>]*\sheight="\d+"/, p + ': ' + img);
@@ -73,11 +93,11 @@ test('top pages expose one h1, landmarks, labelled images and safe external link
 test('Japanese top page carries no untranslated English sentences', () => {
   // Proper names stay in their original form; music video titles are names too.
   const names = /\b(Jinn Sole Zero Flat Insole|Guardians of the Original|Trace of Choices|Wrapped Too Beautifully|Meaning Hollow|Million consumer|Infinite Archive|Jinn Project|Source of Thought|ThoughtMap|Stratagems Atlas|Grounding Sole|Mandalizm|JinnSP|Daidarabotchi|Thought|Body|Material|System|Cyber Shrine|Family|Card|Skill|Formation|Resonance|Hate System|Skill Generation|Web|Three\.js|OSS|PWA|Android|iOS|ORCID|GitHub|Patreon|Atlas|Issue|EN|English|AI|embedding)\b/g;
-  const leftovers = visibleText(read('index-ja.html'))
+  const leftovers = pages.filter(p=>p.endsWith('index-ja.html')).flatMap(p=>visibleText(read(p)))
     .map(t => t.replace(names, ''))
     .filter(t => /[A-Za-z]{2,}(?:\s+[A-Za-z]{2,}){2,}/.test(t));
   assert.deepEqual(leftovers, []);
-  assert.match(read('index-ja.html'), /<html lang="ja">/);
+  for(const p of pages.filter(p=>p.endsWith('index-ja.html')))assert.match(read(p), /<html lang="ja" data-motion="on">/);
 });
 
 test('top pages ship canonical, reciprocal hreflang, social cards and structured data', () => {
@@ -102,10 +122,14 @@ test('top pages ship canonical, reciprocal hreflang, social cards and structured
 });
 
 test('the top page loads only self-hosted fonts and a single stylesheet', () => {
-  for (const p of tops) {
+  for (const p of pages) {
     const html = read(p);
     assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/, p);
     assert.equal([...html.matchAll(/rel="stylesheet"/g)].length, 1, p);
+    const asset=html.match(/rel="stylesheet" href="([^"]+)"/)[1];
+    assert.match(asset,/assets\/entrance\/[abc]\.css$/);
+    assert.doesNotMatch(read(path.join(path.dirname(p),asset)),/@import|https?:/);
+    for(const [,font] of html.matchAll(/url\(([^)]+\.woff2)\)/g))assert.ok(fs.existsSync(path.resolve(docs,path.dirname(p),font)),font);
   }
   const css = read('assets/site.css');
   assert.doesNotMatch(css, /@import/);
@@ -115,18 +139,25 @@ test('the top page loads only self-hosted fonts and a single stylesheet', () => 
 test('directory, connections, filters and structured data match the public register in both languages', () => {
   const projects = catalog.projects.filter(p => p.listed);
   for (const [file,lang] of [['index.html','en'],['index-ja.html','ja']]) {
-    const html = read(file);
+    const html = read('projects/'+file), map=read('project-map/'+file);
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const index = ld['@graph'].find(o => o['@type'] === 'CollectionPage').mainEntity;
     assert.equal(index.numberOfItems,projects.length);
     assert.deepEqual(index.itemListElement.map(x => x.item.name),projects.map(p => p.name[lang]));
     assert.deepEqual([...html.matchAll(/data-node="([^"]+)"/g)].map(m=>m[1]).sort(),projects.map(p=>p.id).sort());
-    for (const p of projects) {
-      assert.equal([...html.matchAll(new RegExp(`id="p-${p.id}"`,'g'))].length,1);
+    const pairs=new Set();
+    const edge=(a,b)=>[a,b].sort().join('/');
+    for(const p of projects){
+      for(const page of [read(file),html,map])assert.equal(page.split(`id="p-${p.id}"`).length-1,1,p.id);
       assert.ok(html.includes(`data-filter="${p.area}"`));
-      assert.ok(html.includes(`data-panel="${p.id}"`));
-      for (const edge of p.related) assert.ok(html.includes(`data-pair="${p.id} ${edge.id}"`));
+      assert.ok(map.includes(`data-panel="${p.id}"`));
+      for(const r of p.related)pairs.add(edge(p.id,r.id));
     }
+    for(const r of approved.relations)pairs.add(edge(r.a,r.b));
+    const data=JSON.parse(map.match(/id="uni-data">([^<]+)</)[1]);
+    assert.deepEqual(data.edges.map(([a,b])=>edge(a,b)).sort(),[...pairs].sort());
+    for(const pattern of [/<li data-edge="\d+" data-a="([^"]+)" data-b="([^"]+)"/g,/<path data-edge="\d+" data-a="([^"]+)" data-b="([^"]+)"/g])
+      assert.deepEqual([...html.matchAll(pattern)].map(([,a,b])=>edge(a,b)).sort(),[...pairs].sort());
     assert.ok(html.includes(`data-template="${lang==='en'?'Showing {n} of {total} projects':'{total}件中{n}件を表示'}"`));
     assert.doesNotMatch(html,/32,695|64,000/);
   }
@@ -139,23 +170,25 @@ test('new public records propagate without markup edits and withheld records sta
   for (const lang of ['en','ja']) {
     sample.listed = true;
     assert.ok(render(testData,lang).includes('data-node="new-work"'));
+    for(const [file,output] of Object.entries(outputs(testData)))if(file.endsWith('.html'))assert.ok(output.includes('id="p-new-work"'));
     sample.listed = false;
+    assert.deepEqual(outputs(testData),outputs(catalog));
     assert.equal(render(testData,lang),render(catalog,lang));
   }
 });
 
 test('business, music and product entries preserve their release stage and localized destinations', () => {
   for (const [file,lang] of [['index.html','en'],['index-ja.html','ja']]) {
-    const html = read(file);
-    const right = html.match(/<li class="work-item" data-kind="rights">([\s\S]*?)<\/li>/)?.[1];
-    assert.ok(right?.includes('id="p-rights"'));
+    const html=read('projects/'+file);
+    const right=html.split('id="area-rights"')[1].split('id="p-rights"')[1].split('</li>')[0];
     assert.ok(right.includes(lang==='ja'?'研究開発・実証段階':'R&amp;D and pilot testing'));
     assert.ok(right.includes(lang==='ja'?'href="https://rights.jinn-project.com/"':'href="https://rights.jinn-project.com/en/"'));
-    const doors = html.match(/<nav class="doors wrap"[\s\S]*?<\/nav>/)[0];
-    assert.equal([...doors.matchAll(/<li>/g)].length,8);
+    const doors = html.match(/<nav class="direct"[\s\S]*?<\/nav>/)[0];
+    assert.equal([...doors.matchAll(/<li>/g)].length,10);
     const music = `href="https://portfolio.jinn-project.com/music/?lang=${lang}"`;
     assert.ok(doors.includes(music));
-    assert.ok(html.includes(`${music} id="p-music-archive"`));
+    assert.ok(html.split('id="p-music-archive"')[1].split('</li>')[0].includes(music));
+    for(const page of [read(file),read('project-map/'+file)])assert.ok(page.split('class="direct"')[1].split('</nav>')[0].includes(music));
     assert.match(html, /data-catalog="https:\/\/portfolio\.jinn-project\.com\/music\/catalog\.json"/);
     assert.doesNotMatch(html, /data-metric="(?:tracks|lyrics|genres|subgenres)">\d/);
     const product = html.match(/id="zero-flat" data-store-product="https:\/\/store\.jinn-project\.com\/api\/products\/insole"[\s\S]*?<\/section>/)?.[0];
@@ -168,9 +201,12 @@ test('business, music and product entries preserve their release stage and local
       assert.equal(u.searchParams.get('utm_source'),'jinn-project');
       assert.ok(u.searchParams.get('utm_content'));
     }
-    const prototype = html.match(/<article class="project-card project-sole"[\s\S]*?<\/article>/)[0];
-    assert.match(prototype,/state-development/);
-    assert.doesNotMatch(prototype,/<a\b/);
+    const prototype = html.split('id="p-sole"')[1].split('</li>')[0];
+    assert.match(prototype,/status-development/);
+    const anchors=[...prototype.matchAll(/<a\b[^>]+>/g)].map(x=>x[0]);
+    assert.equal(anchors.length,1);
+    assert.ok(anchors[0].includes('href="../project-map/'+(lang==='ja'?file:'')+'#p-sole"'));
+    assert.doesNotMatch(prototype,/https?:|data-store-buy/);
   }
 });
 

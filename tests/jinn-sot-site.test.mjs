@@ -42,7 +42,9 @@ test('current pages contain no old platform, wishlist or screenshot placeholder 
   for(const p of ['index.html','index-ja.html']) {
     const h=fs.readFileSync(path.join(docs,p),'utf8');
     assert.doesNotMatch(h,/Screenshot Placeholder|スクリーンショット プレースホルダー/);
-    assert.ok(h.includes('assets/img/sot-battle-640.webp'));
+    const directory=fs.readFileSync(path.join(docs,'projects',p),'utf8');
+    assert.doesNotMatch(directory,/Screenshot Placeholder|スクリーンショット プレースホルダー/);
+    assert.ok(directory.split('id="p-sot"')[1].split('</li>')[0].includes('assets/img/sot-battle-640.webp'));
   }
 });
 
@@ -92,7 +94,12 @@ test('regeneration cannot restore the old microsite or overwrite the shared site
 test('top pages preserve localized Source of Thought and independent ThoughtMap entries', () => {
   for(const [p,sot,map] of [['index.html','research/source-of-thought/','research/thoughtmap/'],['index-ja.html','research/source-of-thought/index-ja.html','research/thoughtmap/index-ja.html']]) {
     const h=fs.readFileSync(path.join(docs,p),'utf8');
-    assert.ok(h.includes('href="'+sot+'"')); assert.ok(h.includes('href="'+map+'"'));
-    assert.ok(h.includes('class="project-card project-map"'));
+    const dir=fs.readFileSync(path.join(docs,'projects',p),'utf8');
+    const mapPage=fs.readFileSync(path.join(docs,'project-map',p),'utf8');
+    for(const [key,route] of [['sot',sot],['map',map]]){
+      assert.ok(h.includes('href="projects/'+(p==='index.html'?'':p)+'#p-'+key+'"'));
+      assert.ok(dir.split('id="p-'+key+'"')[1].split('</li>')[0].includes('href="../'+route+'"'));
+      assert.ok(mapPage.split('data-panel="'+key+'"')[1].split('</article>')[0].includes('href="../'+route+'"'));
+    }
   }
 });

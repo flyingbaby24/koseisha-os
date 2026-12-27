@@ -146,7 +146,15 @@ test('feed, sitemap, atlas and entry points are published', () => {
   const nodeIds = new Set(atlas.nodes.map(n => n.id));
   assert.deepEqual(atlas.nodes.filter(n => n.type === 'article').map(n => n.id).sort(), ids.map(id => 'article:' + id).sort());
   for (const edge of atlas.edges) { assert.ok(nodeIds.has(edge.source) && nodeIds.has(edge.target)); assert.ok(edge.evidence !== undefined, 'every relation states its basis'); }
-  for (const home of ['docs/index.html', 'docs/index-ja.html']) assert.match(read(home), /href="archive\//, `${home} links to the archive`);
+  for (const [file,slug] of [['index.html','en/'],['index-ja.html','']]) {
+    const tail=slug?'':file;
+    assert.ok(read('docs/'+file).includes('href="projects/'+tail+'#p-knowledge-archive"'));
+    for (const dir of ['projects','project-map']) {
+      const html=read('docs/'+dir+'/'+file);
+      const part=html.split(dir==='projects'?'id="p-knowledge-archive"':'data-panel="knowledge-archive"')[1];
+      for (const to of ['', 'map/', 'search/']) assert.ok(part.split(dir==='projects'?'</li>':'</article>')[0].includes('href="../archive/'+slug+to+'"'),file+to);
+    }
+  }
   assert.ok(!/ranking|ランキング順|いいね/.test(fs.readFileSync(path.join(out, 'topics/index.html'), 'utf8')));
 });
 

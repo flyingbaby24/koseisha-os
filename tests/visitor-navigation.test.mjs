@@ -27,8 +27,11 @@ test('support, disclosure and archive navigation follow the page language', () =
     }
   }
   for (const [file, path] of [['index-ja.html','support/index-ja.html'],['index.html','support/']]) {
-    const footer = load(file).split('<footer>')[1];
-    assert.ok(footer.includes('href="'+path+'"'));
+    for(const dir of ['','projects/','project-map/']){
+      const footer=load(dir+file).split('<footer class="site-footer">')[1];
+      assert.ok(footer.includes('href="'+(dir?'../':'')+path+'"'));
+      assert.ok(footer.includes('href="'+(dir?'../':'')+(file==='index.html'?'legal/index-en.html':'legal/')+'"'));
+    }
     assert.ok(load(path.endsWith('/')?path+'index.html':path).includes('id="support-title"'));
   }
 });

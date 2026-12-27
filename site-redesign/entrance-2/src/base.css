@@ -1,0 +1,42 @@
+/* Shared foundations for the entrance candidates: reset, type stacks, accessibility utilities. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+html[data-motion="off"]{scroll-behavior:auto}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.65;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root{
+  --serif:"Instrument Serif","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",Georgia,serif;
+  --sans:"Inter var",Inter,system-ui,-apple-system,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --mono:"Plex Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gutter:clamp(18px,4vw,48px);--max:1280px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit}
+em{font-style:italic}
+:lang(ja) em{font-style:normal}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+:lang(ja) .mono{letter-spacing:.04em}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.35rem;line-height:1;white-space:nowrap}
+.brand img{width:36px;height:36px}
+.lang-switch{display:inline-flex;gap:6px;align-items:center;font-size:.8125rem}
+.lang-switch a{text-decoration:none;padding:10px 4px;min-width:24px;text-align:center;color:var(--muted)}
+.lang-switch a[aria-current]{color:var(--fg);font-weight:600}
+.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:transparent;border:1px solid var(--line-strong);border-radius:999px;font-size:.8125rem;cursor:pointer;white-space:nowrap}
+.motion-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.motion-toggle[aria-pressed="false"] .motion-dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.candidate-banner{margin:0;padding:6px var(--gutter);font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-align:center;background:var(--banner-bg);color:var(--banner-fg)}
+.status{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+:lang(ja) .status{letter-spacing:.02em}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.status-public::before,.status-playable::before{background:var(--live)}
+.status-alpha::before,.status-pilot::before,.status-store::before{background:var(--pending)}
+.status-internal::before,.status-development::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
