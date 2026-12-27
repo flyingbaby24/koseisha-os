@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "owner": "site-redesign/corporate",
+  "authority": "external Owner review of exact Git tree",
+  "structure": {
+    "docs/tools/embedding-worker.mjs": "a4b126eaf4a7703988a370fbcebec493a24f34903202feeb5f3854bb8972a0c5",
+    "docs/tools/entrance-guard.mjs": "0f38802e99836d857f91a247feae83319907d4da7420bd216bdf997eba6ee7c0",
+    "docs/tools/generate-index-ja.mjs": "312aaaa592a810c3470d0a67c3806f4d259f4cda30ef40cdd07cec854386b919",
+    "docs/tools/page-shell.mjs": "3bb5fe81c85bf7e6e4b99fcaec637802ffd884c0f9bb550e60a891dcac7a2995",
+    "site-redesign/activity/publications.mjs": "dd1e9deaa7b7cef4588ea2dfd4919f12ea1aacee0252d1fbc5eb7311fe10ed39",
+    "site-redesign/activity/render.mjs": "0f634bf58af2fdfedcd6f041a685ab5b5f043ff085bb9a5f090bd875f13cd61b",
+    "site-redesign/corporate/build.mjs": "4255212d5c01a6d9c97a7cc6ba91e6347cfd7aefeaf6e7f6b0ccbdd141e2198d",
+    "site-redesign/corporate/src/a.css": "43fc83ee53ad22f9313150d6da38b87f82f7d548f0811e898b750dc70f05ea13",
+    "site-redesign/corporate/src/a.js": "b9d718b01effc98f946f2b57b5c32f8c476fec54e1131856f2fc9c985fcae28f",
+    "site-redesign/corporate/src/a.mjs": "d5e83839af1dfd45d5997592cf8e74705be087c36f48a3bf87dc3ba2dc6aea49",
+    "site-redesign/corporate/src/b.css": "379ffe19dfe767b2b717929d01d23c7288fd0948d986622001bb7bc9383bd67c",
+    "site-redesign/corporate/src/b.js": "bfbe12726c6eb229da351bf9bd711c500c2fa1d84d7036df9d66067e18000f7c",
+    "site-redesign/corporate/src/b.mjs": "461e1ebca92d2adf63633b56874b1e89ae798e07e6247e662a4a2af7c788a294",
+    "site-redesign/corporate/src/base.css": "83c75e9f94758be3e218b4f4cf40680b70098b4f25b00f7df6fefa35c9b1e66e",
+    "site-redesign/corporate/src/c.css": "25c075a29f01f93ffba2419090270ca7d69e713c03cbbc79f6e9cdb61ab85d5f",
+    "site-redesign/corporate/src/c.js": "c5ff908a4acc6cf7875dd5423bfbfe1bedc5e103e84f84803ca5201809be0436",
+    "site-redesign/corporate/src/c.mjs": "7b98ffb5ed2f645a3389a8e9369f8c1e12e346a9e69c89c77d0160c9393bf954",
+    "site-redesign/corporate/src/header.css": "5ef98a34f991250846895df472d8dd453b7e2e24da5a75a308221175795cb8a2",
+    "site-redesign/corporate/src/shared.mjs": "ed19c68f9b5069ddd40b74b27e34eba5953539026457b79665a40efbab524755"
+  },
+  "data": {
+    "site-redesign/activity/catalog.json": "9ce272860f687cda20e7a69e77e7b20647887b97f6c3f1bcecad37ce5dec44f5",
+    "site-redesign/activity/publications.json": "97e46270f73c9225ee4a4ef0594dce47eea60f2781f282ae4f0b13e1dc38af80",
+    "site-redesign/corporate/data/genres.json": "34c9dece4bb7e3e45b0f372907dba6f3a4b10b9685c3c2117674bafb1c74d4fb",
+    "site-redesign/corporate/data/points.json": "89686ae2b3b16e057bb4b2c2a6520b7fcb4c89b3d94c3be1d04d57f555cbf9a3",
+    "site-redesign/entrance-2/data/relations-approved.json": "58edebb27f757606706d695f98b5f65b1576bca9177c2ea3f0ec29bd02518bed"
+  },
+  "sha256": {
+    "assets/entrance/a.css": "5294ceaf59b8333e57b808075876a292793794f3b0b6fd54dc37724b9546a7a6",
+    "assets/entrance/a.js": "4f84764e19258405a83b41e66c46349b8f54db288df35dec03d70ca23512854a",
+    "assets/entrance/b.css": "4c3be97dbb3ba1c399de08c1a69d1d9c9df25fbfe0d6e63f125a57c0654c89a7",
+    "assets/entrance/b.js": "69dc7d1582ca570cc1d6a7e4d3ab63c004cd2e2506ae58c1b9314d6e45636196",
+    "assets/entrance/c.css": "79cdb99ec22e1492452223e40147865b1fbc21a5154c28e891320b75819aa4d5",
+    "assets/entrance/c.js": "ff35701d7c7f2932c7a1605ca682ed406956433b3ad1f8411ba68d3e243cc4aa",
+    "assets/entrance/genres.json": "51fcdd32f243f5c70bf5be7275539997cdbed207b81e807814e05f4c2c521607",
+    "assets/entrance/points.json": "89686ae2b3b16e057bb4b2c2a6520b7fcb4c89b3d94c3be1d04d57f555cbf9a3",
+    "index-ja.html": "ddbb12c46a70fa954d4255e5cc7f62caae5d494856cef5a5fe045e6b6660c610",
+    "index.html": "32fec13b6dc01b8e2942c2e84dbfbe42201bb1031630371909ccdd43d714ec93",
+    "project-map/index-ja.html": "1b793559986e83b097e2c076d7c218a93391701b30b2dc1de0a3c6e57e66cb69",
+    "project-map/index.html": "b9162d7434155cfc9ac59d39fdd1286350dd8617a2289029b2151837b7120197",
+    "projects/index-ja.html": "08ff572e045b2de2522bba541bcd5486b4bf57944a8c69a715c1d04dda1faa4e",
+    "projects/index.html": "10953e0551a5158cba1ac071a2f6f134de05b861d6fcbda45ab0412e4c6bb34a"
+  }
+}

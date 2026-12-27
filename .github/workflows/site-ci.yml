@@ -7,16 +7,15 @@ on:
     paths:
       - "docs/**"
       - "archive/**"
-      - "site-redesign/activity/**"
+      - "site-redesign/**"
+      - ".github/**"
+      - ".agents/**"
+      - ".claude/**"
+      - "AGENTS.md"
+      - "CLAUDE.md"
       - "tests/**"
       - ".github/workflows/site-ci.yml"
   pull_request:
-    paths:
-      - "docs/**"
-      - "archive/**"
-      - "site-redesign/activity/**"
-      - "tests/**"
-      - ".github/workflows/site-ci.yml"
   workflow_dispatch:
 
 concurrency:
@@ -30,7 +29,7 @@ jobs:
   test:
     name: Site regression tests
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +41,9 @@ jobs:
         with:
           python-version-file: .python-version
 
+      - name: Verify corporate sources and protected outputs before generation
+        run: node docs/tools/entrance-guard.mjs
+
       - name: Knowledge Archive importer tests
         run: python -m unittest discover -s archive/tools/tests
 
@@ -49,9 +51,10 @@ jobs:
         run: |
           python archive/tools/build_site.py
           node docs/tools/generate-index-ja.mjs
+          node docs/tools/entrance-guard.mjs
           git status --porcelain -- docs archive
           git diff --exit-code -- docs archive
-          test -z "$(git status --porcelain -- docs/archive archive)"
+          test -z "$(git status --porcelain -- docs archive)"
 
       - name: Source of Thought Tactics pages are generated from their template
         run: |
@@ -65,3 +68,54 @@ jobs:
 
       - name: Regression tests
         run: node --test tests/*.mjs
+
+      - name: Resolve the live embedding chapter in Chrome
+        run: python site-redesign/corporate/ci-chapter.py
+
+  scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      review: ${{ steps.check.outputs.review }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff -z --no-renames --name-only "$BASE...$HEAD_SHA" -- > "$RUNNER_TEMP/paths"
+          python3 - <<'PY'
+          import os, pathlib, re
+          raw = (pathlib.Path(os.environ['RUNNER_TEMP'])/'paths').read_bytes()
+          if not raw or not raw.endswith(b'\0'):
+              raise SystemExit('Missing path proof')
+          paths = raw[:-1].split(b'\0')
+          protected = re.compile(rb'^([.]github/|[.]agents/|[.]claude/|AGENTS[.]md$|CLAUDE[.]md$|site-redesign/|tests/|docs/(index[^/]*[.]html$|projects/|project-map/|assets/entrance/|assets/jinn-events[.]|tools/|entrance[.]manifest[.]json$))',re.I)
+          review = any(protected.match(p) or any(ch < 32 for ch in p) for p in paths)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('review='+('yes' if review else 'no'),file=out)
+          PY
+
+  required:
+    name: Entrance release gate
+    needs: [scope, test]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify site checks and record the PR revision
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          REVIEW: ${{ needs.scope.outputs.review }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$TEST_RESULT" = success
+          test "$SCOPE_RESULT" = success
+          case "$REVIEW" in
+            yes|no) echo "PR $HEAD_SHA touches protected paths: $REVIEW" ;;
+            *) exit 1 ;;
+          esac

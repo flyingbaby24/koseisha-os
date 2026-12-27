@@ -1,0 +1,16 @@
+{
+ "name": "Candidate C, revision 2 (fixed)",
+ "fixedAt": "2026-12-27",
+ "fromCommit": "34e5108",
+ "note": "Frozen copy. build.mjs never writes dist/c-v2 or src/c-v2. dist/c and src/c.* are the working copy and were identical when this was written.",
+ "sha256": {
+  "dist/c-v2/c.css": "946d2572b5d097196cd8ccdcf1b42e15da636ce1092dc656f9c0585b259c8b97",
+  "dist/c-v2/c.js": "378ed67b1a45c292d0c165a18eb936506cc575813cf1f72d4b25b7faac45d173",
+  "dist/c-v2/index-ja.html": "5205eb330c0b89cecd644b3c747353710e8eb168c691640214409013d1bb3c0e",
+  "dist/c-v2/index.html": "42fbb532264338534e320d801395fcb9b0aea97e0cd855239a7492cfc20a8abc",
+  "dist/c-v2/points.json": "89686ae2b3b16e057bb4b2c2a6520b7fcb4c89b3d94c3be1d04d57f555cbf9a3",
+  "src/c-v2/c.css": "014c1ef3488c43fe4ce69c52b19b9bcfb6a62c97973c0b6887ef29cb9e86a8bb",
+  "src/c-v2/c.js": "c4894579ee0bd7b270118583b3538ad64c0e9112eb35b87b30823905194ea0ef",
+  "src/c-v2/c.mjs": "01e624a55ca558bc7f9209793ef33d947870033114f3c5f869552a272a1d39ac"
+ }
+}

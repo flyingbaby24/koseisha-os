@@ -11,7 +11,7 @@ function items(html) {
 for (const lang of ['en','ja']) {
   test(`Jinn Rights links to the deposited v1.0 from both project locations (${lang})`, () => {
     const file = lang === 'en' ? 'index.html' : 'index-ja.html';
-    const home = read(file);
+    const home = read('projects/'+file);
     const index = read('research/publications/'+file);
     const doi = '10.5281/zenodo.24879821';
     const [paper] = items(index).filter(x => x.identifier === doi);
@@ -28,9 +28,10 @@ for (const lang of ['en','ja']) {
     const body = index.split('id="jinn-rights-white-paper">')[1].split('</li>')[0];
     for (const value of [paper.headline,paper.creditText,paper.sameAs,paper['@id'],'TEST']) assert.ok(body.includes(value));
     assert.doesNotMatch(body,/Hithoshi|\.zip|\.pdf|INTERNAL/i);
-    const link = 'href="research/publications/'+(lang==='ja'?file:'')+'#jinn-rights-white-paper"';
-    for (const [id,end] of [['area-rights','</section>'],['node-rights','</article>']]) {
-      assert.ok(home.split('id="'+id+'"')[1].split(end)[0].includes(link));
-    }
+    const link = 'href="../research/publications/'+(lang==='ja'?file:'')+'#jinn-rights-white-paper"';
+    assert.ok(home.split('id="p-rights"')[1].split('</li>')[0].includes(link));
+    assert.ok(read('project-map/'+file).split('data-panel="rights"')[1].split('</article>')[0].includes(link));
+    assert.ok(home.split('id="p-rights"')[1].split('</li>')[0].includes('href="'+paper['@id']+'"'));
+    assert.ok(home.split('class="reasons"')[1].split('</ol>')[0].includes(link));
   });
 }

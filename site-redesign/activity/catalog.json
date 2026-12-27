@@ -474,6 +474,14 @@
             "ja": "作品の意味プロファイルを戦術ユニットに応用する研究の系譜です。"
           },
           "evidence": "sott/#lineage"
+        },
+        {
+          "id": "music-archive",
+          "reason": {
+            "en": "The ThoughtMap film features “Only Where I Am” from Music Archive.",
+            "ja": "ThoughtMapの紹介映像には、Music Archive収録曲「唯我有郷」が使われています。"
+          },
+          "evidence": "research/thoughtmap/#films"
         }
       ],
       "sources": {},

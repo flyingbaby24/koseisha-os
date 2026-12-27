@@ -54974,6 +54974,92 @@
      "in_title": false
     }
    ]
+  },
+  "j89c0e4cb289a42929f1b9e43bdb4a274": {
+   "fingerprint": "e0b8f76c3604d08cc24e7d7432488435df0a60e19342511c2aaec202e4f7f41e",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "消費",
+      "市場",
+      "利益",
+      "経済"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "倫理",
+      "価値観",
+      "存在"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "公共",
+      "政治",
+      "権力",
+      "政策"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "歴史",
+      "伝統"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "culture",
+     "count": 81,
+     "in_title": true
+    },
+    {
+     "id": "capitalism",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "ethics",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 9,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "democracy",
+     "count": 2,
+     "in_title": false
+    }
+   ]
   }
  }
 }

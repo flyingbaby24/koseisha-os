@@ -16,10 +16,13 @@ for (const [lang, file, suffix] of [
     const home = read(file);
     const page = read(directory + file);
     const route = directory + suffix;
-    assert.ok(home.includes(`href="${route}" id="p-embedding"`));
-    assert.ok(home.match(/<span class="guide-doors">.*?<\/span>/)?.[0].includes(`href="${route}"`));
-    assert.ok(home.includes('id="node-embedding"'));
-    assert.ok(home.split('id="research"')[1].includes(`href="${route}"`));
+    const dir=read('projects/'+file),map=read('project-map/'+file);
+    assert.ok(home.split('id="research"')[1].split('</section>')[0].includes('href="projects/'+suffix+'#p-embedding"'));
+    assert.ok(dir.includes('id="node-embedding"') && dir.includes('href="#p-embedding"'));
+    const action='href="../'+route+'"';
+    assert.ok(dir.split('id="p-embedding"')[1].split('</li>')[0].includes(action));
+    assert.ok(map.split('data-panel="embedding"')[1].split('</article>')[0].includes(action));
+    assert.ok(map.split('id="d-embedding"')[1].split('</li>')[0].includes(action));
     assert.ok(read('research/thoughtmap/' + file).includes(`href="../embedding/${suffix}"`));
     assert.ok(page.includes(`<html lang="${lang}">`));
     assert.ok(page.includes(`href="../thoughtmap/${suffix}"`));
