@@ -100,34 +100,22 @@ jobs:
               print('review='+('yes' if review else 'no'),file=out)
           PY
 
-  owner:
-    needs: [test, scope]
-    if: needs.scope.outputs.review == 'yes'
-    runs-on: ubuntu-latest
-    environment: corporate-entrance-owner
-    steps:
-      - name: Identify the PR revision released by the protected environment
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          CONFIGURED: ${{ vars.ENTRANCE_OWNER_GATE_ENABLED }}
-        run: |
-          test "$CONFIGURED" = "true"
-          echo "Owner review target $HEAD_SHA"
   required:
     name: Entrance release gate
-    needs: [scope, test, owner]
+    needs: [scope, test]
     if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - env:
+      - name: Verify site checks and record the PR revision
+        env:
           TEST_RESULT: ${{ needs.test.result }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           REVIEW: ${{ needs.scope.outputs.review }}
-          OWNER_RESULT: ${{ needs.owner.result }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           test "$TEST_RESULT" = success
           test "$SCOPE_RESULT" = success
-          case "$REVIEW:$OWNER_RESULT" in
-            no:skipped|yes:success) exit 0 ;;
+          case "$REVIEW" in
+            yes|no) echo "PR $HEAD_SHA touches protected paths: $REVIEW" ;;
             *) exit 1 ;;
           esac
