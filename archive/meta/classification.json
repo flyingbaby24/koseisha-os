@@ -54888,6 +54888,89 @@
     }
    ]
   },
+  "j4feac49e5d21457a89ae6dab82e58647": {
+   "fingerprint": "b0eee517caf7d57fde3e670423f4daa6e022aa4b456da1b59be5cc9daa8ee880",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "表現",
+      "作品",
+      "創作",
+      "制作"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "美術"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "デジタル",
+      "技術",
+      "プラットフォーム",
+      "データ",
+      "アルゴリズム"
+     ]
+    },
+    {
+     "id": "politics",
+     "basis": "auto",
+     "keywords": [
+      "制度"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "culture",
+     "count": 28,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "welfare",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 66,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 23,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "love",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
   "j41ee9b7773214e57b785a1f46b4e975d": {
    "fingerprint": "6e8eca9f35c4f326f21ce6fbe888476502504d802068c87de9b4f5ce1b0f78e6",
    "topics": [
@@ -54971,92 +55054,6 @@
     {
      "id": "market",
      "count": 10,
-     "in_title": false
-    }
-   ]
-  },
-  "j89c0e4cb289a42929f1b9e43bdb4a274": {
-   "fingerprint": "e0b8f76c3604d08cc24e7d7432488435df0a60e19342511c2aaec202e4f7f41e",
-   "topics": [
-    {
-     "id": "economy",
-     "basis": "auto",
-     "keywords": [
-      "資本",
-      "消費",
-      "市場",
-      "利益",
-      "経済"
-     ]
-    },
-    {
-     "id": "philosophy",
-     "basis": "auto",
-     "keywords": [
-      "倫理",
-      "価値観",
-      "存在"
-     ]
-    },
-    {
-     "id": "politics",
-     "basis": "auto",
-     "keywords": [
-      "公共",
-      "政治",
-      "権力",
-      "政策"
-     ]
-    },
-    {
-     "id": "culture",
-     "basis": "auto",
-     "keywords": [
-      "文化",
-      "歴史",
-      "伝統"
-     ]
-    }
-   ],
-   "concepts": [
-    {
-     "id": "culture",
-     "count": 81,
-     "in_title": true
-    },
-    {
-     "id": "capitalism",
-     "count": 12,
-     "in_title": false
-    },
-    {
-     "id": "future",
-     "count": 9,
-     "in_title": true
-    },
-    {
-     "id": "ethics",
-     "count": 18,
-     "in_title": false
-    },
-    {
-     "id": "welfare",
-     "count": 6,
-     "in_title": false
-    },
-    {
-     "id": "sns",
-     "count": 9,
-     "in_title": false
-    },
-    {
-     "id": "consumption",
-     "count": 5,
-     "in_title": false
-    },
-    {
-     "id": "democracy",
-     "count": 2,
      "in_title": false
     }
    ]
