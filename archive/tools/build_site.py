@@ -313,7 +313,10 @@ def main(argv: list[str] | None = None) -> int:
     paper_by_id = {p["id"]: p for p in papers}
     site = CFG["site_base"]
     org = {"@type": "Organization", "@id": site + "#organization", "name": "Jinn Project LLC", "url": site}
-    newest = list(reversed(articles))
+    # Route ordinary listings only. Canonical pages, search and graph retain every public record.
+    fiction_ids = set(common.read_json(pathlib.Path(__file__).with_name("fiction_ids.json")))
+    regular = [r for r in articles if r["id"] not in fiction_ids]
+    newest = list(reversed(regular))
 
     # derived metadata, kept apart from the source text and editable via taxonomy/overrides
     common.write_json(common.META / "classification.json", {
@@ -459,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---------- timeline
     years: dict[str, dict[str, list]] = {}
-    for r in articles:
+    for r in regular:
         years.setdefault(local_date(r)[:4], {}).setdefault(local_date(r)[5:7], []).append(r)
     months = sorted({local_date(r)[:7] for r in articles})
     peak = max((len(group) for year in years.values() for group in year.values()), default=1)
@@ -604,11 +607,11 @@ def main(argv: list[str] | None = None) -> int:
          ld={"@context": "https://schema.org", "@type": "SearchResultsPage", "url": base_url() + "search/", "name": "検索", "inLanguage": "ja", "isPartOf": {"@id": site + "#website"}})
 
     # ---------- home
-    first, last = (local_date(articles[0]), local_date(articles[-1])) if articles else ("", "")
+    first, last = (local_date(regular[0]), local_date(regular[-1])) if regular else ("", "")
     home = f"""<section class="ka-hero"><p class="kicker"><i aria-hidden="true"></i>Jinn Project</p><h1>Knowledge Archive</h1>
 <p class="ka-lead">{T("Jinn Projectの文章・思想・研究を収蔵する公開アーカイブです。記事の原文と承認済みの英訳を収録し、テーマ、年表、概念地図、全文検索からたどれます。広告、ランキング、ログインはありません。", "The open archive of Jinn Project’s writing, thought and research. Originals and approved translations can be reached by topic, timeline, concept map and full-text search. No ads, no rankings, no login.")}</p>
 <form class="ka-search" role="search" action="search/" method="get"><label class="sr-only" for="q">{T("検索語", "Search terms")}</label><input id="q" name="q" type="search" placeholder="構成者　capitalism　資本主義 AI"><button class="ka-btn" type="submit">{T("検索", "Search")}</button></form>
-<dl class="ka-figures"><div><dt>{T("収蔵記事", "Articles")}</dt><dd>{len(articles)}</dd></div><div><dt>{T("収録期間", "Period")}</dt><dd>{first} — {last}</dd></div><div><dt>{T("テーマ", "Topics")}</dt><dd>{sum(1 for m in topic_members.values() if m)}</dd></div><div><dt>{T("概念", "Concepts")}</dt><dd>{len(active)}</dd></div></dl></section>
+<dl class="ka-figures"><div><dt>{T("収蔵記事", "Articles")}</dt><dd>{len(regular)}</dd></div><div><dt>{T("収録期間", "Period")}</dt><dd>{first} — {last}</dd></div><div><dt>{T("テーマ", "Topics")}</dt><dd>{sum(1 for m in topic_members.values() if m)}</dd></div><div><dt>{T("概念", "Concepts")}</dt><dd>{len(active)}</dd></div></dl></section>
 <section aria-labelledby="doors-h"><h2 id="doors-h">{T("たどり方", "Ways in")}</h2><ul class="ka-cards">
 <li><a href="topics/"><strong>{T("テーマ", "Topics")}</strong><span class="ka-meta">{T("13の領域から読む", "Read by field")}</span></a></li>
 <li><a href="timeline/"><strong>{T("年表", "Timeline")}</strong><span class="ka-meta">{T("公開順と概念の変遷", "In order, with concepts over time")}</span></a></li>
@@ -623,7 +626,7 @@ def main(argv: list[str] | None = None) -> int:
 <li><a href="https://rights.jinn-project.com/" rel="noopener noreferrer"><strong>Jinn Rights</strong><span class="ka-meta">{T("権利と許諾の基盤", "Rights and licensing")}</span></a></li></ul></section>"""
     if selected_editions:
         home = home.replace("</h1>", '</h1><p><a class="ka-chip" href="en/">日本語整理版・英訳 / English editions</a></p>', 1)
-        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org, relation_edges, progress)
+        edition_pages.render(sys.modules[__name__], articles, selected_editions, taxonomy, analysis, search_body, org, relation_edges, progress, fiction_ids=fiction_ids)
     page("index.html", "Knowledge Archive — 文章・思想・研究のアーカイブ · Jinn Project", "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。テーマ、年表、概念地図、日本語・英語の全文検索に対応。", home,
          ld={"@context": "https://schema.org", "@type": "CollectionPage", "@id": base_url(), "url": base_url(), "name": "Jinn Project Knowledge Archive", "description": "Jinn Projectの文章・思想・研究を原文のまま収蔵する公開アーカイブ。", "inLanguage": "ja", "publisher": org, "isPartOf": {"@id": site + "#website"}})
 
