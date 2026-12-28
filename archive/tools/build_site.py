@@ -315,6 +315,12 @@ def main(argv: list[str] | None = None) -> int:
     org = {"@type": "Organization", "@id": site + "#organization", "name": "Jinn Project LLC", "url": site}
     # Route ordinary listings only. Canonical pages, search and graph retain every public record.
     fiction_ids = set(common.read_json(pathlib.Path(__file__).with_name("fiction_ids.json")))
+    # Only IDs in the same published manifest can affect the normal listings.
+    episodes = common.read_json(common.CONTENT / "fiction-episodes.json", [])
+    if (not isinstance(episodes, list) or len(episodes) != len(set(episodes))
+            or not set(episodes) <= {r["id"] for r in articles} - fiction_ids):
+        raise ValueError("invalid Fiction membership")
+    fiction_ids.update(episodes)
     regular = [r for r in articles if r["id"] not in fiction_ids]
     newest = list(reversed(regular))
 
