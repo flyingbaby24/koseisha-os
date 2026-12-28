@@ -237,6 +237,35 @@
       ]
     },
     {
+      "id": "fiction-archive",
+      "name": {
+        "en": "Fiction Archive",
+        "ja": "Fiction Archive"
+      },
+      "description": {
+        "en": "Read short stories, novels and series in Japanese and English.",
+        "ja": "小説の短編・長編・シリーズ作品を、日本語と英語で読めます。"
+      },
+      "area": "art",
+      "status": "public",
+      "url": {
+        "en": "fiction/",
+        "ja": "fiction/index-ja.html"
+      },
+      "thumbnail": null,
+      "listed": true,
+      "publishedAt": null,
+      "updatedAt": null,
+      "checkedAt": null,
+      "related": [],
+      "sources": {},
+      "links": [],
+      "action": {
+        "en": "Browse fiction",
+        "ja": "小説を読む"
+      }
+    },
+    {
       "id": "rights",
       "name": {
         "en": "Jinn Rights",
