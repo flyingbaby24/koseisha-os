@@ -155,7 +155,7 @@ def publish_relations(b, records):
     return edges
 
 
-def render(b, records, selected, taxonomy, analysis, search_body, org, edges, progress):
+def render(b, records, selected, taxonomy, analysis, search_body, org, edges, progress, *, fiction_ids=()):
     import edition_abstracts as abstracts
 
     base = b.base_url()
@@ -363,9 +363,10 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
             if nid in selected
             else "English abstract only · Full text in Japanese"
         )
-        summary_links.append(
-            f'<li><a href="{rel}">{E(en["title"])}</a><span class="ka-meta">{label}</span></li>'
-        )
+        if nid not in fiction_ids:
+            summary_links.append(
+                f'<li><a href="{rel}">{E(en["title"])}</a><span class="ka-meta">{label}</span></li>'
+            )
         excerpts = "".join(
             f'<blockquote>{E(line)}</blockquote><a href="../../../articles/{nid}/#extract-{E(anchor)}">Japanese source excerpt</a>'
             for line, anchor in zip(
@@ -399,12 +400,13 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
         )
     b.build_search(edited, analysis, taxonomy, prefix="edited-index/")
     b.build_search(summaries, analysis, taxonomy, prefix="en/abstract-index/")
+    listed = [r for r in newest if r["id"] not in fiction_ids]
     menu = '<nav class="ka-chips"><a class="ka-chip" href="search/">Full-text search</a><a class="ka-chip" href="guide/">Themes and reading guide</a><a class="ka-chip" href="map/">Knowledge Atlas</a><a class="ka-chip" href="glossary/">Concept dictionary</a><a class="ka-chip" href="feed.xml">English RSS</a></nav>'
     collection(
         "",
         "English translations",
-        f"<h1>English translations</h1><p>{len(newest)} translated works · AI-assisted editions. Review status appears on each article.</p>{menu}"
-        + links(newest, "")
+        f"<h1>English translations</h1><p>{len(listed)} translated works · AI-assisted editions. Review status appears on each article.</p>{menu}"
+        + links(listed, "")
         + (
             f'<h2>English abstracts</h2><ul class="ka-list">{"".join(summary_links)}</ul>'
             if summary_links
@@ -429,7 +431,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
     for t in taxonomy["topics"]:
         group = [
             r
-            for r in reversed(newest)
+            for r in reversed(listed)
             if any(x["id"] == t["id"] for x in analysis["topics"][r["id"]])
         ]
         if group:
@@ -519,7 +521,7 @@ def render(b, records, selected, taxonomy, analysis, search_body, org, edges, pr
     collection("glossary/", "Concept dictionary", dictionary)
     b.emit_json("data/bilingual-glossary.json", terms)
     items = ""
-    for r in newest[: b.CFG["feed_items"]]:
+    for r in listed[: b.CFG["feed_items"]]:
         d = selected[r["id"]]
         url = base + "en/articles/" + r["id"] + "/"
         date = format_datetime(dt.datetime.fromisoformat(r["published_local"]))
