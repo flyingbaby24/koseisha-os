@@ -55344,6 +55344,64 @@
      "in_title": false
     }
    ]
+  },
+  "jcea4d70c3f174407a9c18d059acc73cf": {
+   "fingerprint": "e33f559fc97fddd8ea2e7ee66bc6bed9d224341a1ff96603f7dc6c2c2bc64006",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "資本",
+      "経済",
+      "投資",
+      "市場",
+      "利益"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 20,
+     "in_title": true
+    },
+    {
+     "id": "information",
+     "count": 103,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "copyright",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 23,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 6,
+     "in_title": false
+    }
+   ]
   }
  }
 }
