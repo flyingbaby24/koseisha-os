@@ -6363,10 +6363,10 @@
    "revision": 1,
    "access_scope": "public_repository_and_staging"
   },
-  "j8c538ce4d41e48e995bba12ccb454923": {
-   "source_hash": "20e4421c25525a01bd999e6d2465af05a8b8fdc53c55cd9ee4d0bfea29d7f026",
-   "published": "2026-12-27T14:39:10Z",
-   "modified": "2026-12-27T14:39:10Z",
+  "j4578278796c64eed936795049646b087": {
+   "source_hash": "1333aad36b7174073f17f36a22c118571070bc0cfe35a1aeaa1b91c66c239f1a",
+   "published": "2026-12-27T07:48:15Z",
+   "modified": "2026-12-27T07:48:15Z",
    "managed": "markdown",
    "access_basis": "approved_by_owner",
    "revision": 1,
