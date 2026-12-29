@@ -55144,69 +55144,6 @@
     }
    ]
   },
-  "j4578278796c64eed936795049646b087": {
-   "fingerprint": "e58cd1892f0e0b0c1233541a0fd114722a3df8d31b440b5756c740723732424e",
-   "topics": [
-    {
-     "id": "music",
-     "basis": "auto",
-     "keywords": [
-      "物語",
-      "制作",
-      "表現",
-      "創作",
-      "作品"
-     ]
-    },
-    {
-     "id": "technology",
-     "basis": "auto",
-     "keywords": [
-      "プラットフォーム",
-      "技術",
-      "SNS",
-      "アルゴリズム"
-     ]
-    }
-   ],
-   "concepts": [
-    {
-     "id": "platform",
-     "count": 10,
-     "in_title": true
-    },
-    {
-     "id": "story",
-     "count": 18,
-     "in_title": false
-    },
-    {
-     "id": "creation",
-     "count": 46,
-     "in_title": false
-    },
-    {
-     "id": "culture",
-     "count": 10,
-     "in_title": false
-    },
-    {
-     "id": "consumption",
-     "count": 5,
-     "in_title": false
-    },
-    {
-     "id": "exclusion",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "sns",
-     "count": 7,
-     "in_title": false
-    }
-   ]
-  },
   "j7d99986530c348688f0f26d9edd978bc": {
    "fingerprint": "634c2fc82f982d339c7d383180017d5f5ab1181084d640fc9d59931f115bec5d",
    "topics": [
@@ -55260,6 +55197,82 @@
     },
     {
      "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j8c538ce4d41e48e995bba12ccb454923": {
+   "fingerprint": "ad7e522d5dff768053757c6d6b28ad52dd27c85c3d0178319839afe24fe086f7",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "表現",
+      "作品",
+      "音楽",
+      "楽曲",
+      "物語"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "構造",
+      "排除",
+      "社会"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "文学",
+      "芸術"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "approval",
+     "count": 57,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 38,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 9,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "body",
      "count": 2,
      "in_title": false
     }
