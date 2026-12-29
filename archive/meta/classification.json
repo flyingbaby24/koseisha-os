@@ -54974,6 +54974,68 @@
      "in_title": false
     }
    ]
+  },
+  "jf8ec070382b046f0b55f72f426a42bf2": {
+   "fingerprint": "ef3ce2b5c3c3d255d13a9bfef1b97485afc66275ee4f7ca06e9a3a533aa02079",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "労働",
+      "企業"
+     ]
+    },
+    {
+     "id": "ai",
+     "basis": "auto",
+     "keywords": [
+      "AI"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "labor",
+     "count": 43,
+     "in_title": true
+    },
+    {
+     "id": "ai",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
   }
  }
 }
