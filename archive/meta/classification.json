@@ -55144,6 +55144,64 @@
     }
    ]
   },
+  "j7d99986530c348688f0f26d9edd978bc": {
+   "fingerprint": "634c2fc82f982d339c7d383180017d5f5ab1181084d640fc9d59931f115bec5d",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "物語",
+      "制作",
+      "表現",
+      "創作",
+      "作品"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ai",
+     "count": 15,
+     "in_title": true
+    },
+    {
+     "id": "story",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 40,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "correct-answer",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
   "jf8ec070382b046f0b55f72f426a42bf2": {
    "fingerprint": "ef3ce2b5c3c3d255d13a9bfef1b97485afc66275ee4f7ca06e9a3a533aa02079",
    "topics": [
@@ -55201,6 +55259,87 @@
     },
     {
      "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j8aa5af966f98448d9a814270f4999881": {
+   "fingerprint": "17a4bf82dd6b8ccca95efa3af2c736c03fcaed7044119d2f3b86caa83fad3ce2",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "経済",
+      "消費"
+     ]
+    },
+    {
+     "id": "digital-self-reliance",
+     "basis": "auto",
+     "keywords": [
+      "独立",
+      "生存戦略"
+     ]
+    },
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "作品",
+      "制作",
+      "創作"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "independence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 11,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "exclusion",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
      "count": 2,
      "in_title": false
     }
