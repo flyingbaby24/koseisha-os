@@ -18,6 +18,7 @@ import json
 import math
 import pathlib
 import random
+import re
 import sys
 import unicodedata
 from email.utils import format_datetime
@@ -57,8 +58,53 @@ def jsonld(data: dict) -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
 
 
+EPISODE_NAV: dict[str, str] = {}
+
+
+def episode_navigation(shelf: pathlib.Path, episodes: list[str]) -> dict[str, str]:
+    """Resolve only released episode IDs. Never execute the reader or infer membership from an ID prefix."""
+    if not episodes:
+        return {}
+    raw = (shelf / "library.js").read_text(encoding="utf-8-sig")
+    catalog, _ = json.JSONDecoder().raw_decode(raw.partition(";window.LIB=")[2])
+    routes = {}
+    seen = set()
+    for code, book in catalog["books"].items():
+        if not re.fullmatch(r"N[0-9]{4}[A-Z]{1,2}", code) or code != book["id"]:
+            raise ValueError("Invalid Fiction work ID")
+        for number, episode in enumerate(book["episodes"], 1):
+            nid = episode["id"]
+            if nid in seen or episode["number"] != number:
+                raise ValueError("Invalid Fiction episode order")
+            seen.add(nid)
+            for lang, index, paths in (
+                ("ja", "index-ja.html", (f"articles/{nid}/", f"articles/{nid}/formatted/")),
+                ("en", "index.html", (f"en/articles/{nid}/", f"en/summaries/{nid}/")),
+            ):
+                parent = f"works/{code}/"
+                child = f"{parent}{number}/"
+                for folder, route in ((parent, f"book/{code}"), (child, f"read/{nid}")):
+                    if f'data-route="{lang}/{route}"' not in (shelf / folder / index).read_text(encoding="utf-8"):
+                        raise ValueError("Fiction route does not match published episode")
+                filename = index if lang == "ja" else ""
+                label = E(book["title"] if lang == "ja" else book["en"])
+                contents = "作品目次" if lang == "ja" else "Contents"
+                read = f"第{number}話を読む" if lang == "ja" else f"Read episode {number}"
+                for path in paths:
+                    routes[path + "index.html"] = (
+                        f'<nav class="ka-chips" aria-label="Fiction Archive" lang="{lang}">'
+                        f'<a class="ka-chip" href="/fiction/{parent}{filename}">{label} · {contents}</a>'
+                        f'<a class="ka-chip" href="/fiction/{child}{filename}">{read}</a></nav>'
+                    )
+    if seen != set(episodes):
+        raise ValueError("Fiction episode inventory mismatch")
+    return routes
+
+
 def page(rel: str, title: str, description: str, body: str, *, ld: dict, og_type: str = "website", canonical: str | None = None,
          image: str | None = None, head: str = "", scripts: tuple[str, ...] = (), body_class: str = "", lang: str = "ja") -> None:
+    if rel in EPISODE_NAV:
+        body = EPISODE_NAV[rel] + "\n" + body
     depth = rel.count("/")
     a = "../" * depth          # archive root
     root = "../" * (depth + 1)  # site root
@@ -320,6 +366,8 @@ def main(argv: list[str] | None = None) -> int:
     if (not isinstance(episodes, list) or len(episodes) != len(set(episodes))
             or not set(episodes) <= {r["id"] for r in articles} - fiction_ids):
         raise ValueError("invalid Fiction membership")
+    EPISODE_NAV.clear()
+    EPISODE_NAV.update(episode_navigation(common.OUT.parent / "fiction", episodes))
     fiction_ids.update(episodes)
     regular = [r for r in articles if r["id"] not in fiction_ids]
     newest = list(reversed(regular))
