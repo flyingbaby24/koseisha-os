@@ -55202,82 +55202,6 @@
     }
    ]
   },
-  "j8c538ce4d41e48e995bba12ccb454923": {
-   "fingerprint": "ad7e522d5dff768053757c6d6b28ad52dd27c85c3d0178319839afe24fe086f7",
-   "topics": [
-    {
-     "id": "music",
-     "basis": "auto",
-     "keywords": [
-      "表現",
-      "作品",
-      "音楽",
-      "楽曲",
-      "物語"
-     ]
-    },
-    {
-     "id": "society",
-     "basis": "auto",
-     "keywords": [
-      "構造",
-      "排除",
-      "社会"
-     ]
-    },
-    {
-     "id": "culture",
-     "basis": "auto",
-     "keywords": [
-      "文化",
-      "文学",
-      "芸術"
-     ]
-    }
-   ],
-   "concepts": [
-    {
-     "id": "approval",
-     "count": 57,
-     "in_title": false
-    },
-    {
-     "id": "creation",
-     "count": 38,
-     "in_title": false
-    },
-    {
-     "id": "culture",
-     "count": 5,
-     "in_title": false
-    },
-    {
-     "id": "structure",
-     "count": 9,
-     "in_title": true
-    },
-    {
-     "id": "ai",
-     "count": 7,
-     "in_title": false
-    },
-    {
-     "id": "music",
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "id": "exclusion",
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "id": "body",
-     "count": 2,
-     "in_title": false
-    }
-   ]
-  },
   "jf8ec070382b046f0b55f72f426a42bf2": {
    "fingerprint": "ef3ce2b5c3c3d255d13a9bfef1b97485afc66275ee4f7ca06e9a3a533aa02079",
    "topics": [
@@ -55416,6 +55340,64 @@
     },
     {
      "id": "consumption",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j6567f512335f4480b427bab5a3536f4c": {
+   "fingerprint": "62138cde6de21301a3df1f242c0b38aedf8771af848a612aeba8ee04c8fb03b0",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "利益",
+      "消費",
+      "投資",
+      "市場"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "受験",
+      "授業",
+      "学習"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "education",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "information",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
      "count": 2,
      "in_title": false
     }
