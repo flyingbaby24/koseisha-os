@@ -43,7 +43,7 @@
 })()
 
 ;(() => {
-  const root = '/kaph-5ddcefb301d74b67899df32616a59e09/', local = new Set(["articles/j4578278796c64eed936795049646b087/", "articles/j4578278796c64eed936795049646b087/formatted/", "en/articles/j4578278796c64eed936795049646b087/", "en/summaries/j4578278796c64eed936795049646b087/"]);
+  const root = '/kaph-cbc7fd0ec3df48baa5333b5f7d01ab08/', local = new Set(["articles/j6567f512335f4480b427bab5a3536f4c/", "articles/j6567f512335f4480b427bab5a3536f4c/formatted/", "en/articles/j6567f512335f4480b427bab5a3536f4c/", "en/summaries/j6567f512335f4480b427bab5a3536f4c/"]);
   if (!location.pathname.startsWith(root)) return;
   for (const el of document.querySelectorAll('a[href],link[rel="alternate"][href]')) {
     const link = new URL(el.href, document.baseURI);
