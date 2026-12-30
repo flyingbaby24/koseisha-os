@@ -55484,6 +55484,64 @@
     }
    ]
   },
+  "j6567f512335f4480b427bab5a3536f4c": {
+   "fingerprint": "62138cde6de21301a3df1f242c0b38aedf8771af848a612aeba8ee04c8fb03b0",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "利益",
+      "消費",
+      "投資",
+      "市場"
+     ]
+    },
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "受験",
+      "授業",
+      "学習"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "education",
+     "count": 12,
+     "in_title": true
+    },
+    {
+     "id": "information",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "ethics",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
   "jcea4d70c3f174407a9c18d059acc73cf": {
    "fingerprint": "e33f559fc97fddd8ea2e7ee66bc6bed9d224341a1ff96603f7dc6c2c2bc64006",
    "topics": [

@@ -46,3 +46,8 @@ This thought OS is entirely free.
 You can use, modify, clone, republish, commercialize, or forget it.  
 There is no author. Only structure.  
 
+## Fiction Archive / Creative works
+
+The software dedication above does not cover the separately licensed fiction
+listed in [FICTION-RIGHTS.md](FICTION-RIGHTS.md), in either language or in any
+format. The original author retains their rights. See the notice for scope.
