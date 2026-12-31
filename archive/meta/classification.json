@@ -55660,6 +55660,434 @@
      "in_title": false
     }
    ]
+  },
+  "j4d36456177be458f96d39a659759dd93": {
+   "fingerprint": "890740ddfe70cd5f654239c1b8545924e98bed1759643d16803b39e0972a95f0",
+   "topics": [
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "検証",
+      "研究"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "存在"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "社会",
+      "構造"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "消費",
+      "利益"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "ethics",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 36,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "design",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "institution",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j67e333099e0444bf973ca4f0e59216e3": {
+   "fingerprint": "a8d94cfb43600cfe6e6c65fcb4987e5229485491541da2d1c2a3a8d10d1b60ea",
+   "topics": [
+    {
+     "id": "education",
+     "basis": "auto",
+     "keywords": [
+      "教育",
+      "学び",
+      "学習"
+     ]
+    },
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "消費"
+     ]
+    },
+    {
+     "id": "digital-self-reliance",
+     "basis": "auto",
+     "keywords": [
+      "自律"
+     ]
+    },
+    {
+     "id": "independent-research",
+     "basis": "auto",
+     "keywords": [
+      "研究",
+      "検証",
+      "仮説"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "independence",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "education",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j73c4ba5a7f4649859ddeee8fb64a63b9": {
+   "fingerprint": "e6dc59d1ad58eff97a113886b2c2b69ecfe5f320389fa20d79b82d6b0d1f9f2e",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "創作",
+      "表現",
+      "作品",
+      "制作"
+     ]
+    },
+    {
+     "id": "philosophy",
+     "basis": "auto",
+     "keywords": [
+      "存在",
+      "価値観",
+      "倫理",
+      "思想"
+     ]
+    },
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "認知"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "approval",
+     "count": 19,
+     "in_title": true
+    },
+    {
+     "id": "culture",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 21,
+     "in_title": false
+    },
+    {
+     "id": "meaning",
+     "count": 4,
+     "in_title": true
+    },
+    {
+     "id": "climate",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "existence",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "structure",
+     "count": 2,
+     "in_title": false
+    }
+   ]
+  },
+  "j58be968f6e9b43f6bc0c00bd44846de3": {
+   "fingerprint": "cf6bdd835b686a8193ed2fe28dd13849dce1b3458e31df1b33d579aa8fae3fa0",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "循環",
+      "資本",
+      "市場",
+      "経済",
+      "消費"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "capitalism",
+     "count": 11,
+     "in_title": true
+    },
+    {
+     "id": "circulation",
+     "count": 8,
+     "in_title": true
+    },
+    {
+     "id": "market",
+     "count": 28,
+     "in_title": true
+    },
+    {
+     "id": "optimization",
+     "count": 10,
+     "in_title": true
+    },
+    {
+     "id": "algorithm",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "platform",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "consumption",
+     "count": 4,
+     "in_title": false
+    }
+   ]
+  },
+  "jd9288b1559a345aa9db624a40a241838": {
+   "fingerprint": "aa9a6523403144e15f2ceda6f2d3bac50c1a876d350dcb6d4d42e9da9d092ccb",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "経済",
+      "市場"
+     ]
+    },
+    {
+     "id": "copyright",
+     "basis": "auto",
+     "keywords": [
+      "権利",
+      "ライセンス"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "認知",
+      "意識"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "circulation",
+     "count": 14,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 60,
+     "in_title": false
+    },
+    {
+     "id": "connection",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    }
+   ]
+  },
+  "jdb58accb05b94baa8b907be17560159e": {
+   "fingerprint": "673c82331c9eaf1407adf867214ad800cde347754177155234a1217ee3d5646d",
+   "topics": [
+    {
+     "id": "culture",
+     "basis": "auto",
+     "keywords": [
+      "文化",
+      "歴史"
+     ]
+    },
+    {
+     "id": "cognition",
+     "basis": "auto",
+     "keywords": [
+      "承認欲求",
+      "心理",
+      "意識",
+      "認知"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "culture",
+     "count": 51,
+     "in_title": true
+    },
+    {
+     "id": "approval",
+     "count": 60,
+     "in_title": true
+    },
+    {
+     "id": "history",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "independence",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "circulation",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 4,
+     "in_title": false
+    }
+   ]
   }
  }
 }
