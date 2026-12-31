@@ -55599,6 +55599,67 @@
      "in_title": false
     }
    ]
+  },
+  "j495bac9f786642f7ba08a6d1f1fbb94a": {
+   "fingerprint": "ce4a4c2e01dc177a4fe81191ebcd562fadb17d7a9d95d233bff10564244e5184",
+   "topics": [
+    {
+     "id": "economy",
+     "basis": "auto",
+     "keywords": [
+      "市場",
+      "経済",
+      "企業",
+      "投資"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "インターネット",
+      "SNS"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "reconstruction",
+     "count": 7,
+     "in_title": false
+    },
+    {
+     "id": "future",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "information",
+     "count": 12,
+     "in_title": false
+    },
+    {
+     "id": "optimization",
+     "count": 5,
+     "in_title": false
+    },
+    {
+     "id": "market",
+     "count": 6,
+     "in_title": false
+    },
+    {
+     "id": "research",
+     "count": 3,
+     "in_title": false
+    },
+    {
+     "id": "approval",
+     "count": 7,
+     "in_title": false
+    }
+   ]
   }
  }
 }
