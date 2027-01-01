@@ -56088,6 +56088,83 @@
      "in_title": false
     }
    ]
+  },
+  "jdecfcec5c5454c0ebbec48078d986566": {
+   "fingerprint": "fa87e89d29ff2d321ffc31160cc6fdadb906bfbb283a3615c854f57415fa2733",
+   "topics": [
+    {
+     "id": "music",
+     "basis": "auto",
+     "keywords": [
+      "制作",
+      "表現",
+      "創作",
+      "音楽",
+      "楽曲"
+     ]
+    },
+    {
+     "id": "technology",
+     "basis": "auto",
+     "keywords": [
+      "技術",
+      "SNS",
+      "インターネット",
+      "データ"
+     ]
+    },
+    {
+     "id": "society",
+     "basis": "auto",
+     "keywords": [
+      "共同体",
+      "社会",
+      "構造"
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "id": "circulation",
+     "count": 10,
+     "in_title": false
+    },
+    {
+     "id": "freedom",
+     "count": 8,
+     "in_title": false
+    },
+    {
+     "id": "ai",
+     "count": 18,
+     "in_title": false
+    },
+    {
+     "id": "music",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "creation",
+     "count": 16,
+     "in_title": false
+    },
+    {
+     "id": "learning",
+     "count": 2,
+     "in_title": false
+    },
+    {
+     "id": "culture",
+     "count": 4,
+     "in_title": false
+    },
+    {
+     "id": "sns",
+     "count": 4,
+     "in_title": false
+    }
+   ]
   }
  }
 }
